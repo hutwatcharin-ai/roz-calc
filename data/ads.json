@@ -55,9 +55,9 @@
       "wide": "/images/ads/gametopup-xmas-top.webp",
       "alt": "Game topcenter ร้านเติมเกมออนไลน์ เติมเกมเลย LINE @topupcenter",
       "starts": "2026-11-27",
-      "ends": "2027-02-24",
+      "ends": "2027-02-28",
       "wideVideo": "/images/ads/gametopup-xmas-top.mp4",
-      "countFrom": "2026-11-28",
+      "countFrom": "2026-12-01",
       "narrow": "/images/ads/gametopup-xmas-top-m.webp",
       "narrowVideo": "/images/ads/gametopup-xmas-top-m.mp4"
     },
@@ -70,13 +70,13 @@
       "wide": "/images/ads/gametopup-xmas-red.webp",
       "alt": "Game topcenter ร้านเติมเกมออนไลน์ เติมเกมเลย LINE @topupcenter",
       "starts": "2026-11-27",
-      "ends": "2027-02-24",
+      "ends": "2027-02-28",
       "wideVideo": "/images/ads/gametopup-xmas-red.mp4",
       "narrowSize": [
         600,
         200
       ],
-      "countFrom": "2026-11-28",
+      "countFrom": "2026-12-01",
       "narrow": "/images/ads/gametopup-xmas-red-m.webp",
       "narrowVideo": "/images/ads/gametopup-xmas-red-m.mp4"
     },
@@ -90,9 +90,9 @@
       "wide": "/images/ads/gametopup-xmas-games.webp",
       "alt": "Game topcenter ร้านเติมเกมออนไลน์ เติมเกมเลย LINE @topupcenter",
       "starts": "2026-11-27",
-      "ends": "2027-02-24",
+      "ends": "2027-02-28",
       "wideVideo": "/images/ads/gametopup-xmas-games.mp4",
-      "countFrom": "2026-11-28",
+      "countFrom": "2026-12-01",
       "narrow": "/images/ads/gametopup-xmas-games-m.webp",
       "narrowVideo": "/images/ads/gametopup-xmas-games-m.mp4"
     },
@@ -106,9 +106,9 @@
       "wide": "/images/ads/gametopup-xmas-packs.webp",
       "alt": "Game topcenter ร้านเติมเกมออนไลน์ เติมเกมเลย LINE @topupcenter",
       "starts": "2026-11-27",
-      "ends": "2027-02-24",
+      "ends": "2027-02-28",
       "wideVideo": "/images/ads/gametopup-xmas-packs.mp4",
-      "countFrom": "2026-11-28",
+      "countFrom": "2026-12-01",
       "narrow": "/images/ads/gametopup-xmas-packs-m.webp",
       "narrowVideo": "/images/ads/gametopup-xmas-packs-m.mp4"
     },
@@ -122,9 +122,9 @@
       "wide": "/images/ads/gametopup-xmas-packs.webp",
       "alt": "Game topcenter ร้านเติมเกมออนไลน์ เติมเกมเลย LINE @topupcenter",
       "starts": "2026-11-27",
-      "ends": "2027-02-24",
+      "ends": "2027-02-28",
       "wideVideo": "/images/ads/gametopup-xmas-packs.mp4",
-      "countFrom": "2026-11-28",
+      "countFrom": "2026-12-01",
       "narrow": "/images/ads/gametopup-xmas-packs-m.webp",
       "narrowVideo": "/images/ads/gametopup-xmas-packs-m.mp4"
     },
@@ -138,9 +138,9 @@
       "wide": "/images/ads/gametopup-xmas-games.webp",
       "alt": "Game topcenter ร้านเติมเกมออนไลน์ เติมเกมเลย LINE @topupcenter",
       "starts": "2026-11-27",
-      "ends": "2027-02-24",
+      "ends": "2027-02-28",
       "wideVideo": "/images/ads/gametopup-xmas-games.mp4",
-      "countFrom": "2026-11-28",
+      "countFrom": "2026-12-01",
       "narrow": "/images/ads/gametopup-xmas-games-m.webp",
       "narrowVideo": "/images/ads/gametopup-xmas-games-m.mp4"
     }

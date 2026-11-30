@@ -44,11 +44,14 @@ let gaCache: { key: string; at: number; value: GaNumbers } | null = null;
 async function gaNumbers(ids: string[], from: string): Promise<GaNumbers> {
   const key = ids.join(',') + from;
   if (gaCache && gaCache.key === key && Date.now() - gaCache.at < GA_TTL_MS) return gaCache.value;
+  // A campaign whose counting starts today or later has no GA4 days yet.
+  const started = from < thaiDay();
+  const none = async () => ({});
   const [yView, yClick, allView, allClick] = await Promise.all([
     eventsByAd('banner_impression', ids, 'yesterday', 'yesterday'),
     eventsByAd('banner_click', ids, 'yesterday', 'yesterday'),
-    eventsByAd('banner_impression', ids, from, 'yesterday'),
-    eventsByAd('banner_click', ids, from, 'yesterday'),
+    started ? eventsByAd('banner_impression', ids, from, 'yesterday') : none(),
+    started ? eventsByAd('banner_click', ids, from, 'yesterday') : none(),
   ]);
   const value = { yView, yClick, allView, allClick };
   gaCache = { key, at: Date.now(), value };
