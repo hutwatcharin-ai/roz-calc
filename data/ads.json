@@ -57,7 +57,9 @@
       "starts": "2026-11-27",
       "ends": "2027-02-24",
       "wideVideo": "/images/ads/gametopup-xmas-top.mp4",
-      "countFrom": "2026-11-28"
+      "countFrom": "2026-11-28",
+      "narrow": "/images/ads/gametopup-xmas-top-m.webp",
+      "narrowVideo": "/images/ads/gametopup-xmas-top-m.mp4"
     },
     {
       "id": "gtc-2611-inline",
@@ -71,10 +73,12 @@
       "ends": "2027-02-24",
       "wideVideo": "/images/ads/gametopup-xmas-red.mp4",
       "narrowSize": [
-        728,
-        90
+        600,
+        200
       ],
-      "countFrom": "2026-11-28"
+      "countFrom": "2026-11-28",
+      "narrow": "/images/ads/gametopup-xmas-red-m.webp",
+      "narrowVideo": "/images/ads/gametopup-xmas-red-m.mp4"
     },
     {
       "id": "gtc-2611-list",
@@ -88,7 +92,9 @@
       "starts": "2026-11-27",
       "ends": "2027-02-24",
       "wideVideo": "/images/ads/gametopup-xmas-games.mp4",
-      "countFrom": "2026-11-28"
+      "countFrom": "2026-11-28",
+      "narrow": "/images/ads/gametopup-xmas-games-m.webp",
+      "narrowVideo": "/images/ads/gametopup-xmas-games-m.mp4"
     },
     {
       "id": "gtc-2611-detail",
@@ -102,7 +108,9 @@
       "starts": "2026-11-27",
       "ends": "2027-02-24",
       "wideVideo": "/images/ads/gametopup-xmas-packs.mp4",
-      "countFrom": "2026-11-28"
+      "countFrom": "2026-11-28",
+      "narrow": "/images/ads/gametopup-xmas-packs-m.webp",
+      "narrowVideo": "/images/ads/gametopup-xmas-packs-m.mp4"
     },
     {
       "id": "gtc-2611-bonus",
@@ -116,7 +124,9 @@
       "starts": "2026-11-27",
       "ends": "2027-02-24",
       "wideVideo": "/images/ads/gametopup-xmas-packs.mp4",
-      "countFrom": "2026-11-28"
+      "countFrom": "2026-11-28",
+      "narrow": "/images/ads/gametopup-xmas-packs-m.webp",
+      "narrowVideo": "/images/ads/gametopup-xmas-packs-m.mp4"
     },
     {
       "id": "gtc-2611-guide",
@@ -130,7 +140,9 @@
       "starts": "2026-11-27",
       "ends": "2027-02-24",
       "wideVideo": "/images/ads/gametopup-xmas-games.mp4",
-      "countFrom": "2026-11-28"
+      "countFrom": "2026-11-28",
+      "narrow": "/images/ads/gametopup-xmas-games-m.webp",
+      "narrowVideo": "/images/ads/gametopup-xmas-games-m.mp4"
     }
   ]
 }
