@@ -1,0 +1,28 @@
+/* /admin/ads (local only). */
+.aa { padding-bottom: 120px; }
+.aa h1 { margin: 18px 0 4px; }
+.aa h2 { margin: 26px 0 8px; font-size: 18px; }
+.aa__refresh { margin: 0 0 14px; font-size: 13px; color: var(--faint); }
+.aa__err { margin: 8px 0; padding: 8px 12px; border: 1px solid rgba(255, 61, 154, .5); border-radius: 6px; background: rgba(255, 61, 154, .1); color: var(--pink); font-size: 14px; }
+.aa__big { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+.aa__big div { padding: 12px; border: 1px solid var(--hair); border-radius: 8px; background: #0d0824; text-align: center; }
+.aa__big b { display: block; font: 700 34px/1.1 var(--font-mono), monospace; color: var(--yellow); }
+.aa__big div:last-child b { color: var(--faint); }
+.aa__big span { font-size: 13px; color: var(--dim); }
+.aa__slots { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.aa__slots li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; padding: 10px 12px; border: 1px solid var(--hair); border-radius: 8px; background: #0d0824; }
+.aa__slots .aa__total { border-color: var(--cyan); }
+.aa__slot b { display: block; font-size: 15px; }
+.aa__slot small, .aa__today small { font-size: 11.5px; color: var(--faint); }
+.aa__today { text-align: right; }
+.aa__today b { display: block; font: 700 26px/1 var(--font-mono), monospace; color: var(--yellow); }
+.aa__ga { grid-column: 1 / -1; display: grid; gap: 2px; font-size: 12.5px; color: var(--dim); }
+.aa__note { margin: 8px 0 0; font-size: 13px; color: var(--faint); }
+.aa__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.aa__list li { display: grid; grid-template-columns: 70px minmax(0, 1fr) 48px; gap: 4px 8px; padding: 7px 10px; border: 1px solid var(--hair); border-radius: 6px; background: #0d0824; font-size: 14px; }
+.aa__list time { font-family: var(--font-mono), monospace; color: var(--cyan); }
+.aa__dev { color: var(--dim); text-align: right; }
+.aa__from { grid-column: 2 / -1; font-size: 12px; color: var(--faint); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 520px) {
+  .aa__big b { font-size: 26px; }
+}
