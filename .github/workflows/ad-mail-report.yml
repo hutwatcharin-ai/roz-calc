@@ -19,6 +19,10 @@ on:
         description: 'Send a weekly report now, whatever the day'
         type: boolean
         default: false
+      dry:
+        description: 'Build this week''s report and print the numbers, send nothing'
+        type: boolean
+        default: false
 
 jobs:
   report:
@@ -45,4 +49,4 @@ jobs:
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CHROME_PATH: /usr/bin/google-chrome
-        run: node scripts/ad-mail-report.mjs ${{ inputs.force && '--now' || '' }}
+        run: node scripts/ad-mail-report.mjs ${{ (inputs.force || inputs.dry) && '--now' || '' }} ${{ inputs.dry && '--dry' || '' }}
