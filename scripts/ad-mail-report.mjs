@@ -109,23 +109,46 @@ function adEvent(token, adIds, event, start, end, dims = []) {
   });
 }
 
+// Clicks by people on the campaign's banners, per slot, from our own ad_clicks
+// table (written by /go/ad/[id], bots marked and left out here). GA4's
+// banner_click stayed at 0 from 28 Nov 2026 while this table showed people
+// clicking, so the clicks in the mail are ours -- the same numbers as
+// /admin/ads -- and only the views still come from GA4 (owner, 1 Dec 2026).
+// Days are Thai days: start 00:00 to the end of `end`, UTC+7.
+async function humanClicks(adIds, start, end) {
+  const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) throw new Error('SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are required for the clicks');
+  const from = new Date(+start - 7 * 3600000).toISOString();
+  const until = new Date(+end + DAY - 7 * 3600000).toISOString();
+  const query = new URLSearchParams({ select: 'slot', bot: 'is.null', ad_id: `in.(${adIds.join(',')})`, limit: '100000' });
+  query.append('at', `gte.${from}`);
+  query.append('at', `lt.${until}`);
+  const res = await fetch(`${url}/rest/v1/ad_clicks?${query}`, { headers: { apikey: key, authorization: `Bearer ${key}` } });
+  if (!res.ok) throw new Error(`ad_clicks ${res.status}: ${await res.text()}`);
+  const rows = await res.json();
+  const bySlot = {};
+  for (const r of rows) bySlot[r.slot] = (bySlot[r.slot] ?? 0) + 1;
+  return { total: rows.length, bySlot };
+}
+
 async function numbers(token, adIds, start, end) {
-  const [imp, clicks, days, devices, slotViews, slotClicks] = await Promise.all([
+  const [imp, days, devices, slotViews, clicks] = await Promise.all([
     adEvent(token, adIds, 'banner_impression', start, end),
-    adEvent(token, adIds, 'banner_click', start, end),
     adEvent(token, adIds, 'banner_impression', start, end, ['date']),
     adEvent(token, adIds, 'banner_impression', start, end, ['deviceCategory']),
     adEvent(token, adIds, 'banner_impression', start, end, ['customEvent:ad_slot']),
-    adEvent(token, adIds, 'banner_click', start, end, ['customEvent:ad_slot']),
+    humanClicks(adIds, start, end),
   ]);
   const [views, people] = imp[0]?.mets ?? [0, 0];
   const deviceViews = Object.fromEntries(devices.map((r) => [r.dims[0], r.mets[0]]));
-  const clicksBySlot = Object.fromEntries(slotClicks.map((r) => [r.dims[0], r.mets[0]]));
+  const viewsBySlot = Object.fromEntries(slotViews.map((r) => [r.dims[0], r.mets[0]]));
+  const slotNames = [...new Set([...Object.keys(viewsBySlot), ...Object.keys(clicks.bySlot)])];
   return {
     views,
     people,
-    clicks: clicks[0]?.mets[0] ?? 0,
-    slots: slotViews.map((r) => ({ slot: r.dims[0], views: r.mets[0], clicks: clicksBySlot[r.dims[0]] ?? 0 })),
+    clicks: clicks.total,
+    slots: slotNames.map((slot) => ({ slot, views: viewsBySlot[slot] ?? 0, clicks: clicks.bySlot[slot] ?? 0 })),
     days: Object.fromEntries(days.map((r) => [r.dims[0], r.mets[1]])),
     desktopShare: views ? Math.round(((deviceViews.desktop ?? 0) / views) * 100) : 0,
   };
@@ -217,8 +240,8 @@ ${renewal}${thanks}
   <b style="color:#b9b3e8">นับยังไง</b><br>
   · นับว่า "เห็น" เมื่อแบนเนอร์อยู่บนจอจริง<br>
   · คนที่ใช้โปรแกรมบล็อกโฆษณาจะไม่ถูกนับ<br>
-  · คลิกนับทุกครั้งที่กดแบนเนอร์ไปเว็บ ${ad.advertiser}<br>
-  · ตัวเลขจาก Google Analytics
+  · คลิกนับทุกครั้งที่คนกดแบนเนอร์ไปเว็บ ${ad.advertiser} ไม่รวมบอตและโปรแกรมพรีวิวลิงก์<br>
+  · ยอดเห็นจาก Google Analytics · ยอดคลิกนับเองที่เซิร์ฟเวอร์ rozerothai.com
 </td></tr>
 <tr><td style="padding:14px 24px;border-top:1px solid #2a2452;font-size:12px;color:#8f89c4">
   ส่งอัตโนมัติทุกวันศุกร์ 9 โมง · ติดต่อ ${FROM} · <a href="https://rozerothai.com/advertise" style="color:#39e6ff">rozerothai.com/advertise</a>
@@ -307,7 +330,7 @@ async function main() {
     try {
       n = await numbers(token, ad.ids, when.start, when.end);
     } catch (e) {
-      await telegram(`รายงานแบนเนอร์ ${ad.advertiser} ไม่ได้ส่ง: อ่าน GA4 ไม่ได้ (${e.message})`);
+      await telegram(`รายงานแบนเนอร์ ${ad.advertiser} ไม่ได้ส่ง: อ่านยอดไม่ได้ (${e.message})`);
       throw e;
     }
     const page = html(ad, when, n, ad.slots);
