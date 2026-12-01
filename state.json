@@ -1,6 +1,6 @@
 {
   "cursor": {
-    "1562409676228792371": "1575392379069005857"
+    "1562409676228792371": "1577231741268140085"
   },
   "posts": [
     {
@@ -234,6 +234,15 @@
       "kind": "official",
       "urgent": true,
       "at": "2026-11-26T06:06:52.545000+00:00",
+      "done": false
+    },
+    {
+      "id": "1577231741268140085",
+      "file": "posts/2026-12-01-1577231741268140085.md",
+      "title": "[Notice] Ragnarok Zero: Global Scheduled Maintenance – 3rd December 2026",
+      "kind": "official",
+      "urgent": true,
+      "at": "2026-12-01T07:55:50.667000+00:00",
       "done": false
     }
   ]
