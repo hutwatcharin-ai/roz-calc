@@ -15,6 +15,7 @@
 // Both writes run together and the database gets CLICK_WRITE_MS at most: a
 // slow database costs us a row, never the reader's wait.
 
+import { createHash } from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { botName, deviceOf, fromPath } from '@/lib/ad-clicks';
 import { liveAd } from '@/lib/ads';
@@ -68,10 +69,20 @@ export async function GET(request: Request, { params }: { params: { id: string }
 
   const ua = request.headers.get('user-agent');
   const bot = botName(ua, request.method);
+  // What happened to the GA4 send, on the redirect as x-ga-click: GA4 had no
+  // clicks from 28 Nov 2026 although ad_clicks had people clicking, and the
+  // server's logs are not readable from here (1 Dec 2026). The Measurement
+  // Protocol answers 2xx even to a wrong secret, so the header also carries
+  // the first 8 hex of the secret's SHA-256 to compare with the PC's copy --
+  // not the secret, and not enough to recover it.
+  const secretTag = secret ? createHash('sha256').update(secret).digest('hex').slice(0, 8) : 'none';
+  let gaResult = 'not-tried';
   const sendToGa = async () => {
-    if (!gaId || !secret || bot) return;
+    if (bot) return void (gaResult = `skipped-bot:${bot}`);
+    if (!gaId || !secret) return void (gaResult = `no-config:id=${gaId ? 'yes' : 'no'},secret=${secret ? 'yes' : 'no'}`);
+    const started = Date.now();
     try {
-      await fetch(`https://www.google-analytics.com/mp/collect?measurement_id=${gaId}&api_secret=${secret}`, {
+      const res = await fetch(`https://www.google-analytics.com/mp/collect?measurement_id=${gaId}&api_secret=${secret}`, {
         method: 'POST',
         body: JSON.stringify({
           // No cookie is read here, so each click is its own anonymous client:
@@ -81,7 +92,9 @@ export async function GET(request: Request, { params }: { params: { id: string }
         }),
         signal: AbortSignal.timeout(CLICK_WRITE_MS),
       });
+      gaResult = `sent:${res.status}:${Date.now() - started}ms`;
     } catch (error) {
+      gaResult = `failed:${error instanceof Error ? error.name : 'error'}:${Date.now() - started}ms`;
       console.error('ad click not counted', error);
     }
   };
@@ -90,5 +103,8 @@ export async function GET(request: Request, { params }: { params: { id: string }
     recordClick({ ad_id: ad.id, slot: ad.slot, device: deviceOf(ua), from_path: fromPath(request.headers.get('referer'), host), bot }),
   ]);
 
-  return NextResponse.redirect(ad.href, 302);
+  const out = NextResponse.redirect(ad.href, 302);
+  out.headers.set('x-ga-click', `${gaResult};id=${gaId ?? 'none'};secret=${secretTag}`);
+  out.headers.set('cache-control', 'no-store');
+  return out;
 }
