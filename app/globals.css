@@ -5253,3 +5253,10 @@ a.warps__dot:hover, a.warps__dot:focus-visible { outline: 2px solid #fff; outlin
 .streamnpc__name::before { content: ""; width: 10px; height: 10px; }
 .streamnpc__name--channel::before { background: #3d8bff; border-radius: 3px; }
 .streamnpc__name--hidden::before { background: #ff3b3b; border-radius: 2px; transform: rotate(45deg) scale(.85); }
+/* NaviCopy is styled per page (guides-shell, events); the map page's two
+   lines need it too, or the "ก๊อป" tag runs into the command. */
+.streamnpc .navicopy { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; min-height: 30px; padding: 0 4px 0 10px; border: 1px solid rgba(61, 232, 255, .5); border-radius: 6px; background: #07051a; color: var(--cyan); font-size: 13px; cursor: pointer; }
+.streamnpc .navicopy span { overflow-wrap: anywhere; text-align: left; }
+.streamnpc .navicopy small { flex: none; padding: 3px 7px; border-radius: 4px; background: var(--cyan); color: #0b0820; font: 800 11px var(--font-sarabun), sans-serif; }
+.streamnpc .navicopy:hover { border-color: var(--yellow); }
+.streamnpc .navicopy.is-done small { background: #4dffb8; }
