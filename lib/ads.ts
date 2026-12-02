@@ -127,11 +127,11 @@ export const AD_FILE_SIZES: Record<AdSlot, { wide: [number, number]; narrow: [nu
  *  whole row to themselves -- Cash Shop/patch/event, monster and item detail,
  *  the class guides -- (owner, 27 Nov 2026: Gametopup.center wanted its long
  *  banners "full width like the others" there, not centred in a 728 or a
- *  square box). In the inline slot and the card table a strip stays 728 wide,
- *  the size of the Google unit readers see in the same place. */
+ *  square box). The inline slot and the card table fill their row too since
+ *  2 Dec 2026 (owner: the 728 strip above the monster cards looked half
+ *  empty); only the unsold Google unit there stays 728 wide. */
 export function fillsRow(slot: AdSlot, shape: AdSlot): boolean {
   if (shape === 'top') return true;
-  if (slot === 'inline' || slot === 'list') return false;
   const [w, h] = AD_SIZES[shape].wide;
   return w / h > 4;
 }

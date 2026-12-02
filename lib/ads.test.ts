@@ -35,13 +35,13 @@ describe('bookedUntil', () => {
 });
 
 describe('fillsRow', () => {
-  it('fills the row with the top shape anywhere, and a strip only where the slot has a row to itself', () => {
+  it('fills the row with the top shape anywhere, and a long strip in every slot', () => {
     for (const slot of ['top', 'inline', 'list', 'bonus', 'detail', 'guide'] as const) expect(fillsRow(slot, 'top')).toBe(true);
     expect(fillsRow('bonus', 'bonus')).toBe(true);
     expect(fillsRow('detail', 'inline')).toBe(true);
     expect(fillsRow('guide', 'inline')).toBe(true);
-    expect(fillsRow('inline', 'inline')).toBe(false);
-    expect(fillsRow('list', 'list')).toBe(false);
+    expect(fillsRow('inline', 'inline')).toBe(true);
+    expect(fillsRow('list', 'list')).toBe(true);
   });
   it('keeps a square banner at its own size', () => {
     expect(fillsRow('detail', 'detail')).toBe(false);
