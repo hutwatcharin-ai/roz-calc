@@ -14,6 +14,9 @@ import { getMapCanonical } from '@/lib/map-canonical';
 import { mapImage } from '@/lib/map-image';
 import { naviCommand } from '@/lib/rozglobal-guides';
 import { ALL_NPCS, npcAnchor, npcHref } from '@/lib/npcs';
+import { CHANNEL_NPC, HIDDEN_NPC, streamNpcsAt } from '@/lib/stream-npcs';
+import type { MapPin } from '@/components/MapWarps';
+import NaviCopy from '@/components/NaviCopy';
 import { fetchAllRows } from '@/lib/fetch-all-rows';
 import { itemHref } from '@/lib/item-href';
 import { notableDrops, type MapDropRow, type NotableDrop } from '@/lib/map-drops';
@@ -153,9 +156,36 @@ export default async function MapDetailPage({ params }: { params: { code: string
     .eq('map_code', code)
     .order('id');
   if (questError) console.error('map quest query failed', questError);
-  const pins = npcsHere
+  const pins: MapPin[] = npcsHere
     .filter((npc) => npc.x !== null && npc.y !== null)
     .map((npc) => ({ x: npc.x!, y: npc.y!, name: npc.name }));
+  const plainPins = pins.length > 0;
+  // The channel device and the Hidden World guide (owner, 2 Dec 2026), added
+  // last so they sit on top of a plain NPC pin at the same spot.
+  const stream = streamNpcsAt(code);
+  if (stream?.channel) pins.push({ x: stream.channel[0], y: stream.channel[1], name: CHANNEL_NPC, kind: 'channel' });
+  if (stream?.hidden) pins.push({ x: stream.hidden[0], y: stream.hidden[1], name: HIDDEN_NPC, kind: 'hidden' });
+  // Under the map: what each mark is and the /navi to walk there.
+  const streamNavi = stream && (
+    <ul className="streamnpc">
+      {stream.channel && (
+        <li>
+          <span className="streamnpc__name streamnpc__name--channel">เปลี่ยน Channel</span>
+          <span className="muted">{CHANNEL_NPC}</span>
+          <NaviCopy cmd={naviCommand(code, stream.channel[0], stream.channel[1])!} />
+        </li>
+      )}
+      {stream.hidden && (
+        <li>
+          <span className="streamnpc__name streamnpc__name--hidden">ไป Hidden World</span>
+          <span className="muted">
+            {HIDDEN_NPC} · ต้องมี<Link href="/guides/mvp#pvp">กุญแจ</Link>
+          </span>
+          <NaviCopy cmd={naviCommand(code, stream.hidden[0], stream.hidden[1])!} />
+        </li>
+      )}
+    </ul>
+  );
 
   // What the map is worth farming for. Two reads keyed on this map's monsters:
   // their drops, and every spawn count they have anywhere (the boss test needs
@@ -237,8 +267,11 @@ export default async function MapDetailPage({ params }: { params: { code: string
           <p className="mapimg__key">
             <span className="warps__key warps__key--portal">ประตูวาร์ป</span>
             <span className="warps__key warps__key--npc">NPC พาไป</span>
-            {pins.length > 0 && <span className="warps__key warps__key--pin">NPC ในแมพ</span>}
+            {plainPins && <span className="warps__key warps__key--pin">NPC ในแมพ</span>}
+            {stream?.channel && <span className="warps__key warps__key--channel">เปลี่ยน Channel</span>}
+            {stream?.hidden && <span className="warps__key warps__key--hidden">ไป Hidden World</span>}
           </p>
+          {streamNavi}
         </div>
       )}
       {!warpPic && picture && (
@@ -261,6 +294,7 @@ export default async function MapDetailPage({ params }: { params: { code: string
             {picture.credit === 'client' ? 'แผนที่ย่อ · จากไฟล์ของตัวเกม' : picture.kind === 'full' ? 'แผนที่ · ที่มา prontera.info' : 'แผนที่ย่อ · ที่มา ratemyserver.net'}
             {picture.fromCode && ` (ไฟล์ชื่อ ${picture.fromCode})`}
           </figcaption>
+          {streamNavi}
         </figure>
       )}
       <div className="maplayout__table">

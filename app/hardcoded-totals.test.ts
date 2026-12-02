@@ -24,6 +24,7 @@ const CLAIM = new RegExp(String.raw`\d[\d,]{1,}\s*(?:${UNITS.join('|')})`, 'g');
  * describes what is in the database now, it belongs in lib/counts.
  */
 const ALLOWED: { file: string; text: string; why: string }[] = [
+  { file: 'app/guides/mvp/page.tsx', text: '58 แมพ', why: 'the Taiwan notice listed 58 Hidden World maps and agrees with the client on 57 of them -- a fixed fact about that notice, not a count of our data' },
   { file: 'app/admin/prices/page.tsx', text: '50 ชิ้น', why: 'an example of the stack input (50 pieces for 150z), not a count of anything' },
   { file: 'components/WeightCalculator.tsx', text: '10 ชิ้น', why: 'how many one tap of a quick button adds to the bag, not a count of anything' },
   { file: 'app/news/events-2026-10/page.tsx', text: '66 ตัว', why: 'Baphomet Jr. kill count for the daily quest, from the NPC dialogue' },

@@ -23,6 +23,9 @@ export interface MapPin {
   x: number;
   y: number;
   name: string;
+  /** The channel device and the Hidden World guide get their own marks
+   *  (lib/stream-npcs); every other NPC is a plain pin. */
+  kind?: 'npc' | 'channel' | 'hidden';
 }
 
 /** The minimap with numbered warps, building doors and NPC pins. */
@@ -64,7 +67,7 @@ export function WarpMap({ warps, name, pins = [], className = 'warps__map', eage
         return (
           <span
             key={`n-${pin.name}-${pin.x}-${pin.y}`}
-            className="warps__pin"
+            className={pin.kind && pin.kind !== 'npc' ? `warps__pin warps__pin--${pin.kind}` : 'warps__pin'}
             style={{ left: `${p.left}%`, top: `${p.top}%` }}
             title={pin.name}
             aria-hidden="true"

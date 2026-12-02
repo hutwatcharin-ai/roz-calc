@@ -5239,3 +5239,17 @@ a.warps__dot:hover, a.warps__dot:focus-visible { outline: 2px solid #fff; outlin
 
 /* The ad row inside the card album spans the whole grid (owner, 16 Nov 2026). */
 .cardalbum > .cardalbum__ad { grid-column: 1 / -1; list-style: none; }
+
+/* Channel device and Hidden World guide on a map (owner, 2 Dec 2026):
+   their own shapes, not only colours -- a square and a diamond, bigger than
+   a plain NPC pin. */
+.warps__pin--channel { width: 13px; height: 13px; border-radius: 3px; background: #3d8bff; box-shadow: 0 0 0 2px #0B0820, 0 0 10px #3d8bff; z-index: 2; }
+.warps__pin--hidden { width: 13px; height: 13px; border-radius: 2px; background: #ff3b3b; transform: translate(-50%, -50%) rotate(45deg); box-shadow: 0 0 0 2px #0B0820, 0 0 10px #ff3b3b; z-index: 2; }
+.warps__key--channel::before { background: #3d8bff; border-radius: 3px; }
+.warps__key--hidden::before { background: #ff3b3b; border-radius: 2px; transform: rotate(45deg) scale(.85); }
+.streamnpc { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; font-size: 13.5px; }
+.streamnpc li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.streamnpc__name { font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+.streamnpc__name::before { content: ""; width: 10px; height: 10px; }
+.streamnpc__name--channel::before { background: #3d8bff; border-radius: 3px; }
+.streamnpc__name--hidden::before { background: #ff3b3b; border-radius: 2px; transform: rotate(45deg) scale(.85); }

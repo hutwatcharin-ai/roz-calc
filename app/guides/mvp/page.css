@@ -6,3 +6,7 @@
 .bosscard__art img { max-width: 100%; max-height: 110px; image-rendering: pixelated; }
 .bosscard__name { font: 700 15px var(--font-chakra), var(--font-sarabun), sans-serif; line-height: 1.25; }
 .bosscard__lv { font: 700 12px var(--font-chakra), sans-serif; letter-spacing: 0.1em; color: var(--pink); text-shadow: 0 0 8px var(--pink); }
+
+/* Hidden World maps with the Guide's /navi (2 Dec 2026). */
+.pvpmaps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 14px; font-size: 14px; }
+.pvpmaps li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 8px; padding: 6px 0; border-bottom: 1px solid var(--hair); }

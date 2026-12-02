@@ -29,6 +29,9 @@ import JsonLd from '@/components/JsonLd';
 import { breadcrumbJsonLd } from '@/lib/jsonld';
 import { supabaseRead } from '@/lib/supabase';
 import availability from '@/data/map-availability.json';
+import NaviCopy from '@/components/NaviCopy';
+import { hiddenWorldMaps } from '@/lib/stream-npcs';
+import { warpMapName } from '@/lib/map-warps';
 
 export const revalidate = 86400;
 
@@ -40,14 +43,19 @@ export const metadata: Metadata = {
 
 const CLOSED = (availability as { maps: Record<string, { when: string }> }).maps;
 
-// Hidden Realm maps, grouped the way a player thinks of them. From
-// midgardhub's PvP-map guide (read 30 Sep 2026).
-const PVP_MAPS: { group: string; codes: string[] }[] = [
-  { group: 'ดันเจี้ยน', codes: ['iz_dun00', 'iz_dun01', 'iz_dun02', 'iz_dun03', 'iz_dun04', 'pay_dun00', 'pay_dun01', 'pay_dun02', 'pay_dun03', 'pay_dun04', 'gef_dun00', 'gef_dun01', 'gef_dun02', 'orcsdun01', 'orcsdun02', 'mjo_dun01', 'mjo_dun02', 'mjo_dun03', 'beach_dun', 'beach_dun2', 'beach_dun3', 'treasure01', 'treasure02', 'anthell01', 'anthell02', 'prt_maze01', 'prt_maze03'] },
-  { group: 'พีระมิดกับสฟิงซ์', codes: ['moc_pryd01', 'moc_pryd02', 'moc_pryd03', 'moc_pryd04', 'moc_pryd05', 'moc_pryd06', 'in_sphinx1', 'in_sphinx2', 'in_sphinx3', 'in_sphinx4', 'in_sphinx5'] },
-  { group: 'ท่อระบายน้ำ Prontera', codes: ['prt_sewb1', 'prt_sewb2', 'prt_sewb3', 'prt_sewb4'] },
-  { group: 'ทุ่ง', codes: ['gef_fild04', 'gef_fild05', 'gef_fild10', 'gef_fild11', 'pay_fild01', 'pay_fild03', 'pay_fild04', 'pay_fild08', 'prt_fild02', 'prt_fild07', 'prt_fild08', 'prt_fild11', 'moc_fild12', 'moc_fild16', 'moc_fild18', 'cmd_fild02'] },
-];
+// Hidden World maps and where the Mysterious Guide stands on each, from the
+// Global client (lib/stream-npcs, 2 Dec 2026). This was 58 maps from
+// midgardhub's translation of a Taiwan notice; the client has 122, and its
+// spots agree with Taiwan's on 57 of those 58.
+const PVP_MAPS: { group: string; maps: { code: string; x: number; y: number }[] }[] = (() => {
+  const all = hiddenWorldMaps();
+  const fields = all.filter((m) => /fild/.test(m.code));
+  const dungeons = all.filter((m) => !/fild/.test(m.code));
+  return [
+    { group: 'ดันเจี้ยน', maps: dungeons },
+    { group: 'ทุ่ง', maps: fields },
+  ];
+})();
 
 type Mvp = { id: number; name: string; level: number; image: string | null; element: string | null; open: boolean };
 
@@ -97,7 +105,7 @@ export default async function MvpGuidePage() {
   const mvps = await loadMvps();
   const open = mvps.filter((m) => m.open);
   const later = mvps.filter((m) => !m.open);
-  const pvpCount = PVP_MAPS.reduce((n, g) => n + g.codes.length, 0);
+  const pvpCount = PVP_MAPS.reduce((n, g) => n + g.maps.length, 0);
 
   return (
     <main className="shell" style={{ paddingBlock: 32 }}>
@@ -232,17 +240,29 @@ export default async function MvpGuidePage() {
           </li>
           <li>รีเซ็ตทุกวัน ทุกคนถูกส่งกลับแมพปกติ · หลุดหรือออกเกมแล้วเข้าใหม่จะกลับมาจุดเซฟ</li>
         </ul>
+        <p style={{ marginTop: 10, marginBottom: 0, fontSize: 14 }} className="muted">
+          จุดยืนของ Mysterious Guide ในแต่ละแมพ กดเพื่อคัดลอก /navi · บนหน้าแมพมีเครื่องหมายสีแดงบอกตำแหน่งด้วย
+        </p>
         {PVP_MAPS.map((g) => (
-          <p key={g.group} style={{ marginTop: 10, marginBottom: 0, fontSize: 14 }}>
-            <strong>{g.group}:</strong>{' '}
-            <span className="muted mono" style={{ fontSize: 13 }}>{g.codes.join(' · ')}</span>
-          </p>
+          <div key={g.group} style={{ marginTop: 12 }}>
+            <h3 style={{ margin: '0 0 6px', fontSize: 15 }}>
+              {g.group} <span className="muted">{g.maps.length} แมพ</span>
+            </h3>
+            <ul className="pvpmaps">
+              {g.maps.map((m) => (
+                <li key={m.code}>
+                  <Link href={`/database/maps/${m.code}`}>{warpMapName(m.code)}</Link>
+                  <NaviCopy cmd={`/navi ${m.code} ${m.x}/${m.y}`} />
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
       </section>
 
       <Caveat label="เชื่อได้แค่ไหน">
         ขั้นตอนเข้า MVP Raid ประตูแดง ประตูเหลือง และใครได้กล่อง มาจากคลิปผู้เล่นเซิร์ฟ Global ·
-        รายชื่อ MVP และชื่อกล่องมาจากข้อมูลเกมในฐานข้อมูลเรา · กุญแจและบัฟมาจากคำอธิบายไอเทมใน Cash Shop · รายชื่อแมพ PVP และส่วนที่เขียนว่ามาจากไต้หวัน
+        รายชื่อ MVP และชื่อกล่องมาจากข้อมูลเกมในฐานข้อมูลเรา · กุญแจและบัฟมาจากคำอธิบายไอเทมใน Cash Shop · รายชื่อแมพ Hidden World และจุดยืนของ NPC มาจากไฟล์ของตัวเกม Global (ตรงกับประกาศไต้หวัน 57 จาก 58 แมพ) · ส่วนที่เขียนว่ามาจากไต้หวัน
         มาจากไกด์ของ midgardhub ที่แปลจากแพตช์ไต้หวันเอง (อ่าน 30 ก.ย. 2026) · ถ้าในเกมไม่ตรงบอกได้
       </Caveat>
 
