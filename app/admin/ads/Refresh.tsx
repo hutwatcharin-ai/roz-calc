@@ -1,30 +1,21 @@
 'use client';
 
-// Re-reads the page every few seconds so new clicks show up on their own,
-// and says when it last did.
+// A button that re-reads the page, and when it last did. It refreshed on its
+// own every 15 s until the owner found it jumping under them mid-read (owner,
+// 2 Dec 2026: "เอาเป็นปุ่มให้กดแล้วรีเฟรชดีกว่า").
 
 import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useTransition } from 'react';
 
-export default function Refresh({ seconds, at }: { seconds: number; at: string }) {
+export default function Refresh({ at }: { at: string }) {
   const router = useRouter();
-  const [left, setLeft] = useState(seconds);
-  useEffect(() => {
-    setLeft(seconds);
-    const t = setInterval(() => {
-      setLeft((n) => {
-        if (n <= 1) {
-          router.refresh();
-          return seconds;
-        }
-        return n - 1;
-      });
-    }, 1000);
-    return () => clearInterval(t);
-  }, [router, seconds, at]);
+  const [pending, start] = useTransition();
   return (
     <p className="aa__refresh">
-      อัปเดตล่าสุด {at} · รีเฟรชเองในอีก {left} วินาที
+      <button type="button" className="aa__chip is-on" disabled={pending} onClick={() => start(() => router.refresh())}>
+        {pending ? 'กำลังโหลด…' : '↻ รีเฟรช'}
+      </button>
+      <span>อัปเดตล่าสุด {at}</span>
     </p>
   );
 }

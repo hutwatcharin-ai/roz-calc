@@ -17,7 +17,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import data from '@/data/ads.json';
 import { thaiDay, thaiDayStart } from '@/lib/ad-clicks';
-import { buildStats, type ClickRow, type Device, type Stats, type ViewRow } from '@/lib/ad-stats';
+import { buildStats, type ClickRow, type Device, type ViewRow } from '@/lib/ad-stats';
 import { adminEnabled } from '@/lib/admin';
 import type { Ad, AdSlot } from '@/lib/ads';
 import { fetchAllRows } from '@/lib/fetch-all-rows';
@@ -42,15 +42,6 @@ const SLOT_TH: Record<AdSlot, string> = {
   guide: 'ท้ายไกด์อาชีพ',
 };
 const SLOT_ORDER = Object.keys(SLOT_TH) as AdSlot[];
-// One colour per slot, the same in every chart and legend.
-const SLOT_COLOUR: Record<AdSlot, string> = {
-  top: '#39e6ff',
-  inline: '#ff3fa4',
-  list: '#ffe14d',
-  detail: '#7cff6b',
-  bonus: '#b48cff',
-  guide: '#ff9a3d',
-};
 
 const addDays = (day: string, n: number) => new Date(Date.parse(day + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10);
 
@@ -75,7 +66,8 @@ const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 const n = (x: number) => x.toLocaleString('th-TH');
 const pct = (r: number | null) => (r === null ? '–' : `${(r * 100).toFixed(2)}%`);
 const clock = (iso: string) => new Date(iso).toLocaleTimeString('th-TH', { timeZone: 'Asia/Bangkok', hour12: false });
-const shortDay = (day: string) => `${Number(day.slice(8))}/${Number(day.slice(5, 7))}`;
+const TH_MONTH = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+const thDay = (day: string) => `${Number(day.slice(8))} ${TH_MONTH[Number(day.slice(5, 7)) - 1]}`;
 
 export default async function AdsAdminPage({ searchParams }: { searchParams: Search }) {
   if (!adminEnabled()) notFound();
@@ -149,7 +141,7 @@ export default async function AdsAdminPage({ searchParams }: { searchParams: Sea
   return (
     <main className="shell aa">
       <h1>ยอดกดแบนเนอร์</h1>
-      <Refresh seconds={15} at={clock(new Date().toISOString())} />
+      <Refresh at={clock(new Date().toISOString())} />
 
       {dbError && <p className="aa__err">อ่านฐานข้อมูลไม่ได้: {dbError}</p>}
       {gaError && <p className="aa__err">อ่าน GA4 ไม่ได้: {gaError}</p>}
@@ -159,7 +151,7 @@ export default async function AdsAdminPage({ searchParams }: { searchParams: Sea
           <span className="aa__label">ช่วง</span>
           {chip('วันนี้', { range: 'today', from: undefined, to: undefined }, range === 'today')}
           {chip('7 วัน', { range: '7d', from: undefined, to: undefined }, range === '7d')}
-          {chip(`ทั้งแคมเปญ (ตั้งแต่ ${shortDay(campaignFrom)})`, { range: 'campaign', from: undefined, to: undefined }, range === 'campaign')}
+          {chip(`ทั้งแคมเปญ (ตั้งแต่ ${thDay(campaignFrom)})`, { range: 'campaign', from: undefined, to: undefined }, range === 'campaign')}
           <form action="/admin/ads" className="aa__dates">
             <input type="hidden" name="range" value="custom" />
             {slot && <input type="hidden" name="slot" value={slot} />}
@@ -206,75 +198,52 @@ export default async function AdsAdminPage({ searchParams }: { searchParams: Sea
         </div>
       </section>
 
-      <h2>คลิกรายวัน</h2>
-      <DailyChart stats={stats} />
-      <p className="aa__legend">
-        {usedSlots.filter((s) => !slot || s === slot).map((s) => (
-          <span key={s}>
-            <i style={{ background: SLOT_COLOUR[s] }} />
-            {SLOT_TH[s]}
-          </span>
-        ))}
-        <span>
-          <i className="aa__viewline" />
-          ครั้งที่เห็น (แกนขวา)
-        </span>
-      </p>
+      {/* Plain horizontal bars with the number written on each (owner,
+          2 Dec 2026: the stacked chart with two axes was hard to read). */}
+      <h2>คลิกแต่ละวัน</h2>
+      <Bars
+        rows={[...stats.daily].reverse().map((d) => ({
+          key: d.day,
+          label: thDay(d.day),
+          value: d.clicks,
+          note: d.views === null ? (d.day === today ? 'วันนี้ · ยอดเห็นมาพรุ่งนี้' : 'ยังไม่มียอดเห็น') : `เห็น ${n(d.views)} · ${pct(d.views ? d.clicks / d.views : null)}`,
+        }))}
+      />
 
       <h2>แต่ละจุด</h2>
-      <table className="aa__table">
-        <thead>
-          <tr>
-            <th>จุด</th>
-            <th>เห็น</th>
-            <th>คลิก</th>
-            <th>อัตราคลิก</th>
-          </tr>
-        </thead>
-        <tbody>
-          {stats.slots.map((s) => (
-            <tr key={s.slot}>
-              <td>
-                <i style={{ background: SLOT_COLOUR[s.slot as AdSlot] ?? '#888' }} />
-                {SLOT_TH[s.slot as AdSlot] ?? s.slot}
-              </td>
-              <td>{n(s.views)}</td>
-              <td>{n(s.clicks)}</td>
-              <td>{pct(s.ctr)}</td>
-            </tr>
-          ))}
-          {stats.slots.length === 0 && (
-            <tr>
-              <td colSpan={4}>ยังไม่มีข้อมูลในช่วงนี้</td>
-            </tr>
-          )}
-        </tbody>
-      </table>
+      <p className="aa__note" style={{ marginTop: 0 }}>เรียงจากอัตราคลิกดีที่สุด</p>
+      <Bars
+        rows={stats.slots.map((s) => ({
+          key: s.slot,
+          label: SLOT_TH[s.slot as AdSlot] ?? s.slot,
+          value: s.clicks,
+          note: `เห็น ${n(s.views)} · อัตราคลิก ${pct(s.ctr)}`,
+        }))}
+        empty="ยังไม่มีข้อมูลในช่วงนี้"
+      />
       <p className="aa__note">อัตราคลิกนับเฉพาะวันที่ GA4 ส่งยอดเห็นมาแล้ว วันนี้จึงยังไม่อยู่ในอัตราคลิก</p>
 
       <div className="aa__two">
         <section>
           <h2>กดจากหน้าไหน</h2>
-          {stats.pages.length ? (
-            <ol className="aa__pages">
-              {stats.pages.map((p) => (
-                <li key={p.path}>
-                  <span>{p.path}</span>
-                  <b>{n(p.clicks)}</b>
-                  <i style={{ width: `${(p.clicks / stats.pages[0].clicks) * 100}%` }} />
-                </li>
-              ))}
-            </ol>
-          ) : (
-            <p className="aa__note">ยังไม่มีคลิก</p>
-          )}
+          <Bars rows={stats.pages.map((p) => ({ key: p.path, label: p.path, value: p.clicks }))} empty="ยังไม่มีคลิก" />
         </section>
         <section>
           <h2>กดช่วงไหนของวัน</h2>
-          <HourChart hours={stats.hours} />
-          <p className="aa__note">
-            มือถือ {n(stats.devices.mobile)} · คอม {n(stats.devices.desktop)}
-          </p>
+          <Bars
+            rows={Array.from({ length: 8 }, (_, i) => ({
+              key: String(i),
+              label: `${String(i * 3).padStart(2, '0')}:00–${String(i * 3 + 3).padStart(2, '0')}:00`,
+              value: stats.hours.slice(i * 3, i * 3 + 3).reduce((a, b) => a + b, 0),
+            }))}
+          />
+          <h2>มือถือหรือคอม</h2>
+          <Bars
+            rows={[
+              { key: 'm', label: 'มือถือ', value: stats.devices.mobile },
+              { key: 'd', label: 'คอม', value: stats.devices.desktop },
+            ]}
+          />
         </section>
       </div>
 
@@ -306,93 +275,25 @@ export default async function AdsAdminPage({ searchParams }: { searchParams: Sea
   );
 }
 
-// Stacked bars of clicks per slot per day, with GA4's views as a line on its
-// own scale (views run in the hundreds, clicks in ones and tens).
-function DailyChart({ stats }: { stats: Stats }) {
-  const W = 640;
-  const H = 200;
-  const pad = { l: 28, r: 40, t: 10, b: 22 };
-  const days = stats.daily;
-  const maxClicks = Math.max(1, ...days.map((d) => d.clicks));
-  const maxViews = Math.max(1, ...days.map((d) => d.views ?? 0));
-  const bw = (W - pad.l - pad.r) / days.length;
-  const y = (v: number) => pad.t + (H - pad.t - pad.b) * (1 - v / maxClicks);
-  const yv = (v: number) => pad.t + (H - pad.t - pad.b) * (1 - v / maxViews);
-  const every = Math.ceil(days.length / 10);
-  const line = days
-    .map((d, i) => (d.views === null ? null : `${pad.l + bw * i + bw / 2},${yv(d.views)}`))
-    .filter(Boolean)
-    .join(' ');
-  return (
-    <div className="aa__chart">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="กราฟคลิกรายวัน">
-        {[0, 0.5, 1].map((f) => (
-          <g key={f}>
-            <line x1={pad.l} x2={W - pad.r} y1={y(maxClicks * f)} y2={y(maxClicks * f)} className="aa__grid" />
-            <text x={pad.l - 4} y={y(maxClicks * f) + 4} textAnchor="end" className="aa__axis">
-              {Math.round(maxClicks * f)}
-            </text>
-            <text x={W - pad.r + 4} y={yv(maxViews * f) + 4} className="aa__axis aa__axis--views">
-              {Math.round(maxViews * f)}
-            </text>
-          </g>
-        ))}
-        {days.map((d, i) => {
-          let top = 0;
-          return (
-            <g key={d.day}>
-              {SLOT_ORDER.map((s) => {
-                const v = d.bySlot[s] ?? 0;
-                if (!v) return null;
-                const y0 = y(top + v);
-                const h = y(top) - y0;
-                top += v;
-                return <rect key={s} x={pad.l + bw * i + bw * 0.15} y={y0} width={bw * 0.7} height={h} fill={SLOT_COLOUR[s]} />;
-              })}
-              {d.clicks > 0 && (
-                <text x={pad.l + bw * i + bw / 2} y={y(d.clicks) - 3} textAnchor="middle" className="aa__val">
-                  {d.clicks}
-                </text>
-              )}
-              {i % every === 0 && (
-                <text x={pad.l + bw * i + bw / 2} y={H - 6} textAnchor="middle" className="aa__axis">
-                  {shortDay(d.day)}
-                </text>
-              )}
-            </g>
-          );
-        })}
-        {line && <polyline points={line} className="aa__line" />}
-        {days.map((d, i) =>
-          d.views === null ? null : <circle key={d.day} cx={pad.l + bw * i + bw / 2} cy={yv(d.views)} r={2.5} className="aa__dot" />,
-        )}
-      </svg>
-    </div>
-  );
-}
+type BarRow = { key: string; label: string; value: number; note?: string };
 
-function HourChart({ hours }: { hours: number[] }) {
-  const W = 320;
-  const H = 120;
-  const max = Math.max(1, ...hours);
-  const bw = (W - 8) / 24;
+// One row per thing: the label, a bar as long as its share of the largest,
+// and the number written out -- readable on a phone without a legend.
+function Bars({ rows, empty = 'ยังไม่มีข้อมูล' }: { rows: BarRow[]; empty?: string }) {
+  if (!rows.length) return <p className="aa__note">{empty}</p>;
+  const max = Math.max(1, ...rows.map((r) => r.value));
   return (
-    <div className="aa__chart">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label="กราฟคลิกตามชั่วโมง">
-        {hours.map((v, h) => {
-          const bh = (H - 22) * (v / max);
-          return (
-            <g key={h}>
-              <rect x={4 + bw * h + 1} y={H - 18 - bh} width={bw - 2} height={bh} className="aa__hour" />
-              {h % 3 === 0 && (
-                <text x={4 + bw * h + bw / 2} y={H - 4} textAnchor="middle" className="aa__axis">
-                  {h}
-                </text>
-              )}
-            </g>
-          );
-        })}
-      </svg>
-    </div>
+    <ol className="aa__bars">
+      {rows.map((r) => (
+        <li key={r.key}>
+          <span className="aa__barlabel">{r.label}</span>
+          <span className="aa__bartrack">
+            <i style={{ width: `${(r.value / max) * 100}%` }} />
+          </span>
+          <b>{n(r.value)}</b>
+          {r.note && <small>{r.note}</small>}
+        </li>
+      ))}
+    </ol>
   );
 }
