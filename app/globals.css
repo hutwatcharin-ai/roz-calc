@@ -5267,3 +5267,11 @@ a.warps__dot:hover, a.warps__dot:focus-visible { outline: 2px solid #fff; outlin
    It fills the row up to 960 px -- about 1.3x, still sharp -- and sits
    centred beyond that. */
 .adslot--inline.adslot--fluid { max-width: 960px; }
+
+/* หาเงิน: per hour or the whole run (2 Dec 2026). */
+.farm-sortby { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 4px; font-size: 14px; }
+.farm-sortby > span { color: var(--dim); }
+.farm-sortby button { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 7px 14px; border: 1px solid var(--hair); border-radius: 8px; background: #07051a; color: var(--dim); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.farm-sortby button small { font-size: 11.5px; font-weight: 400; opacity: .8; }
+.farm-sortby button:hover { border-color: var(--cyan); color: #fff; }
+.farm-sortby button.is-on { border-color: var(--yellow); background: var(--yellow); color: #0b0820; }

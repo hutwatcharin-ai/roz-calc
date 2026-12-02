@@ -52,6 +52,7 @@ export function OvernightSummary({
   hiddenLow,
   data,
   unrated,
+  byHour = false,
 }: {
   player: PlayerInput;
   ranked: number;
@@ -60,6 +61,8 @@ export function OvernightSummary({
   data: FarmData;
   /** What the list is sorted by when there is no kill speed. */
   unrated: string;
+  /** Sorted by the hourly rate rather than the whole run (zeny mode). */
+  byHour?: boolean;
 }) {
   const survive = canSurvive(player);
   const gate = canGate(player);
@@ -67,7 +70,8 @@ export function OvernightSummary({
     <p className="farm-summary">
       {survive ? (
         <>
-          ปล่อยบอทได้ <strong>{ranked}</strong> แมพ · เรียงตามที่ได้ทั้งคืน {NIGHT_HOURS} ชม. (หรือจนบอทกลับเมือง / กระเป๋าเต็ม) โดยเลือกมอนที่ควรติ๊กให้แต่ละแมพ · ตัดออก{' '}
+          ปล่อยบอทได้ <strong>{ranked}</strong> แมพ ·{' '}
+          {byHour ? 'เรียงตามที่ได้ต่อชั่วโมง' : `เรียงตามที่ได้ทั้งคืน ${NIGHT_HOURS} ชม. (หรือจนบอทกลับเมือง / กระเป๋าเต็ม)`} โดยเลือกมอนที่ควรติ๊กให้แต่ละแมพ · ตัดออก{' '}
           <strong>{blocked}</strong> แมพที่ติ๊กชุดไหนบอทก็อยู่ไม่ถึงชั่วโมงหรือตาย
         </>
       ) : gate ? (

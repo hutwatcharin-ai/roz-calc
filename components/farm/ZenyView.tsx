@@ -26,9 +26,13 @@ const EARNERS_SHOWN = 60;
 
 export default function ZenyView({ data, player, level, bot }: ViewProps) {
   const [filters, setFilters] = useState<OvernightFilters>(DEFAULT_FILTERS);
+  // Per hour by default (owner, 2 Dec 2026): the big number on each card is
+  // z/h, so the list follows it. The whole run is for a bot left alone.
+  const [sortBy, setSortBy] = useState<'hour' | 'night'>('hour');
+  const byHour = sortBy === 'hour';
   const { ranked, blocked, hiddenLow } = useMemo(
-    () => rankMaps(data, player, 'zeny', { level, ...filters, hideLowMaps: filters.hideLow, bot }),
-    [data, player, level, filters, bot],
+    () => rankMaps(data, player, 'zeny', { level, ...filters, hideLowMaps: filters.hideLow, bot, byHour }),
+    [data, player, level, filters, bot, byHour],
   );
   const earners = useMemo(() => topEarners(data, EARNERS_SHOWN, player.level), [data, player.level]);
   const rate = canRate(player);
@@ -68,8 +72,19 @@ export default function ZenyView({ data, player, level, bot }: ViewProps) {
         blocked={blocked.length}
         hiddenLow={hiddenLow}
         data={data}
+        byHour={byHour}
         unrated={player.level === null ? 'เรียงตามเงินที่มอนในแมพดรอป · ยังไม่ได้หักดรอปตามเลเวล (กรอกเลเวลด้านบน)' : 'เรียงตามเงินที่มอนในแมพดรอป'}
       />
+
+      <div className="farm-sortby" role="group" aria-label="เรียงแมพตาม">
+        <span>เรียงตาม</span>
+        <button type="button" className={byHour ? 'is-on' : undefined} aria-pressed={byHour} onClick={() => setSortBy('hour')}>
+          ได้ต่อชั่วโมง <small>นั่งเล่นอยู่ เติมยาเองได้</small>
+        </button>
+        <button type="button" className={byHour ? undefined : 'is-on'} aria-pressed={!byHour} onClick={() => setSortBy('night')}>
+          ทิ้งข้ามคืน <small>ได้ทั้งรอบจนบอทหยุด</small>
+        </button>
+      </div>
 
       <MapFilters filters={filters} onChange={setFilters} canHideLow={player.level !== null} />
 

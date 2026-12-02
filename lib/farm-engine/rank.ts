@@ -59,6 +59,14 @@ export interface RankOptions {
    * (lib/farm-engine/bot-session) on the best set of monsters to tick.
    */
   bot?: BotSettings;
+  /**
+   * Rank by the hourly rate instead of the whole run (owner, 2 Dec 2026: a
+   * map at 183k z/h sat 8th because its potions ran out after 2 hours,
+   * under maps at half that rate -- right for a bot left alone overnight,
+   * wrong for a player at the screen who restocks). Picks the ticked set
+   * by the rate too.
+   */
+  byHour?: boolean;
 }
 
 export interface RankedMap {
@@ -123,7 +131,7 @@ function scoreMap(
   let perHour: number | null = null;
 
   const overnight = mode !== 'level';
-  if (overnight && opts.bot && canSurvive(player)) return botMap(map, data, player, mode, opts.bot, ctx, farmed, mobs, contributors);
+  if (overnight && opts.bot && canSurvive(player)) return botMap(map, data, player, mode, opts.bot, ctx, farmed, mobs, contributors, opts.byHour ?? false);
   // The level mode fights what the player can kill (28 Oct 2026): with
   // their damage, whatever dies in MAX_HITS_TO_KILL hits and is hit often
   // enough, at any level, since Zero takes nothing off EXP for a level gap;
@@ -230,6 +238,7 @@ function botMap(
   farmed: MapRow[],
   mobs: number,
   contributors: MapRow[],
+  byHour: boolean,
 ): RankedMap {
   const zenyMode = mode === 'zeny';
   const factor = (m: FarmData['monsters'][number]) => dropFactor(player.level, m.level);
@@ -240,7 +249,7 @@ function botMap(
     bot,
     ctx,
     NIGHT_HOURS,
-    (run) => (zenyMode ? run.zeny : run.exp),
+    (run) => (byHour ? (zenyMode ? run.zenyPerHour : run.expPerHour) : zenyMode ? run.zeny : run.exp),
     factor,
     (m) => (zenyMode ? m.perKill > 0 : (m.baseExp ?? 0) > 0),
   );
@@ -266,7 +275,7 @@ function botMap(
     avgLevel: levelCount > 0 ? levelSum / levelCount : null,
     survival: null,
     bot: run,
-    sortKey: best ? (zenyMode ? best.zeny : best.exp) : -Infinity,
+    sortKey: best ? (byHour ? (zenyMode ? best.zenyPerHour : best.expPerHour) : zenyMode ? best.zeny : best.exp) : -Infinity,
     top: picked
       .map((row) => ({ id: row.m.id, value: value(row), amount: row.amount }))
       .filter((row) => row.value > 0)
