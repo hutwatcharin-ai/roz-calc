@@ -155,7 +155,12 @@ export function botFigures(run: BotRun | null): CardFigure[] {
 }
 
 /** "ทั้งคืน 8 ชม." or, when the bot goes home first, how long it lasted. */
-export function nightLabel(run: BotRun): string {
+export function nightLabel(run: BotRun, money = false): string {
+  // Money stops coming in once the bag is full, though a bot told to keep
+  // hunting stays out: the zeny line said "ทั้งคืน 8 ชม." over 4.9 hours
+  // of loot on Zenhai Marsh (owner, 2 Dec 2026).
+  const span = Math.min(run.hours, NIGHT_HOURS);
+  if (money && run.lootHours < span) return `จนกระเป๋าเต็ม (${run.lootHours.toFixed(1)} ชม.) ราว`;
   return run.hours < NIGHT_HOURS ? `จนบอทกลับเมือง (${run.hours.toFixed(1)} ชม.) ราว` : `ทั้งคืน ${NIGHT_HOURS} ชม. ราว`;
 }
 

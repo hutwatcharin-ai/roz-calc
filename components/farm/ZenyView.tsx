@@ -45,7 +45,7 @@ export default function ZenyView({ data, player, level, bot }: ViewProps) {
         : { label: 'เฉลี่ยตัวละ', value: `${small(map.avgPerKill)}z` },
     stats: [
       ...(map.bot && map.perHour !== null
-        ? [{ label: nightLabel(map.bot), value: `${whole(map.bot.zeny)}z` }]
+        ? [{ label: nightLabel(map.bot, true), value: `${whole(map.bot.zeny)}z` }]
         : rate && map.perHour !== null
           ? [{ label: `ทั้งคืน ${NIGHT_HOURS} ชม. ราว`, value: `${whole(map.perHour * NIGHT_HOURS)}z` }]
           : []),
