@@ -68,3 +68,41 @@ export async function eventsByAd(event: string, adIds: string[], start: string, 
   for (const row of json.rows ?? []) out[row.dimensionValues[0].value] = Number(row.metricValues[0].value);
   return out;
 }
+
+/** banner_impression per day, ad and device over a date range, for the
+ *  filters on /admin/ads. GA4 days are the property's (Bangkok) days; a
+ *  tablet counts as a phone, the way ad_clicks' deviceOf() sorts them. */
+export async function impressionRows(adIds: string[], start: string, end: string): Promise<{ day: string; adId: string; device: 'mobile' | 'desktop'; views: number }[]> {
+  if (!adIds.length) return [];
+  const token = await accessToken();
+  const res = await fetch(`https://analyticsdata.googleapis.com/v1beta/${PROPERTY}:runReport`, {
+    method: 'POST',
+    headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
+    body: JSON.stringify({
+      dateRanges: [{ startDate: start, endDate: end }],
+      dimensions: [{ name: 'date' }, { name: 'customEvent:ad_id' }, { name: 'deviceCategory' }],
+      metrics: [{ name: 'eventCount' }],
+      dimensionFilter: {
+        andGroup: {
+          expressions: [
+            { filter: { fieldName: 'eventName', stringFilter: { value: 'banner_impression' } } },
+            { filter: { fieldName: 'customEvent:ad_id', inListFilter: { values: adIds } } },
+          ],
+        },
+      },
+      limit: 100000,
+    }),
+    cache: 'no-store',
+  });
+  const json = await res.json();
+  if (json.error) throw new Error(`GA4: ${json.error.message}`);
+  return (json.rows ?? []).map((row: { dimensionValues: { value: string }[]; metricValues: { value: string }[] }) => {
+    const [date, adId, device] = row.dimensionValues.map((d) => d.value);
+    return {
+      day: `${date.slice(0, 4)}-${date.slice(4, 6)}-${date.slice(6, 8)}`,
+      adId,
+      device: device === 'desktop' ? 'desktop' : 'mobile',
+      views: Number(row.metricValues[0].value),
+    };
+  });
+}
