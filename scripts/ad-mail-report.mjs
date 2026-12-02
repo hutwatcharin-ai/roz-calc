@@ -30,6 +30,11 @@ const PROPERTY = 'properties/552516626';
 const FROM = process.env.GMAIL_USER || 'rozthai.contact@gmail.com';
 const CHAT = process.env.TELEGRAM_CHAT_ID || '6242848323';
 const DAY = 86400000;
+// Until this day the top banner counted one view per visit, not per page
+// (components/AdImpression.tsx, fixed 2 Dec 2026). A report covering days
+// before it says so, so the jump the week after is not a mystery (owner
+// chose to tell the shop, 2 Dec 2026).
+const PER_PAGE_FROM = new Date('2026-12-02T00:00:00Z');
 
 const fmt = (n) => Math.round(Number(n)).toLocaleString('en-US');
 const iso = (d) => d.toISOString().slice(0, 10);
@@ -217,6 +222,7 @@ function html(ad, when, n, slots) {
   ${card(fmt(n.views), 'ครั้งที่เห็น<br>(รวมเห็นซ้ำ)', '#ffe14d')}
   ${card(fmt(n.clicks), 'คลิก<br>ไปเว็บ ' + ad.advertiser, '#ff3fa4')}
 </tr></table></td></tr>
+${when.start < PER_PAGE_FROM && slots.includes('top') ? `<tr><td style="padding:4px 24px 8px"><div style="background:#0b0820;border-left:3px solid #39e6ff;padding:10px 14px;font-size:13px;line-height:1.6;color:#b9b3e8"><b style="color:#fff">หมายเหตุ</b> ตั้งแต่สาย ๆ วันที่ 2 ธ.ค. เว็บเริ่มนับการเห็นแบนเนอร์บนสุดทุกหน้าที่ผู้เล่นเปิด ก่อนหน้านั้นนับครั้งเดียวต่อการเข้าเว็บหนึ่งครั้ง ยอดเห็นของช่องบนสุดในช่วงก่อนหน้าจึงต่ำกว่าจริง และสัปดาห์ถัดไปจะสูงขึ้นชัดเจน ยอดคลิกนับครบตั้งแต่แรก</div></td></tr>` : ''}
 ${slots.length > 1 ? slotTable(slots, n) : ''}
 <tr><td style="padding:12px 24px">
   <div style="font-size:15px;font-weight:bold;color:#fff;margin-bottom:8px">คนที่เห็นในแต่ละวัน</div>
