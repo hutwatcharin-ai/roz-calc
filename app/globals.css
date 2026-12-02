@@ -5260,3 +5260,10 @@ a.warps__dot:hover, a.warps__dot:focus-visible { outline: 2px solid #fff; outlin
 .streamnpc .navicopy small { flex: none; padding: 3px 7px; border-radius: 4px; background: var(--cyan); color: #0b0820; font: 800 11px var(--font-sarabun), sans-serif; }
 .streamnpc .navicopy:hover { border-color: var(--yellow); }
 .streamnpc .navicopy.is-done small { background: #4dffb8; }
+
+/* A sold strip in the inline slot comes as a 728-wide file (Gametopup.center
+   sent no larger one). Filling a 1,400 px row stretched it to nearly twice
+   its size and it looked soft (owner, 2 Dec 2026: "ลดลงหน่อยได้แต่ให้คมชัด").
+   It fills the row up to 960 px -- about 1.3x, still sharp -- and sits
+   centred beyond that. */
+.adslot--inline.adslot--fluid { max-width: 960px; }
