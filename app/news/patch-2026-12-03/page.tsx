@@ -28,6 +28,7 @@ import path from 'node:path';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import JsonLd from '@/components/JsonLd';
+import AdSlot from '@/components/AdSlot';
 import NaviCopy from '@/components/NaviCopy';
 import { articleJsonLd, breadcrumbJsonLd } from '@/lib/jsonld';
 
@@ -301,6 +302,10 @@ export default function Events202612() {
           ประกาศไม่บอกโอกาสออกของแต่ละชิ้น · ชื่อในเกมต่างจากประกาศ 2 ชิ้น: Honey Herbal Tea = Herbal Honey Tea · Lutie Lady&apos;s Pancake = Lutie&apos;s Cookie (คำอธิบายและค่าตรงกัน) <Tag />
         </p>
       </section>
+
+      {/* After the first event, not under the header, where it would share the
+          first screen with the top slot. */}
+      <AdSlot slot="bonus" />
 
       {/* ---------------- Find the Santa ---------------- */}
       <section id="santa" className="evsec evsec--pink">
