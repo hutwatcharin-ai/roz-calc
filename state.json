@@ -234,7 +234,7 @@
       "kind": "official",
       "urgent": true,
       "at": "2026-11-26T06:06:52.545000+00:00",
-      "done": false
+      "done": true
     },
     {
       "id": "1577231741268140085",
@@ -243,7 +243,7 @@
       "kind": "official",
       "urgent": true,
       "at": "2026-12-01T07:55:50.667000+00:00",
-      "done": false
+      "done": true
     }
   ]
 }
