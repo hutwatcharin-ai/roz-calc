@@ -153,7 +153,10 @@ export default async function HomePage({
           <HomeTools />
         </section>
         <section className="siteupd" aria-labelledby="siteupd-h">
-          <h2 id="siteupd-h" className="siteupd__title">ใหม่ในเว็บ</h2>
+          <div className="siteupd__head">
+            <h2 id="siteupd-h" className="siteupd__title">ใหม่ในเว็บ</h2>
+            <Link href="/updates" className="siteupd__all">ดูทั้งหมด →</Link>
+          </div>
           <ul className="siteupd__list">
             {(siteUpdates.items as { date: string; href: string; title: string; note: string }[]).slice(0, 4).map((u) => (
               <li key={u.href + u.date}>
@@ -191,6 +194,7 @@ export default async function HomePage({
             while its Thai keyword has no Zero-specific competitor (SXO audit). */}
         <Link href="/guides/elements" className="chiplink">ตารางธาตุ</Link>
         <Link href="/guides" className="chiplink">ไกด์ทั้งหมด</Link>
+        <Link href="/news/roadmap" className="chiplink">ไทม์ไลน์อัปเดต</Link>
       </div>
     </main>
   );

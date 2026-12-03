@@ -50,7 +50,7 @@ owner ตกลงรูปแบบนี้ 30 ต.ค. 2026 · คำสั�
 **ชั้น 1 — เปิดดูทุกรอบ:**
 - หน้าแรก NOW PLAYING (`lib/news.ts`)
 - แถว NEWS
-- `data/site-updates.json` (งานที่ผู้เล่นเห็น)
+- `data/site-updates.json` (งานที่ผู้เล่นเห็น · กล่อง "ใหม่ในเว็บ" หน้าแรก · ต้องเติมก่อนพรีวิว มีเทสต์กันลืมสำหรับหน้าแพทช์)
 - FAQ
 - `/news/roadmap` (LANDED, DONE_MONTHS)
 - `/guides/codes` (ย้ายโค้ดหมดอายุ)

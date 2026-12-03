@@ -174,3 +174,18 @@
 .ev12-buff--r { --bc: #FF4D5E; }
 .ev12-buff--b { --bc: #4DA6FF; }
 .ev12-buff--g { --bc: #3DDC84; }
+
+/* KP Shop costumes: the costume worn, its icon and slot (owner, 3 Dec 2026). */
+.ev12-cos { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 10px; }
+.ev12-cos li > * { display: flex; flex-direction: column; height: 100%; border-radius: 6px; background: #0d0824; border: 1px solid var(--hair); color: var(--text); text-decoration: none; overflow: hidden; }
+.ev12-cos li > a:hover { border-color: var(--xgold); }
+.ev12-cos__stage { display: flex; align-items: center; justify-content: center; height: 170px; background: radial-gradient(circle at 50% 70%, rgba(255, 210, 94, 0.14), transparent 65%); }
+.ev12-cos__stage img, .ev12-cos__body img, .ev12-inl img { image-rendering: pixelated; flex: none; }
+.ev12-cos__stage img { object-fit: contain; }
+.ev12-cos__body { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-top: 1px solid var(--hair); }
+.ev12-cos__body b { display: block; line-height: 1.4; }
+.ev12-cos__body small { display: block; color: var(--dim); font-size: 13px; }
+.ev12-cos__body em { font-style: normal; }
+.ev12-cos__body em[data-new] { color: var(--xgold); font-weight: 700; }
+.ev12-inl img { display: inline-block; vertical-align: middle; margin-right: 4px; }
+@media (max-width: 560px) { .ev12-cos { grid-template-columns: 1fr 1fr; } .ev12-cos__body { padding: 8px; gap: 6px; } }

@@ -69,6 +69,9 @@ export default async function SiteFooter() {
               project with no business contact, and quietly leaves. */}
           <FooterSection title="เกี่ยวกับ">
             <ul className="sitefooter__list">
+              <li><Link href="/news">ข่าวและแพทช์</Link></li>
+              <li><Link href="/news/roadmap">ไทม์ไลน์อัปเดต</Link></li>
+              <li><Link href="/updates">ใหม่ในเว็บ</Link></li>
               <li>
                 <Link href="/about">เกี่ยวกับเว็บนี้</Link>
               </li>

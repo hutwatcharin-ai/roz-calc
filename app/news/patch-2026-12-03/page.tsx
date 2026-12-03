@@ -29,6 +29,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import JsonLd from '@/components/JsonLd';
 import AdSlot from '@/components/AdSlot';
+import { CostumeCell } from '@/components/CostumeFit';
 import NaviCopy from '@/components/NaviCopy';
 import { articleJsonLd, breadcrumbJsonLd } from '@/lib/jsonld';
 
@@ -137,6 +138,20 @@ const POOL: { id?: number; name: string; fx: string }[] = [
   { id: 529, name: 'Candy', fx: 'ฟื้น HP ~45' },
   { id: 23657, name: '[Event] Life Insurance', fx: 'ตายไม่เสีย EXP 30 นาที (ครั้งเดียว)' },
   { id: 23725, name: '[Event] Premium Course Meal', fx: 'All Stats +5 ATK/MATK +20 30 นาที' },
+];
+
+// KP Shop, special offer 212. `worn` is a still from the dress room: Winter Night
+// Bells is an effect, so the costume sheets have no picture of it. Ancient Resonance
+// is 31721 in iteminfo_enUS; the Thai client file calls it Resonate Taego.
+const XMAS_COSTUMES: { id: number; name: string; slot: string; isNew: boolean; note?: string; worn?: string }[] = [
+  { id: 31132, name: 'Christmas Wreath', slot: 'หมวกบน', isNew: true },
+  { id: 20592, name: "Santa's Sack", slot: 'ผ้าคลุม', isNew: true, note: "ในไฟล์เกมชื่อ Santa's Pocket" },
+  { id: 19697, name: 'Rudolph Santa Hat', slot: 'หมวกบน', isNew: true },
+  { id: 410295, name: 'Winter Night Bells', slot: 'หมวกกลาง', isNew: true, worn: '/images/costume-worn/410295.webp' },
+  { id: 31721, name: 'Ancient Resonance', slot: 'หมวกบน', isNew: false, note: 'ในไฟล์เกมภาษาไทยชื่อ Resonate Taego' },
+  { id: 410198, name: 'Deviruchi Party', slot: 'หมวกกลาง', isNew: false },
+  { id: 420222, name: 'Consecrate Fides Aureola', slot: 'หมวกล่าง', isNew: false },
+  { id: 20344, name: 'Happy Balloon', slot: 'หมวกล่าง', isNew: false },
 ];
 
 // White Festa, event notice 213.
@@ -460,24 +475,38 @@ export default function Events202612() {
           <p style={{ margin: 0, lineHeight: 1.65 }}>
             ขาย <b>3 – 10 ธ.ค.</b> (UTC) สัปดาห์เดียว · ใหม่ 4 ชิ้น กับของเก่ากลับมาอีก 4 ชิ้น:
           </p>
-          <ul style={{ margin: '8px 0 0', paddingInlineStart: 20, lineHeight: 1.8 }}>
-            <li><Link href="/database/costumes/31132">[Costume] Christmas Wreath</Link> · หมวกบน · ใหม่</li>
-            <li><Link href="/database/costumes/20592">[Costume] Santa&apos;s Sack</Link> · ผ้าคลุม · ใหม่ (ในไฟล์เกมชื่อ Santa&apos;s Pocket)</li>
-            <li><Link href="/database/costumes/19697">[Costume] Rudolph Santa Hat</Link> · หมวกบน · ใหม่</li>
-            <li><Link href="/database/costumes/410295">[Costume] Winter Night Bells</Link> · หมวกกลาง · ใหม่</li>
-            <li>[Costume] Ancient Resonance · หมวกบน · กลับมา</li>
-            <li><Link href="/database/costumes/410198">[Costume] Deviruchi Party</Link> · หมวกกลาง · กลับมา</li>
-            <li><Link href="/database/costumes/420222">[Costume] Consecrate Fides Aureola</Link> · หมวกล่าง · กลับมา</li>
-            <li><Link href="/database/costumes/20344">[Costume] Happy Balloon</Link> · หมวกล่าง · กลับมา</li>
+          <ul className="ev12-cos">
+            {XMAS_COSTUMES.map((c) => {
+              const body = (
+                <>
+                  <span className="ev12-cos__stage">
+                    {c.worn ? <img src={c.worn} alt="ตัวอย่างตอนใส่" width={148} height={157} loading="lazy" /> : <CostumeCell id={c.id} scale={2} box={150} />}
+                  </span>
+                  <span className="ev12-cos__body">
+                    {hasIco(c.id) && <img src={ico(c.id)} alt="" width={28} height={28} loading="lazy" />}
+                    <span>
+                      <b>{c.name}</b>
+                      <small>{c.slot} · <em data-new={c.isNew ? '' : undefined}>{c.isNew ? 'ใหม่' : 'กลับมา'}</em></small>
+                      {c.note && <small>{c.note}</small>}
+                    </span>
+                  </span>
+                </>
+              );
+              return (
+                <li key={c.name}>
+                  <Link href={`/database/costumes/${c.id}`}>{body}</Link>
+                </li>
+              );
+            })}
           </ul>
           <p style={{ marginTop: 10, lineHeight: 1.65 }}>
-            <b>เซิร์ฟ SEA</b>: ขายเป็น <Link href="/database/items/108782"><b>Christmas Scroll</b></Link> สุ่ม ได้คอสตูม 8 ชิ้นนี้ หรือของปลอบใจ (Giant Fly Wing 100ea Box, Special Buff Selection Box,
+            <b>เซิร์ฟ SEA</b>: ขายเป็น <Link href="/database/items/108782" className="ev12-inl"><img src={ico(108782)} alt="" width={24} height={24} loading="lazy" /><b>Christmas Scroll</b></Link> สุ่ม ได้คอสตูม 8 ชิ้นนี้ หรือของปลอบใจ (Giant Fly Wing 100ea Box, Special Buff Selection Box,
             Small Mana Potion ×2, Bubble Gum ×2, Token of Siegfried, Small Healing Potion ×3, Life Insurance) ไม่การันตีชิ้นที่อยากได้ ·
-            <b> เซิร์ฟ EU</b>: กล่องเลือกเอง <Link href="/database/items/201301">Premium Christmas Costume Box</Link> (Christmas Wreath, Santa&apos;s Sack, Ancient Resonance, Deviruchi Party)
-            กับ <Link href="/database/items/201300">Special Christmas Costume Box</Link> (Rudolph Santa Hat, Winter Night Bells, Consecrate Fides Aureola, Happy Balloon)
+            <b> เซิร์ฟ EU</b>: กล่องเลือกเอง <Link href="/database/items/201301" className="ev12-inl"><img src={ico(201301)} alt="" width={24} height={24} loading="lazy" />Premium Christmas Costume Box</Link> (Christmas Wreath, Santa&apos;s Sack, Ancient Resonance, Deviruchi Party)
+            กับ <Link href="/database/items/201300" className="ev12-inl"><img src={ico(201300)} alt="" width={24} height={24} loading="lazy" />Special Christmas Costume Box</Link> (Rudolph Santa Hat, Winter Night Bells, Consecrate Fides Aureola, Happy Balloon)
           </p>
           <p className="muted" style={{ marginTop: 8, fontSize: 13.5 }}>
-            ประกาศไม่บอกราคา · Ancient Resonance ยังหาในตารางไอเทมของเกมไม่เจอ เลยไม่มีลิงก์ · ประกาศ SEA เขียนหัวรายการว่า &ldquo;Cosmic Scroll Contents&rdquo; แต่เป็นรายการของ Christmas Scroll
+            ประกาศไม่บอกราคา · ประกาศ SEA เขียนหัวรายการว่า &ldquo;Cosmic Scroll Contents&rdquo; แต่เป็นรายการของ Christmas Scroll
           </p>
         </div>
       </section>

@@ -33,7 +33,7 @@ export const dynamic = 'force-dynamic';
 // News pages are not nav entries, so they are listed here by hand. One line
 // per page, added the day it ships -- the same "route exists" check the nav
 // tables get from lib/nav-links.test.ts does not cover these, so keep it short.
-export const NEWS_PATHS: string[] = ['/news', '/news/roadmap', '/news/events-2026-11', '/news/patch-2026-10-29', '/news/events-2026-10', '/news/patch-2026-10-15', '/news/guild-hall-of-fame-s1', '/news/patch-2026-10-01', '/news/patch-2026-09-17', '/news/patch-2026-09-03', '/news/battle-pass-summer-2026'];
+export const NEWS_PATHS: string[] = ['/news', '/news/roadmap', '/news/patch-2026-12-03', '/news/patch-2026-11-26', '/news/patch-2026-11-12', '/news/events-2026-11', '/news/patch-2026-10-29', '/news/events-2026-10', '/news/patch-2026-10-15', '/news/guild-hall-of-fame-s1', '/news/patch-2026-10-01', '/news/patch-2026-09-17', '/news/patch-2026-09-03', '/news/battle-pass-summer-2026'];
 
 // data/npcs.json has no per-row timestamp -- it's a static import, not a
 // table with a write path that stamps updated_at. Its own last real change
@@ -52,7 +52,7 @@ const NPCS_DATA_LAST_MODIFIED = '2026-09-10T23:48:03+07:00';
 // page itself comes in through the nav.
 export const CLASS_GUIDE_PATHS: string[] = CLASS_GUIDES.map((guide) => `/guides/classes/${guide.slug}`);
 
-export const EXTRA_STATIC_PATHS: string[] = ['/about', '/advertise', '/privacy', '/database/costumes/drops', ...NEWS_PATHS];
+export const EXTRA_STATIC_PATHS: string[] = ['/about', '/advertise', '/privacy', '/updates', '/database/costumes/drops', ...NEWS_PATHS];
 
 export const STATIC_PATHS: string[] = [
   ...new Set([...PRIMARY_LINKS, ...SECTION_LINKS.database, ...SECTION_LINKS.tools, ...SECTION_LINKS.guides]

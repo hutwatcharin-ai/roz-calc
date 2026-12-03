@@ -41,6 +41,11 @@ export default function NowPlaying({ live, now, moreHref }: { live: NewsItem[]; 
     <section className="nowplay" aria-labelledby="nowplay-h">
       <div className="nowplay__head">
         <h2 id="nowplay-h" className="nowplay__title">▶ NOW PLAYING · ข่าวและกิจกรรม</h2>
+        {/* Always here: the timeline's card gives way when three items are
+            live, which left /news/roadmap with no way in (owner, 3 Dec 2026). */}
+        <Link href={TIMELINE.href} className="nowplay__more">
+          ไทม์ไลน์ →
+        </Link>
         {moreHref && (
           <Link href={moreHref} className="nowplay__more">
             ดูข่าวทั้งหมด →

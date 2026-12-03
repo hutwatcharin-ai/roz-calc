@@ -23,8 +23,8 @@ const ZOOM = 1.6;
 export default function CostumeSpin({ id, name, sheet, garment }: {
   id: number;
   name: string;
-  /** the still picture: sheet url and one cell's size */
-  sheet: { src: string; w: number; h: number };
+  /** the still picture: sheet url and one cell's size; none for an effect-only costume */
+  sheet?: { src: string; w: number; h: number };
   garment: boolean;
 }) {
   const [sex, setSex] = useState<Sex>('m');
@@ -37,8 +37,8 @@ export default function CostumeSpin({ id, name, sheet, garment }: {
   return (
     <div className="cspin">
       <div className="cspin__box">
-        <DressStage look={look} zoomable={false} startZoom={ZOOM} onTurn={setDir} onReady={() => setLive(true)} />
-        {!live && (
+        <DressStage look={look} wheelAfterClick startZoom={sheet ? ZOOM : 1.3} onTurn={setDir} onReady={() => setLive(true)} />
+        {!live && sheet && (
           <span
             className="cspin__still"
             role="img"
@@ -54,7 +54,7 @@ export default function CostumeSpin({ id, name, sheet, garment }: {
           />
         )}
       </div>
-      <p className="cspin__hint">↔ ลากที่ตัวละครเพื่อหมุนดูรอบตัว</p>
+      <p className="cspin__hint">↔ ลากเพื่อหมุน · กด + − เพื่อซูม หรือคลิกแล้วหมุนล้อเมาส์</p>
       <div className="cfit__ctrl">
         {VIEWS.map((v) => (
           <button key={v.dir} type="button" className="cfit__btn" aria-pressed={dir === v.dir} onClick={() => setDir(v.dir)}>

@@ -1,0 +1,13 @@
+/* /updates: what the site has added, by month and day (3 Dec 2026). */
+.upd__jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
+.upd__jump a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid var(--cyan); border-radius: 8px; background: var(--panel); color: var(--cyan); font-weight: 700; text-decoration: none; }
+.upd__jump a:hover { background: rgba(61, 232, 255, .12); }
+.upd__jump small { color: var(--dim); font-weight: 400; }
+.upd__month { margin-top: 28px; scroll-margin-top: 150px; }
+.upd__month > h2 { margin: 0 0 4px; font: 700 20px/1.5 var(--font-sarabun), sans-serif; color: var(--yellow); }
+.upd__day { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid var(--hair); }
+.upd__day > time { color: var(--pink); font-weight: 700; font-size: 14px; line-height: 1.7; }
+.upd__day ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.upd__day li a { display: inline-block; padding-block: 8px; margin-block: -8px; color: var(--text, #fff); font-weight: 700; font-size: 16px; line-height: 1.6; }
+.upd__day li p { margin: 2px 0 0; max-width: 75ch; color: var(--dim); font-size: 14px; line-height: 1.7; }
+@media (max-width: 640px) { .upd__day { grid-template-columns: minmax(0, 1fr); gap: 4px; } }

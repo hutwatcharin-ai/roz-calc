@@ -7,7 +7,7 @@ import DropperGrid, { type Dropper } from '@/components/DropperGrid';
 import { TwDroppersCard } from '@/components/TwDropReports';
 import { twReportsFor } from '@/lib/costume-drops-tw';
 import FarmSpots from '@/components/FarmSpots';
-import CostumeFit from '@/components/CostumeFit';
+import CostumeFit, { inDressRoom } from '@/components/CostumeFit';
 import { costumeArt, costumeFit } from '@/lib/costume-fit';
 import ItemFormerNameLine from '@/components/ItemFormerNameLine';
 import ThaiAliasLine from '@/components/ThaiAliasLine';
@@ -96,7 +96,7 @@ export default function GearDetail({
   // 29 Oct 2026: ordinary headgear has fitting-room sheets too (owner: "a
   // preview for every hat"), so an equipment page with one uses the layout.
   const fitted =
-    (section.recentKind === 'costume' && (costumeFit(item.id) !== null || costumeArt(item.id) !== null)) ||
+    (section.recentKind === 'costume' && (costumeFit(item.id) !== null || costumeArt(item.id) !== null || inDressRoom(item.id))) ||
     (section.recentKind === 'equipment' && costumeFit(item.id) !== null);
   // Weight, DEF/MDEF, weapon element and the refine totals from prontera.info
   // (lib/item-effects). A costume is never refined, so it shows no refine tile.
@@ -150,6 +150,16 @@ export default function GearDetail({
   ) : null;
 
   const heroArt = itemArt(item.id);
+
+  const descriptionCard = item.description && (
+      <div className="card" style={{ marginTop: 20 }}>
+        <h2 className="section-title">คำอธิบาย</h2>
+        <DescriptionLanguageToggle
+          thaiLines={gameThaiDescription(item.id) ?? composeThaiDescription(item.description, dict).map((l) => l.thai ?? l.source)}
+          englishLines={item.description.split('\n').map((l: string) => l.replace(/\^[0-9a-fA-F]{6}/g, '').trim()).filter((l: string) => l !== '')}
+        />
+      </div>
+    );
 
   return (
     <main className="shell" style={{ paddingBlock: 32 }}>
@@ -392,9 +402,18 @@ export default function GearDetail({
       {fitted && dropsCard}
       </div>
       {fitted && <CostumeFit id={item.id} name={item.name_en} />}
+      {/* Beside the fitting room, not under it: a costume with no droppers
+          left a blank the height of the stage (owner, 3 Dec 2026). After it
+          in the source, so phones still show the fitting room first. */}
+      {fitted && (
+        <div className="costumetop__desc">
+          <ItemEffectsCard id={item.id} />
+          {descriptionCard}
+        </div>
+      )}
       </div>
 
-      <ItemEffectsCard id={item.id} />
+      {!fitted && <ItemEffectsCard id={item.id} />}
 
       {randomOptions && randomOptions.length > 0 && (
         <div style={{ marginTop: 20 }}>
@@ -425,15 +444,7 @@ export default function GearDetail({
           not point back. */}
       <ItemQuests itemId={item.id} />
 
-      {item.description && (
-        <div className="card" style={{ marginTop: 20 }}>
-          <h2 className="section-title">คำอธิบาย</h2>
-          <DescriptionLanguageToggle
-            thaiLines={gameThaiDescription(item.id) ?? composeThaiDescription(item.description, dict).map((l) => l.thai ?? l.source)}
-            englishLines={item.description.split('\n').map((l: string) => l.replace(/\^[0-9a-fA-F]{6}/g, '').trim()).filter((l: string) => l !== '')}
-          />
-        </div>
-      )}
+      {!fitted && descriptionCard}
 
       {/* One liftable sentence carrying the same facts as the tiles (GEO
           audit): a crawler or an answer engine can quote it whole. Below the

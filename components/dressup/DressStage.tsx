@@ -55,11 +55,13 @@ function middleOf(out: { w: number; h: number; data: Uint8ClampedArray }): { x: 
   return { x: Math.round(((x0 + x1) / 2 / out.w) * 100), y: Math.round(((y0 + y1) / 2 / out.h) * 100) };
 }
 
-export default function DressStage({ look, onTurn, scene: backdrop = 'neon', zoomable = true, startZoom = 1, onReady }: {
+export default function DressStage({ look, onTurn, scene: backdrop = 'neon', zoomable = true, wheelAfterClick = false, startZoom = 1, onReady }: {
   look: Look;
   onTurn?: (dir: number) => void;
-  /** false on a page that scrolls past the stage (a costume page): no wheel or pinch zoom, no buttons */
+  /** false: no wheel or pinch zoom, no buttons */
   zoomable?: boolean;
+  /** on a page that scrolls past the stage (a costume page): the wheel zooms only once the stage has been clicked */
+  wheelAfterClick?: boolean;
   /** the zoom it opens at (kept when not zoomable) */
   startZoom?: number;
   /** called once the first picture is drawn */
@@ -91,6 +93,8 @@ export default function DressStage({ look, onTurn, scene: backdrop = 'neon', zoo
     () => (scene && scene.fx.length ? fxFit(scene.fx.map((f) => f.fx), { x: centre.x * 2, y: centre.y * 2 }, FEET) : 1),
     [scene, centre],
   );
+  /** where the reset button goes back to */
+  const base = fit < 1 ? 1 : Math.max(startZoom, fit);
   useEffect(() => {
     setZoom((z) => (fit < 1 ? fit : Math.max(1, z)));
   }, [fit]);
@@ -180,12 +184,13 @@ export default function DressStage({ look, onTurn, scene: backdrop = 'neon', zoo
     const el = stage.current;
     if (!el || !zoomable) return;
     const onWheel = (e: WheelEvent) => {
+      if (wheelAfterClick && document.activeElement !== el) return;
       e.preventDefault();
       setZoom((z) => clampZoom(z * (e.deltaY < 0 ? 1.15 : 1 / 1.15), fit));
     };
     el.addEventListener('wheel', onWheel, { passive: false });
     return () => el.removeEventListener('wheel', onWheel);
-  }, [zoomable, fit]);
+  }, [zoomable, wheelAfterClick, fit]);
 
   const spread = () => {
     const [a, b] = [...touches.current.values()];
@@ -207,7 +212,7 @@ export default function DressStage({ look, onTurn, scene: backdrop = 'neon', zoo
       data-scene={backdrop}
       data-turn={onTurn ? '' : undefined}
       tabIndex={0}
-      aria-label={[onTurn && 'ลากซ้ายขวาเพื่อหมุน', zoomable && 'หมุนล้อเมาส์หรือถ่างสองนิ้วเพื่อซูม'].filter(Boolean).join(' ')}
+      aria-label={[onTurn && 'ลากซ้ายขวาเพื่อหมุน', zoomable && (wheelAfterClick ? 'คลิกแล้วหมุนล้อเมาส์หรือถ่างสองนิ้วเพื่อซูม' : 'หมุนล้อเมาส์หรือถ่างสองนิ้วเพื่อซูม')].filter(Boolean).join(' ')}
       onPointerDown={(e) => {
         if (e.button !== 0) return;
         touches.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -250,7 +255,7 @@ export default function DressStage({ look, onTurn, scene: backdrop = 'neon', zoo
       {zoomable && <div className="dress__zoom" onPointerDown={(e) => e.stopPropagation()}>
         <button type="button" aria-label="ซูมเข้า" disabled={zoom >= ZOOM_MAX} onClick={() => setZoom((z) => clampZoom(z + 0.25, fit))}>+</button>
         <button type="button" aria-label="ซูมออก" disabled={zoom <= fit} onClick={() => setZoom((z) => clampZoom(z - 0.25, fit))}>−</button>
-        {zoom > Math.max(1, fit) && <button type="button" aria-label="กลับขนาดเดิม" className="dress__zoomreset" onClick={() => setZoom(Math.max(1, fit))}>{zoom.toFixed(1)}x</button>}
+        {zoom > base && <button type="button" aria-label="กลับขนาดเดิม" className="dress__zoomreset" onClick={() => setZoom(base)}>{zoom.toFixed(1)}x</button>}
       </div>}
       {status === 'unavailable' && (
         <div className="dress__msg dress__msg--err" role="alert">

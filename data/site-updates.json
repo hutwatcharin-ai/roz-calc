@@ -4,6 +4,9 @@
     "added": "2026-09-28"
   },
   "items": [
+    {"date": "2026-12-03", "href": "/news/patch-2026-12-03", "title": "แพทช์ 3 ธ.ค.: อีเวนต์คริสต์มาสครบในหน้าเดียว", "note": "Snowy Gifts, Find the Santa, White Festa พร้อม /navi และขั้นตอน · คอสตูมคริสต์มาสใน KP Shop"},
+    {"date": "2026-12-03", "href": "/database/costumes/20592", "title": "หน้าคอสตูม: ซูมตัวละครได้แล้ว", "note": "กด + − ในห้องลองชุด ถ่างสองนิ้วในมือถือ หรือคลิกตัวละครแล้วหมุนล้อเมาส์ · ลองใส่คอสตูมใหม่ 26 พ.ย. และ 3 ธ.ค. ได้แล้ว"},
+    {"date": "2026-12-02", "href": "/tools/leveling-spots?mode=zeny", "title": "หาเงิน: เรียงตาม zeny ต่อชั่วโมง", "note": "สลับไปเรียงตามทั้งคืนที่ปล่อยบอทได้"},
     {"date": "2026-12-02", "href": "/database/maps/prt_fild08", "title": "แผนที่ทุกแมพมีจุด NPC เปลี่ยน Channel และ NPC ไป Hidden World แล้ว", "note": "สี่เหลี่ยมฟ้า = Channel Transfer Device · ข้าวหลามตัดแดง = Mysterious Guide · กดก๊อป /navi ใต้แผนที่ได้เลย · พิกัดจากไฟล์ของตัวเกม Global"},
     {"date": "2026-12-02", "href": "/guides/mvp#pvp", "title": "Hidden World ครบทุกแมพ พร้อม /navi ไปหา Mysterious Guide", "note": "แยกดันเจี้ยนกับทุ่ง กดก๊อป /navi ได้ทุกแมพ · เดิมมีแค่รายชื่อแมพจากประกาศไต้หวัน"},
     {"date": "2026-12-02", "href": "/database/equipment", "title": "ราคาขาย NPC อัปเดตเพิ่ม", "note": "อาวุธและของอีกหลายชิ้นมีราคาขายให้ NPC แล้ว ดูได้ในหน้ารายละเอียดของแต่ละชิ้น"},

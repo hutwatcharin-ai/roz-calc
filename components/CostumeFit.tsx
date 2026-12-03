@@ -8,7 +8,7 @@ import { INDEX } from '@/lib/dress-up/look';
 import CostumeSpin from '@/components/CostumeSpin';
 
 /** Whether the dress room draws the item on some class, its sprite or its hat effect (so the link opens wearing it). */
-const inDressRoom = (id: number) => {
+export const inDressRoom = (id: number) => {
   const it = INDEX.items[String(id)];
   return !!it && (it[2] !== 0 || INDEX.fx?.[String(id)] !== undefined);
 };
@@ -32,6 +32,7 @@ export default function CostumeFit({ id, name }: { id: number; name: string }) {
       return (
         <section className="cfit cfit--art" aria-label={`ลองใส่ ${name}`}>
           <p className="cfit__label">▶ COSTUME EFFECT</p>
+          <CostumeSpin id={id} name={name} garment={false} />
           <a className="cfit__go" href={`/tools/dress-up?wear=${id}`}>▶ ลองใส่ในห้องแต่งตัว</a>
         </section>
       );

@@ -9,6 +9,9 @@
 .siteupd__title { margin: 0 0 6px; font: 700 16px/1.5 var(--font-sarabun), sans-serif; color: var(--yellow); }
 .siteupd__list { margin: 0; padding-inline-start: 18px; display: flex; flex-direction: column; gap: 2px; line-height: 1.6; font-size: 14px; }
 .siteupd__list a { display: inline-block; padding-block: 8px; margin-block: -8px; }
+.siteupd__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+.siteupd__head .siteupd__title { margin: 0; }
+.siteupd__all { display: inline-flex; align-items: center; min-height: 44px; margin-block: -10px; padding-left: 12px; color: var(--cyan); font-size: 12.5px; }
 
 /* Layout C (owner's pick, 26 Oct 2026): six tool tiles beside the site
    updates, the news below. */
