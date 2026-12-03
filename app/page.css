@@ -44,8 +44,11 @@
 
 /* ---- Christmas dress, 1-27 Dec (lib/season.ts; owner, 3 Dec 2026). */
 .home--xmas { --xred: #FF4D5E; --xgreen: #3DDC84; --xgold: #FFD25E; --xsnow: #F4FAFF; position: relative; }
-.xsnow {
-  position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.45;
+/* The layer itself moves (transform, one tile per loop) so the browser only
+   slides it; animating background-position repainted the whole screen. */
+.xsnow { position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; opacity: 0.45; }
+.xsnow::before {
+  content: ''; position: absolute; inset: -260px 0 0; will-change: transform;
   background-image:
     radial-gradient(2px 2px at 20px 30px, rgba(255, 255, 255, 0.9), transparent 60%),
     radial-gradient(2px 2px at 140px 90px, rgba(255, 255, 255, 0.7), transparent 60%),
@@ -55,7 +58,7 @@
   background-size: 380px 260px;
   animation: xsnow-fall 14s linear infinite;
 }
-@keyframes xsnow-fall { from { background-position: 0 0; } to { background-position: 60px 260px; } }
+@keyframes xsnow-fall { to { transform: translate3d(0, 260px, 0); } }
 
 .home--xmas .homehero {
   border-color: var(--xgreen);
@@ -91,7 +94,7 @@
 }
 .home--xmas .arcade__hud--right, .home--xmas .arcade__start { color: var(--xred); text-shadow: 0 0 8px var(--xred); }
 .arcade__snow {
-  position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  position: absolute; inset: -120px 0 0; z-index: 3; pointer-events: none; will-change: transform;
   background-image:
     radial-gradient(2px 2px at 10px 20px, #fff, transparent 60%),
     radial-gradient(2px 2px at 70px 60px, rgba(255, 255, 255, 0.8), transparent 60%),
@@ -100,7 +103,7 @@
   background-size: 150px 120px;
   animation: arcade-snow 6s linear infinite;
 }
-@keyframes arcade-snow { from { background-position: 0 0; } to { background-position: 20px 120px; } }
+@keyframes arcade-snow { to { transform: translate3d(0, 120px, 0); } }
 .arcade__santa {
   position: absolute; z-index: 0; right: 10%; bottom: 26%; width: 40px; height: 64px;
   background: url('/images/events/2026-12-03/santa.png') center / contain no-repeat;
@@ -124,6 +127,6 @@
 .home--xmas .siteupd { border-color: rgba(61, 220, 132, 0.45); }
 
 @media (prefers-reduced-motion: reduce) {
-  .xsnow, .xlights, .arcade__snow { animation: none; }
+  .xsnow::before, .xlights, .arcade__snow { animation: none; }
 }
 .home--xmas .arcade__hud { top: 34px; }

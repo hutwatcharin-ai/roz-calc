@@ -42,8 +42,11 @@
 .ev12page .evsec--yellow { --ec: var(--xgold); }
 
 /* Falling snow: two layers of dots drifting down at different speeds. */
-.ev12-snow {
-  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+/* The layer itself moves (transform, one tile per loop) so the browser only
+   slides it; animating background-position repainted the whole screen. */
+.ev12-snow { position: fixed; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; opacity: 0.55; }
+.ev12-snow::before {
+  content: ''; position: absolute; inset: -260px 0 0; will-change: transform;
   background-image:
     radial-gradient(2px 2px at 20px 30px, rgba(255, 255, 255, 0.9), transparent 60%),
     radial-gradient(2px 2px at 140px 90px, rgba(255, 255, 255, 0.7), transparent 60%),
@@ -51,11 +54,10 @@
     radial-gradient(2px 2px at 80px 220px, rgba(255, 255, 255, 0.6), transparent 60%),
     radial-gradient(3px 3px at 330px 40px, rgba(255, 255, 255, 0.7), transparent 60%);
   background-size: 380px 260px;
-  opacity: 0.55;
   animation: ev12-fall 14s linear infinite;
 }
 .ev12-snow::after {
-  content: ''; position: absolute; inset: 0;
+  content: ''; position: absolute; inset: -240px 0 0; will-change: transform;
   background-image:
     radial-gradient(1.5px 1.5px at 60px 50px, rgba(255, 255, 255, 0.8), transparent 60%),
     radial-gradient(1.5px 1.5px at 190px 140px, rgba(255, 255, 255, 0.6), transparent 60%),
@@ -63,8 +65,8 @@
   background-size: 320px 240px;
   animation: ev12-fall-slow 24s linear infinite;
 }
-@keyframes ev12-fall { from { background-position: 0 0; } to { background-position: 60px 260px; } }
-@keyframes ev12-fall-slow { from { background-position: 0 0; } to { background-position: -40px 240px; } }
+@keyframes ev12-fall { to { transform: translate3d(0, 260px, 0); } }
+@keyframes ev12-fall-slow { to { transform: translate3d(0, 240px, 0); } }
 
 /* Hero: red and green frame, snow cap, a string of lights, the two NPCs. */
 .ev12-hero {
@@ -148,7 +150,7 @@
 .ev12page .ev12-pool li:hover, .ev12page .ev12-shop a:hover, .ev12page .evmat:hover { border-color: var(--xgold); }
 
 @media (prefers-reduced-motion: reduce) {
-  .ev12-snow, .ev12-snow::after, .ev12-lights { animation: none; }
+  .ev12-snow::before, .ev12-snow::after, .ev12-lights { animation: none; }
 }
 
 /* White Festa: Promoter towns, daily quest cards, snowman buffs. */

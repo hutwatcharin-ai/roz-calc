@@ -9,7 +9,7 @@
 // Sources, in order of trust:
 //   - the official notices on roz.mygnjoy.com (event 210 Snowy Gifts Login
 //     Event, event 211 Find the Santa!, both 3 Dec): dates, NPC places, the
-//     gift bag's reward pool and weights, the token exchange, the weekly
+//     gift bag's reward pool, the token exchange, the weekly
 //     reward boxes;
 //   - the client patched on 3 Dec (System and the GRF snapshot
 //     weekly/2026-12-03): item ids and icons; Ribello's and Santa's pictures
@@ -46,8 +46,14 @@ const IMG = '/images/events/2026-12-03';
 
 // Item icons are PNG for items imported from the client, GIF for older ones.
 const ICON_DIR = path.join(process.cwd(), 'public', 'images', 'items');
-const ico = (id: number) =>
-  fs.existsSync(path.join(ICON_DIR, `${id}.png`)) ? `/images/items/${id}.png` : `/images/items/${id}.gif`;
+// The bound Let It Snow (401156) has no icon file; the plain one's is the same hat.
+const ICON_OF: Record<number, number> = { 401156: 31390 };
+const ico = (raw: number) => {
+  const id = ICON_OF[raw] ?? raw;
+  return fs.existsSync(path.join(ICON_DIR, `${id}.png`)) ? `/images/items/${id}.png` : `/images/items/${id}.gif`;
+};
+
+const hasIco = (id: number) => ['png', 'gif'].some((e) => fs.existsSync(path.join(ICON_DIR, `${id}.${e}`)));
 
 const Tag = () => <span className="unverified">จากไฟล์เกม</span>;
 
@@ -113,22 +119,23 @@ const WEEKS: { n: number; days: string; thai: string; box: Mat[] }[] = [
   },
 ];
 
-// The gift bag's random pool, notice event 210 (weight as printed).
+// The gift bag's random pool, notice event 210. The notice's "Weight" is the
+// item's carry weight, not a drop chance; no chances are announced.
 // Two names differ from the client's item table; matched by the item text
-// (same effect and weight): Honey Herbal Tea = Herbal Honey Tea 12048,
+// (same effect): Honey Herbal Tea = Herbal Honey Tea 12048,
 // Lutie Lady's Pancake = Lutie's Cookie 12045 ("a sweet pancake ... the lady
 // from Lutie").
-const POOL: { id?: number; name: string; fx: string; w: number }[] = [
-  { id: 539, name: 'Piece of Cake', fx: 'ฟื้น HP', w: 10 },
-  { id: 12048, name: 'Honey Herbal Tea', fx: 'INT +3', w: 5 },
-  { id: 12059, name: 'Lutie Cold Noodle', fx: 'AGI +4', w: 5 },
-  { id: 12062, name: 'Chocolate Mousse Cake', fx: 'DEX +2', w: 5 },
-  { id: 12045, name: "Lutie Lady's Pancake", fx: 'STR +5', w: 5 },
-  { id: 530, name: 'Candy Cane', fx: 'ฟื้น HP ~105', w: 4 },
-  { id: 662, name: 'Authoritative Badge', fx: 'วิ่งเร็วขึ้นช่วงสั้น', w: 3 },
-  { id: 529, name: 'Candy', fx: 'ฟื้น HP ~45', w: 3 },
-  { id: 23657, name: '[Event] Life Insurance', fx: 'ตายไม่เสีย EXP 30 นาที (ครั้งเดียว)', w: 1 },
-  { id: 23725, name: '[Event] Premium Course Meal', fx: 'All Stats +5 ATK/MATK +20 30 นาที', w: 1 },
+const POOL: { id?: number; name: string; fx: string }[] = [
+  { id: 539, name: 'Piece of Cake', fx: 'ฟื้น HP' },
+  { id: 12048, name: 'Honey Herbal Tea', fx: 'INT +3' },
+  { id: 12059, name: 'Lutie Cold Noodle', fx: 'AGI +4' },
+  { id: 12062, name: 'Chocolate Mousse Cake', fx: 'DEX +2' },
+  { id: 12045, name: "Lutie Lady's Pancake", fx: 'STR +5' },
+  { id: 530, name: 'Candy Cane', fx: 'ฟื้น HP ~105' },
+  { id: 662, name: 'Authoritative Badge', fx: 'วิ่งเร็วขึ้นช่วงสั้น' },
+  { id: 529, name: 'Candy', fx: 'ฟื้น HP ~45' },
+  { id: 23657, name: '[Event] Life Insurance', fx: 'ตายไม่เสีย EXP 30 นาที (ครั้งเดียว)' },
+  { id: 23725, name: '[Event] Premium Course Meal', fx: 'All Stats +5 ATK/MATK +20 30 นาที' },
 ];
 
 // White Festa, event notice 213.
@@ -154,13 +161,13 @@ const DAILY = [
   { n: 3, title: 'Staying Warm This Winter', img: 'cotty', w: 32, at: '124/238', what: 'เก็บ Warm Cotton ×10 ให้ Cotty' },
   { n: 4, title: 'White Festa Card Exchange', img: 'twinkle', w: 30, at: '217/212', what: 'รวบรวมการ์ดตัวอักษรให้ครบคำที่ Twinkle ขอ' },
 ];
-const FESTA_POOL: { id: number; name: string; fx: string; w?: number; costume?: boolean }[] = [
+const FESTA_POOL: { id: number; name: string; fx: string; costume?: boolean }[] = [
   { id: 31887, name: '[Costume] Pure Love Muffler', fx: 'คอสตูมหัวล่าง', costume: true },
-  { id: 23549, name: 'Snow Cookie', fx: 'ฟื้น HP 5% · HIT +30 10 นาที', w: 5 },
-  { id: 23550, name: 'Winter Cookie', fx: 'ฟื้น HP 5% · ATK +4% 10 นาที', w: 5 },
-  { id: 23551, name: 'Festi Cookie', fx: 'ฟื้น HP 5% · ดีเลย์หลังตี −10% 10 นาที', w: 5 },
-  { id: 23552, name: 'Flora Cookie', fx: 'ฟื้น HP 5% · MATK +3% 10 นาที', w: 5 },
-  { id: 23548, name: 'Ice Candy', fx: 'ฟื้น HP 5% SP 5% · มีโอกาสแข็งตัวเอง', w: 2 },
+  { id: 23549, name: 'Snow Cookie', fx: 'ฟื้น HP 5% · HIT +30 10 นาที' },
+  { id: 23550, name: 'Winter Cookie', fx: 'ฟื้น HP 5% · ATK +4% 10 นาที' },
+  { id: 23551, name: 'Festi Cookie', fx: 'ฟื้น HP 5% · ดีเลย์หลังตี −10% 10 นาที' },
+  { id: 23552, name: 'Flora Cookie', fx: 'ฟื้น HP 5% · MATK +3% 10 นาที' },
+  { id: 23548, name: 'Ice Candy', fx: 'ฟื้น HP 5% SP 5% · มีโอกาสแข็งตัวเอง' },
   { id: 107725, name: '[Event] Blue Potion 10 Box', fx: 'Blue Potion 10 ขวด' },
   { id: 23506, name: '20 White Potion (Bound) Box', fx: 'White Potion 20 ขวด' },
 ];
@@ -287,12 +294,11 @@ export default function Events202612() {
               ) : (
                 <span className="ev12-plain"><span><b>{p.name}</b> <small>{p.fx}</small></span></span>
               )}
-              <em>น้ำหนัก {p.w}</em>
             </li>
           ))}
         </ul>
         <p className="evnote">
-          ตัวเลขน้ำหนักตามที่ประกาศลงไว้ ยิ่งมากยิ่งออกบ่อย · ชื่อในเกมต่างจากประกาศ 2 ชิ้น: Honey Herbal Tea = Herbal Honey Tea · Lutie Lady&apos;s Pancake = Lutie&apos;s Cookie (คำอธิบายและค่าตรงกัน) <Tag />
+          ประกาศไม่บอกโอกาสออกของแต่ละชิ้น · ชื่อในเกมต่างจากประกาศ 2 ชิ้น: Honey Herbal Tea = Herbal Honey Tea · Lutie Lady&apos;s Pancake = Lutie&apos;s Cookie (คำอธิบายและค่าตรงกัน) <Tag />
         </p>
       </section>
 
@@ -430,15 +436,14 @@ export default function Events202612() {
           {FESTA_POOL.map((p) => (
             <li key={p.name}>
               <Link href={p.costume ? `/database/costumes/${p.id}` : `/database/items/${p.id}`}>
-                <img src={ico(p.id)} alt="" width={24} height={24} loading="lazy" />
+                {hasIco(p.id) && <img src={ico(p.id)} alt="" width={24} height={24} loading="lazy" />}
                 <span><b>{p.name}</b> <small>{p.fx}</small></span>
               </Link>
-              <em>{p.w ? `น้ำหนัก ${p.w}` : '—'}</em>
             </li>
           ))}
         </ul>
         <p className="evnote">
-          กล่อง คุกกี้ Ice Candy และ Winter Snowflake หายเมื่ออีเวนต์จบ · น้ำหนักตามที่ประกาศลงไว้ (ช่อง &ldquo;—&rdquo; ประกาศไม่บอก)
+          กล่อง คุกกี้ Ice Candy และ Winter Snowflake หายเมื่ออีเวนต์จบ · ประกาศไม่บอกโอกาสออกของแต่ละชิ้น
         </p>
       </section>
 
