@@ -1,6 +1,6 @@
 {
   "cursor": {
-    "1562409676228792371": "1577231741268140085"
+    "1562409676228792371": "1577928870877995120"
   },
   "posts": [
     {
@@ -244,6 +244,34 @@
       "urgent": true,
       "at": "2026-12-01T07:55:50.667000+00:00",
       "done": true
+    },
+    {
+      "id": "1577607752937906267",
+      "file": "posts/2026-12-02-1577607752937906267.md",
+      "title": "[Notice] Scheduled Maintenance Reminder – December 3, 2026",
+      "kind": "official",
+      "urgent": true,
+      "at": "2026-12-02T08:49:58.835000+00:00",
+      "done": false
+    },
+    {
+      "id": "1577852089068163180",
+      "file": "posts/2026-12-03-1577852089068163180.md",
+      "title": "[Notice] Ragnarok Zero: Global Scheduled Maintenance Has Begun – December 3, 2026",
+      "kind": "official",
+      "urgent": false,
+      "at": "2026-12-03T01:00:53.108000+00:00",
+      "done": true,
+      "notice": true
+    },
+    {
+      "id": "1577928870877995120",
+      "file": "posts/2026-12-03-1577928870877995120.md",
+      "title": "[Notice] Ragnarok Zero: Global Scheduled Maintenance Completed – December 3, 2026",
+      "kind": "official",
+      "urgent": true,
+      "at": "2026-12-03T06:05:59.318000+00:00",
+      "done": false
     }
   ]
 }
