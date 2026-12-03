@@ -172,10 +172,10 @@ const FESTA_NPCS = [
   { img: 'card-machine', name: 'Card Exchange Machine', role: 'แลกการ์ดครบชุด', at: '169/178', w: 52 },
 ];
 const DAILY = [
-  { n: 1, title: 'Attention Needed', img: 'sparkle', w: 40, at: '159/127', what: 'ช่วย Sparkle เตรียมขนมให้แขกที่ยังอยู่ในงาน' },
-  { n: 2, title: 'Make a Snowflake Bouquet', img: 'marin', w: 44, at: '172/162', what: 'ส่ง Magical Snowflake ×5 (ดรอปจาก Snow Pupil) กับ Carrot ×1 ให้ Marin', buff: true },
+  { n: 1, title: 'Attention Needed', img: 'sparkle', w: 40, at: '159/127', what: 'ส่ง Sweet Potato ×3 และล่า Your Gift Box ×5 ตัว แล้วคุย Sparkle' },
+  { n: 2, title: 'Make a Snowflake Bouquet', img: 'marin', w: 44, at: '172/162', what: 'ส่ง Magical Snowflake (ดรอปจาก Snow Pupil) กับ Carrot ×1 ให้ Marin · ประกาศเขียน ×5 แต่ไฟล์เกมเขียน ×10 เตรียมไป ×10', buff: true },
   { n: 3, title: 'Staying Warm This Winter', img: 'cotty', w: 32, at: '124/238', what: 'เก็บ Warm Cotton ×10 ให้ Cotty' },
-  { n: 4, title: 'White Festa Card Exchange', img: 'twinkle', w: 30, at: '217/212', what: 'รวบรวมการ์ดตัวอักษรให้ครบคำที่ Twinkle ขอ' },
+  { n: 4, title: 'White Festa Card Exchange', img: 'twinkle', w: 30, at: '217/212', what: 'Twinkle ให้ 1 คำ: SNOW (4 ใบ) · WHITE (5) · FESTIVAL (8) · DECEMBER (8 ใช้ E 3 ใบ) หาการ์ดครบแล้วมาส่ง' },
 ];
 const FESTA_POOL: { id: number; name: string; fx: string; costume?: boolean }[] = [
   { id: 31887, name: '[Costume] Pure Love Muffler', fx: 'คอสตูมหัวล่าง', costume: true },
@@ -235,7 +235,7 @@ export default function Events202612() {
           <li><a href="#maint"><span style={{ gridRow: '1 / 3', justifySelf: 'center', fontSize: 28 }}>⏱</span><span>ปิดปรับปรุง</span><small>เริ่ม 08:00 น. · KP ลด 10% รอบ 2 จบ</small></a></li>
         </ul>
         <p className="muted evhero__src">
-          วัน พิกัด NPC รางวัล และราคาแลกจากประกาศทางการ · รหัสไอเทม ไอคอน และรูป NPC จากไฟล์เกม 3 ธ.ค.
+          วัน รางวัล และราคาแลกจากประกาศทางการ · ขั้นตอนเควสและพิกัดตัวร้ายจากไฟล์เกม ยังไม่ได้ลองในเกม · รหัสไอเทม ไอคอน และรูป NPC จากไฟล์เกม 3 ธ.ค.
         </p>
       </header>
 
@@ -267,7 +267,7 @@ export default function Events202612() {
         <h3 className="evh">วิธีรับ</h3>
         <ol className="evsteps">
           <li>คุย <b>Ribello</b> ที่ Prontera <NaviCopy cmd="/navi prontera 146/86" /> (ตัวที่ Lutie <NaviCopy cmd="/navi xmas 146/134" /> เริ่ม 10 ธ.ค.)</li>
-          <li>เลือก <b>&ldquo;I&apos;d like a gift!&rdquo;</b> รับ <Link href="/database/items/108658">[Event] Snowy Gift Bag</Link> ×1 · <b>วันละครั้ง</b></li>
+          <li>เลือก <b>&ldquo;I&apos;d like a gift!&rdquo;</b> รับ <Link href="/database/items/108658">[Event] Snowy Gift Bag</Link> ×1 · <b>วันละครั้ง</b> รีเซ็ต 11:00 น. <Tag /></li>
           <li>เปิดถุง ได้ <Link href="/database/items/1003380">[Event] Snowy Gift Token</Link> ×1 แน่นอน กับของสุ่มอีก 1 ชิ้นจากรายการข้างล่าง</li>
           <li>Token ครบแล้ว กลับไปคุย Ribello เลือก <b>&ldquo;I&apos;d like to exchange tokens.&rdquo;</b> เปิดร้านแลก</li>
         </ol>
@@ -391,23 +391,54 @@ export default function Events202612() {
         </div>
 
         <h3 className="evh">เควสหลัก (ทำครั้งเดียว ตามลำดับ)</h3>
+        <h4 className="ev12-q">1 · Make a Snowflake Bouquet <Tag /></h4>
         <ol className="evsteps">
+          <li>คุย <b>Winter</b> <NaviCopy cmd="/navi aldebaran 174/164" /> รับเควส</li>
           <li>
-            <b>Make a Snowflake Bouquet</b> · คุย <b>Winter</b> ผู้ดูแลเทศกาล <NaviCopy cmd="/navi aldebaran 174/164" /> ฟังที่มาของ White Festa แล้วช่วยไม่ให้ตุ๊กตาหิมะละลาย
+            ล่า <b>Snow Pupil</b> เก็บให้ครบ
+            <ul className="evmats">{[{ id: 25425, name: 'Magical Snowflake', qty: 10 }].map(item)}</ul>
+          </li>
+          <li>
+            กลับไปส่ง <b>Winter</b> <NaviCopy cmd="/navi aldebaran 174/164" /> จบเควส รับรางวัล
             <ul className="evmats">{[
               { id: 108632, name: 'White Festa Gift Box', qty: 10 },
               { id: 1270114, name: 'Winter Snowflake', qty: 1 },
             ].map(item)}</ul>
             <span className="evsmall">+ เลือกบัฟตุ๊กตาหิมะ 1 แบบ (10 นาที ดูตารางข้างล่าง)</span>
           </li>
+        </ol>
+        <h4 className="ev12-q">2 · Time, Please Stop <Tag /></h4>
+        <ol className="evsteps">
+          <li>ไปแถวหอนาฬิกา คุยกับคนที่มางาน <NaviCopy cmd="/navi aldebaran 162/127" /> แล้วคุย <b>Sparkle</b> ที่กำลังร้องไห้ <NaviCopy cmd="/navi aldebaran 159/127" /></li>
           <li>
-            <b>Time, Please Stop</b> · คุย <b>Sparkle</b> <NaviCopy cmd="/navi aldebaran 159/127" /> มีคนอยากให้เทศกาลไม่จบ วันเดิมวนซ้ำ ช่วยสืบแล้วหยุดแผนของ Elder
+            หาของมาส่ง Sparkle (การ์ด L O V E อย่างละ 1 ใบ)
+            <ul className="evmats">{[
+              { id: 516, name: 'Sweet Potato', qty: 3 },
+              { id: 519, name: 'Milk', qty: 3 },
+              { id: 7465, name: 'White Festa Card L', qty: 1 },
+              { id: 7467, name: 'White Festa Card O', qty: 1 },
+              { id: 6018, name: 'White Festa Card V', qty: 1 },
+              { id: 7462, name: 'White Festa Card E', qty: 1 },
+            ].map(item)}</ul>
+          </li>
+          <li>เอาขนมไปให้<b>ตัวร้าย 1</b> <NaviCopy cmd="/navi aldebaran 242/118" /></li>
+          <li><b>ตัวร้าย 2</b> <NaviCopy cmd="/navi aldebaran 36/78" /></li>
+          <li><b>ตัวร้าย 3</b> <NaviCopy cmd="/navi aldebaran 139/180" /></li>
+          <li>
+            กลับหอนาฬิกา หยุดแผนของหัวหน้าตัวร้าย <NaviCopy cmd="/navi aldebaran 159/127" /> จบเควส รับรางวัล
             <ul className="evmats">{[
               { id: 108632, name: 'White Festa Gift Box', qty: 10 },
               { id: 401156, name: 'Costume Let It Snow', qty: 1 },
             ].map(item)}</ul>
           </li>
         </ol>
+        <div className="evreward">
+          <span className="evreward__tag">เตรียมก่อน</span>{' '}
+          Sweet Potato ดรอปจาก <Link href="/database/monsters/1010">Willow</Link> (10%) ·
+          Milk จาก <Link href="/database/monsters/1049">Picky</Link> (10%) ·
+          Carrot จาก <Link href="/database/monsters/1063">Lunatic</Link> (30%) ·
+          การ์ดตัวอักษรจาก Festa Card Envelope (ล่า Your Gift Box) หรือแลกกับผู้เล่นอื่น
+        </div>
         <div className="evbuff">
           <p className="evbuff__hd"><span>ITEM</span>Winter Snowflake</p>
           <ul>
@@ -433,6 +464,7 @@ export default function Events202612() {
         </div>
         <p className="evnote">
           รายวันเปิดหลังทำเควสหลัก (ข้อ 1 ปลดหลัง Time, Please Stop · ข้อ 2–4 ปลดหลัง Make a Snowflake Bouquet) ·
+          จำนวนของและคำของ Twinkle อ่านจากไฟล์เกม <Tag /> · แมพที่ Snow Pupil กับ Your Gift Box เกิด: — ·
           Warm Cotton ดรอปจาก Sasquatch, Marin, Lunatic, Raggler, Skeleton ·
           การ์ดตัวอักษร: ล่า <b>Your Gift Box</b> ที่โผล่ตามแมพสนาม ได้ <Link href="/database/items/23554">Festa Card Envelope</Link> เปิดได้ White Festa Card สุ่มตัวอักษร · <b>แลกการ์ดกับผู้เล่นอื่นได้</b>
         </p>

@@ -189,3 +189,5 @@
 .ev12-cos__body em[data-new] { color: var(--xgold); font-weight: 700; }
 .ev12-inl img { display: inline-block; vertical-align: middle; margin-right: 4px; }
 @media (max-width: 560px) { .ev12-cos { grid-template-columns: 1fr 1fr; } .ev12-cos__body { padding: 8px; gap: 6px; } }
+
+.ev12-q { margin: 16px 0 8px; font: 700 16px var(--font-chakra), var(--font-sarabun), sans-serif; color: var(--text); }
