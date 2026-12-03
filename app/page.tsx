@@ -15,6 +15,7 @@ import HomeSearch from '@/components/HomeSearch';
 import HomeTools from '@/components/HomeTools';
 import { splitNews } from '@/lib/news';
 import { getFarmingRows } from '@/lib/home-farm';
+import { isXmasSeason } from '@/lib/season';
 
 
 export const metadata = {
@@ -59,8 +60,14 @@ export default async function HomePage({
   ReactDOM.preload('/images/arcade/fighter.webp', { as: 'image', fetchPriority: 'high' });
   ReactDOM.preload('/images/arcade/monsters.webp', { as: 'image' });
 
+  const xmas = isXmasSeason(Date.now());
+  // The banner names this year's events, so it ends with them (Find the
+  // Santa's last weekend); next year's season needs a new link.
+  const xmasBanner = xmas && Date.now() < Date.parse('2026-12-28T07:00:00+07:00');
+
   return (
-    <main className="shell" style={{ paddingBlock: 32 }}>
+    <main className={xmas ? 'shell home--xmas' : 'shell'} style={{ paddingBlock: 32 }}>
+      {xmas && <div className="xsnow" aria-hidden="true" />}
       <JsonLd data={websiteJsonLd()} />
       {/* DB-first H1 (user call, 2 Sep): "ฐานข้อมูล...ภาษาไทย" is the SERP
           whitespace and the translation moat; the farm keyword is held by
@@ -74,16 +81,23 @@ export default async function HomePage({
           Decoration only: the heading stays the page's largest paint, and it
           all holds still for anyone who asks for less motion. */}
       <section className="homehero">
+        {xmas && <div className="xlights" aria-hidden="true" />}
         <div className="arcade" aria-hidden="true">
           <span className="arcade__sun" />
           <span className="arcade__floor"><i /></span>
+          {xmas && <span className="arcade__snow" />}
+          {xmas && <span className="arcade__santa" />}
           <span className="arcade__hud"><b>1P SWORDSMAN</b><span className="arcade__bar"><i /></span></span>
-          <span className="arcade__hud arcade__hud--right"><b>STAGE 1</b>PRONTERA FIELD</span>
+          {xmas ? (
+            <span className="arcade__hud arcade__hud--right"><b>XMAS STAGE</b>SNOWY PRONTERA</span>
+          ) : (
+            <span className="arcade__hud arcade__hud--right"><b>STAGE 1</b>PRONTERA FIELD</span>
+          )}
           <span className="arcade__fighter" />
           <span className="arcade__foe"><i /></span>
           <span className="arcade__dmg">57</span>
           <span className="arcade__dmg arcade__dmg--crit">124</span>
-          <span className="arcade__start">INSERT COIN</span>
+          <span className="arcade__start">{xmas ? 'MERRY CHRISTMAS' : 'INSERT COIN'}</span>
         </div>
         <h1 className="pagehead__title">ฐานข้อมูล Ragnarok Zero Global ภาษาไทย</h1>
         <p className="muted" style={{ marginTop: 8, maxWidth: '65ch' }}>
@@ -96,6 +110,13 @@ export default async function HomePage({
         <p style={{ marginTop: 6 }}>
           <Link href="/guides/faq" className="homehero__faq">เล่นใหม่? เริ่มที่คำถามที่ถามบ่อย →</Link>
         </p>
+        {xmasBanner && (
+          <Link href="/news/patch-2026-12-03" className="xbanner">
+            <span className="xbanner__tag">❄ XMAS</span>
+            <span>แพทช์คริสต์มาส: White Festa · Snowy Gifts รับของทุกวัน · Find the Santa ทุกเสาร์อาทิตย์</span>
+            <b aria-hidden="true">▶</b>
+          </Link>
+        )}
       </section>
 
       {/* Results right under the search that asked for them (owner's pick C,

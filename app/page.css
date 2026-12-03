@@ -41,3 +41,89 @@
 @media (max-width: 860px) { .board { grid-template-columns: 1fr; } .board > .siteupd { margin-top: 0; } }
 @media (max-width: 480px) { .tiles { grid-template-columns: 1fr 1fr; } }
 @media (prefers-reduced-motion: reduce) { .tile { transition: none; } .tile img, .tile::after { animation: none !important; } }
+
+/* ---- Christmas dress, 1-27 Dec (lib/season.ts; owner, 3 Dec 2026). */
+.home--xmas { --xred: #FF4D5E; --xgreen: #3DDC84; --xgold: #FFD25E; --xsnow: #F4FAFF; position: relative; }
+.xsnow {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.45;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, rgba(255, 255, 255, 0.9), transparent 60%),
+    radial-gradient(2px 2px at 140px 90px, rgba(255, 255, 255, 0.7), transparent 60%),
+    radial-gradient(3px 3px at 260px 160px, rgba(255, 255, 255, 0.8), transparent 60%),
+    radial-gradient(2px 2px at 80px 220px, rgba(255, 255, 255, 0.6), transparent 60%),
+    radial-gradient(3px 3px at 330px 40px, rgba(255, 255, 255, 0.7), transparent 60%);
+  background-size: 380px 260px;
+  animation: xsnow-fall 14s linear infinite;
+}
+@keyframes xsnow-fall { from { background-position: 0 0; } to { background-position: 60px 260px; } }
+
+.home--xmas .homehero {
+  border-color: var(--xgreen);
+  box-shadow: 0 0 0 3px #0d0824, 0 0 0 5px var(--xred), 0 0 26px rgba(255, 77, 94, 0.3);
+  padding-top: 34px;
+}
+.home--xmas .homehero::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 16px; z-index: 6; pointer-events: none;
+  background:
+    radial-gradient(circle at 12px -2px, var(--xsnow) 12px, transparent 13px) 0 0 / 34px 16px repeat-x,
+    linear-gradient(var(--xsnow), var(--xsnow)) 0 0 / 100% 4px no-repeat;
+  opacity: 0.92;
+}
+.xlights {
+  position: absolute; left: 0; right: 0; top: 14px; height: 14px; z-index: 6; pointer-events: none;
+  background:
+    radial-gradient(circle, var(--xred) 3px, transparent 4px) 0 4px / 48px 10px repeat-x,
+    radial-gradient(circle, var(--xgold) 3px, transparent 4px) 16px 6px / 48px 10px repeat-x,
+    radial-gradient(circle, var(--xgreen) 3px, transparent 4px) 32px 4px / 48px 10px repeat-x;
+  filter: drop-shadow(0 0 4px rgba(255, 210, 94, 0.8));
+  animation: xlights-twinkle 1.6s steps(2) infinite;
+}
+@keyframes xlights-twinkle { 50% { opacity: 0.55; } }
+
+/* The arcade turns into a snowy night: a pale moon for the sun, a red and
+   green floor, snow inside the screen, Santa watching from the back. */
+.home--xmas .arcade { background: radial-gradient(120% 90% at 60% 100%, rgba(61, 220, 132, 0.18), transparent 60%), #0a0b24; }
+.home--xmas .arcade__sun { background: linear-gradient(#FFFFFF, #CFE6FF); box-shadow: 0 0 40px rgba(207, 230, 255, 0.7); opacity: 0.8; }
+.home--xmas .arcade__floor i {
+  background:
+    linear-gradient(transparent 0 92%, color-mix(in srgb, var(--xred) 85%, transparent) 92%) 0 0 / 100% 22px,
+    linear-gradient(90deg, transparent 0 95%, color-mix(in srgb, var(--xgreen) 80%, transparent) 95%) 0 0 / 34px 100%;
+}
+.home--xmas .arcade__hud--right, .home--xmas .arcade__start { color: var(--xred); text-shadow: 0 0 8px var(--xred); }
+.arcade__snow {
+  position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 10px 20px, #fff, transparent 60%),
+    radial-gradient(2px 2px at 70px 60px, rgba(255, 255, 255, 0.8), transparent 60%),
+    radial-gradient(1.5px 1.5px at 120px 10px, #fff, transparent 60%),
+    radial-gradient(2px 2px at 40px 100px, rgba(255, 255, 255, 0.7), transparent 60%);
+  background-size: 150px 120px;
+  animation: arcade-snow 6s linear infinite;
+}
+@keyframes arcade-snow { from { background-position: 0 0; } to { background-position: 20px 120px; } }
+.arcade__santa {
+  position: absolute; z-index: 0; right: 10%; bottom: 26%; width: 40px; height: 64px;
+  background: url('/images/events/2026-12-03/santa.png') center / contain no-repeat;
+  image-rendering: pixelated; opacity: 0.9;
+  filter: drop-shadow(0 0 6px rgba(255, 77, 94, 0.6));
+}
+
+.xbanner {
+  display: flex; align-items: center; gap: 10px; margin-top: 10px; padding: 10px 14px; max-width: 640px;
+  border-radius: 4px; border: 1px solid var(--xgold); color: var(--text); text-decoration: none;
+  background: linear-gradient(90deg, rgba(255, 77, 94, 0.18), rgba(61, 220, 132, 0.14));
+  box-shadow: 0 0 14px rgba(255, 210, 94, 0.2);
+  position: relative; z-index: 6;
+}
+.xbanner:hover { border-color: var(--xsnow); }
+.xbanner__tag { flex: none; padding: 1px 7px; background: var(--xred); color: #fff; font: 700 11px/1.6 var(--font-chakra), sans-serif; letter-spacing: 0.14em; }
+.xbanner > span:nth-child(2) { flex: 1 1 auto; font-weight: 600; font-size: 14.5px; }
+.xbanner b { flex: none; color: var(--xgold); }
+
+.home--xmas .board__h, .home--xmas .siteupd__title { color: var(--xgold); }
+.home--xmas .siteupd { border-color: rgba(61, 220, 132, 0.45); }
+
+@media (prefers-reduced-motion: reduce) {
+  .xsnow, .xlights, .arcade__snow { animation: none; }
+}
+.home--xmas .arcade__hud { top: 34px; }

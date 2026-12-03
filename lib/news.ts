@@ -30,6 +30,33 @@ export interface NewsItem {
 
 export const NEWS: NewsItem[] = [
   {
+    href: '/news/patch-2026-12-03',
+    kind: 'patch',
+    title: 'แพทช์ 3 ธ.ค. · คริสต์มาส',
+    blurb: 'White Festa ที่ Aldebaran · Snowy Gifts รับของทุกวัน · Find the Santa · คอสตูมคริสต์มาส KP Shop · KP Shop ลด 10% รอบ 2 จบ',
+    date: '2026-12-03T08:00:00+07:00',
+    dateTh: '3 ธ.ค.',
+    badge: '3/12',
+    // Lead card art (owner, 3 Dec 2026: the newest patch should be the big
+    // card); the lead is the first live row that has a cast.
+    cast: ['/images/events/2026-12-03/ribello.png', '/images/events/2026-12-03/santa.png'],
+  },
+  {
+    href: '/news/patch-2026-12-03#white-festa',
+    kind: 'event',
+    title: 'White Festa · Snowy Gifts · Find the Santa',
+    blurb: 'เควสเทศกาลหิมะที่ Aldebaran ได้ Winter Snowflake · รับถุงของขวัญจาก Ribello วันละครั้ง แลก Snowman Hat · หา Santa ทุกเสาร์อาทิตย์',
+    // Live from the 3 Dec maintenance (start time used; the reopen hour is
+    // not announced yet).
+    date: '2026-12-03T08:00:00+07:00',
+    dateTh: '3 ธ.ค.',
+    // White Festa runs to the 7 Jan 2027 maintenance (event notice 213); the
+    // hour is not announced, 08:00 is this season's usual start.
+    ends: '2027-01-07T08:00:00+07:00',
+    endsTh: '7 ม.ค.',
+    cast: ['/images/events/2026-12-03/sparkle.png', '/images/events/2026-12-03/ribello.png', '/images/events/2026-12-03/santa.png'],
+  },
+  {
     href: '/news/patch-2026-11-26',
     kind: 'patch',
     title: 'แพทช์ 26 พ.ย. · MVP Raid Maya, Phreeoni',

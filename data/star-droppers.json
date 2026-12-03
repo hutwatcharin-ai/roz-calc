@@ -1,7 +1,7 @@
 {
   "_meta": {
     "what": "Monsters that drop the ordinary twin of each first-tier ★ piece (keyed by the ★ id).",
-    "built": "2026-11-12",
+    "built": "2026-12-03",
     "rates": "null = the source has no rate for that drop; the page shows ไม่ทราบ.",
     "status": "open = spawns on a map not marked closed; closed = only on maps data/map-availability.json marks closed (when = month); nospawn = no spawn row.",
     "regenerate": "node scripts/build-star-droppers.mjs"

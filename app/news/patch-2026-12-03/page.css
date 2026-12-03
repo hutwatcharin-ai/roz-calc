@@ -1,0 +1,174 @@
+/* /news/patch-2026-12-03: on top of the events-2026-10 look. */
+.ev12-weeks { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 10px; }
+.ev12-week { padding: 12px; border-radius: 4px; background: #0d0824; border: 1px solid var(--hair); }
+.ev12-week__hd { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0 0 8px; }
+.ev12-week__hd b { font: 700 15px var(--font-chakra), sans-serif; color: var(--yellow); }
+.ev12-week__hd span { color: var(--dim); font-size: 13px; }
+.ev12-week .evmats { flex-direction: column; gap: 6px; margin: 0; }
+.ev12-week .evmat { min-height: 36px; width: 100%; }
+.ev12-week .evmat span { flex: 1 1 auto; }
+
+.ev12-pool { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 6px; }
+.ev12-pool li { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 4px; background: #0d0824; border: 1px solid var(--hair); }
+.ev12-pool a, .ev12-pool .ev12-plain { display: flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; flex: 1 1 auto; min-width: 0; }
+.ev12-pool img { image-rendering: pixelated; flex: none; }
+.ev12-pool small { color: var(--dim); }
+.ev12-pool em { flex: none; color: var(--faint); font-style: normal; font-size: 12.5px; }
+
+.ev12-shop { display: grid; gap: 8px; margin-top: 8px; }
+.ev12-shop a { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 4px; background: #0d0824; border: 1px solid var(--hair); color: var(--text); text-decoration: none; }
+.ev12-shop a.ev12-hat { border-color: rgba(255, 229, 61, 0.6); background: rgba(255, 229, 61, 0.07); }
+.ev12-shop img { image-rendering: pixelated; justify-self: center; }
+.ev12-shop small { display: block; color: var(--dim); font-size: 13px; }
+.ev12-shop em { font: 700 14px var(--font-chakra), sans-serif; color: var(--yellow); font-style: normal; white-space: nowrap; }
+
+/* NPC cards wide enough for the name and the /navi copy button (as in events-2026-11). */
+.ev12page .evnpcs { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+.ev12page .evnpc figcaption { min-width: 0; }
+.ev12page .evnpc figcaption .navicopy { align-self: flex-start; margin-top: 4px; font-size: 12.5px; }
+.ev12page .evnpc figcaption .navicopy span { white-space: nowrap; }
+
+/* ---- Christmas dress (owner, 3 Dec 2026: "make this page Christmas-themed").
+   Everything below is scoped to .ev12page so other event pages keep their look. */
+.ev12page {
+  --xred: #FF4D5E;
+  --xgreen: #3DDC84;
+  --xgold: #FFD25E;
+  --xsnow: #F4FAFF;
+  position: relative;
+}
+.ev12page .evsec--cyan { --ec: var(--xgreen); }
+.ev12page .evsec--pink { --ec: var(--xred); }
+.ev12page .evsec--yellow { --ec: var(--xgold); }
+
+/* Falling snow: two layers of dots drifting down at different speeds. */
+.ev12-snow {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, rgba(255, 255, 255, 0.9), transparent 60%),
+    radial-gradient(2px 2px at 140px 90px, rgba(255, 255, 255, 0.7), transparent 60%),
+    radial-gradient(3px 3px at 260px 160px, rgba(255, 255, 255, 0.8), transparent 60%),
+    radial-gradient(2px 2px at 80px 220px, rgba(255, 255, 255, 0.6), transparent 60%),
+    radial-gradient(3px 3px at 330px 40px, rgba(255, 255, 255, 0.7), transparent 60%);
+  background-size: 380px 260px;
+  opacity: 0.55;
+  animation: ev12-fall 14s linear infinite;
+}
+.ev12-snow::after {
+  content: ''; position: absolute; inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 60px 50px, rgba(255, 255, 255, 0.8), transparent 60%),
+    radial-gradient(1.5px 1.5px at 190px 140px, rgba(255, 255, 255, 0.6), transparent 60%),
+    radial-gradient(2px 2px at 300px 210px, rgba(255, 255, 255, 0.7), transparent 60%);
+  background-size: 320px 240px;
+  animation: ev12-fall-slow 24s linear infinite;
+}
+@keyframes ev12-fall { from { background-position: 0 0; } to { background-position: 60px 260px; } }
+@keyframes ev12-fall-slow { from { background-position: 0 0; } to { background-position: -40px 240px; } }
+
+/* Hero: red and green frame, snow cap, a string of lights, the two NPCs. */
+.ev12-hero {
+  position: relative; overflow: hidden; padding-top: 34px;
+  border-color: var(--xgreen);
+  background:
+    radial-gradient(ellipse at 85% 110%, rgba(61, 220, 132, 0.18), transparent 55%),
+    radial-gradient(ellipse at 10% -10%, rgba(255, 77, 94, 0.22), transparent 55%),
+    #0d0824;
+  box-shadow: 0 0 0 4px #0d0824, 0 0 0 6px var(--xred), 0 0 30px rgba(255, 77, 94, 0.35);
+}
+.ev12-hero::before {
+  /* snow cap along the top edge */
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 16px;
+  background:
+    radial-gradient(circle at 12px -2px, var(--xsnow) 12px, transparent 13px) 0 0 / 34px 16px repeat-x,
+    linear-gradient(var(--xsnow), var(--xsnow)) 0 0 / 100% 4px no-repeat;
+  opacity: 0.92;
+}
+.ev12-lights {
+  position: absolute; left: 0; right: 0; top: 14px; height: 14px; pointer-events: none;
+  background:
+    radial-gradient(circle, var(--xred) 3px, transparent 4px) 0 4px / 48px 10px repeat-x,
+    radial-gradient(circle, var(--xgold) 3px, transparent 4px) 16px 6px / 48px 10px repeat-x,
+    radial-gradient(circle, var(--xgreen) 3px, transparent 4px) 32px 4px / 48px 10px repeat-x;
+  filter: drop-shadow(0 0 4px rgba(255, 210, 94, 0.8));
+  animation: ev12-twinkle 1.6s steps(2) infinite;
+}
+@keyframes ev12-twinkle { 50% { opacity: 0.55; } }
+.ev12-hero__cast {
+  position: absolute; right: 18px; bottom: 12px; display: flex; align-items: flex-end; gap: 6px; pointer-events: none;
+}
+.ev12-hero__cast img { image-rendering: pixelated; height: auto; filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.25)); }
+.ev12page .ev12-hero .evhero__kicker { color: var(--xgold); text-shadow: 0 0 8px rgba(255, 210, 94, 0.7); }
+.ev12-title {
+  background: linear-gradient(90deg, var(--xsnow), #FFB3BB 45%, var(--xsnow) 55%, #B8F5D0);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: none; filter: drop-shadow(0 0 10px rgba(255, 77, 94, 0.45));
+}
+.ev12page .ev12-hero .evhero__live { background: var(--xgreen); }
+.ev12page .ev12-hero .evtiles { max-width: 640px; }
+.ev12page .ev12-hero .evtiles a { background: rgba(13, 8, 36, 0.85); }
+.ev12page .ev12-hero .evtiles a:hover { border-color: var(--xgold); }
+.ev12page .ev12-hero .evtiles small { color: var(--xgold); }
+@media (max-width: 760px) {
+  .ev12-hero__cast { position: static; justify-content: flex-end; margin: -8px 0 6px; }
+  .ev12-hero__cast img:first-child { width: 48px; }
+  .ev12-hero__cast img:last-child { width: 66px; }
+}
+
+/* Sections: snow resting on the top edge. */
+.ev12page .evsec { overflow: hidden; padding-top: 26px; }
+.ev12page .evsec::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 12px; pointer-events: none;
+  background:
+    radial-gradient(circle at 9px -2px, var(--xsnow) 9px, transparent 10px) 0 0 / 26px 12px repeat-x,
+    linear-gradient(var(--xsnow), var(--xsnow)) 0 0 / 100% 3px no-repeat;
+  opacity: 0.85;
+}
+.ev12page .evh { border-inline-start-color: var(--xred); }
+.ev12page .evh::before { content: '❄ '; color: var(--xsnow); opacity: 0.7; }
+
+/* Find the Santa weeks: candy-cane stripe on top of each card. */
+.ev12page .ev12-week { position: relative; overflow: hidden; padding-top: 18px; border-color: rgba(255, 77, 94, 0.45); }
+.ev12page .ev12-week::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 7px;
+  background: repeating-linear-gradient(-45deg, var(--xred) 0 8px, var(--xsnow) 8px 16px);
+}
+.ev12page .ev12-week__hd b { color: var(--xgold); }
+
+/* Token shop: the hat as a wrapped present. */
+.ev12page .ev12-shop a.ev12-hat {
+  position: relative; border-color: var(--xgold);
+  background:
+    linear-gradient(90deg, transparent calc(100% - 46px), rgba(255, 77, 94, 0.25) calc(100% - 46px) calc(100% - 38px), transparent calc(100% - 38px)),
+    rgba(255, 210, 94, 0.08);
+  box-shadow: 0 0 14px rgba(255, 210, 94, 0.25);
+}
+.ev12page .evreward { background: rgba(61, 220, 132, 0.08); border-color: rgba(61, 220, 132, 0.5); }
+.ev12page .evreward__tag { background: var(--xgreen); color: #062312; }
+.ev12page .ev12-pool li:hover, .ev12page .ev12-shop a:hover, .ev12page .evmat:hover { border-color: var(--xgold); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ev12-snow, .ev12-snow::after, .ev12-lights { animation: none; }
+}
+
+/* White Festa: Promoter towns, daily quest cards, snowman buffs. */
+.ev12-promoters { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 8px; }
+.ev12-promoters > span { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px 6px 12px; border-radius: 4px; background: #0d0824; border: 1px solid var(--hair); }
+.ev12-promoters b { font: 700 14px var(--font-chakra), var(--font-sarabun), sans-serif; }
+.ev12-promoters .navicopy { font-size: 12.5px; }
+
+.ev12-daily { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 10px; }
+.ev12-daily__it { position: relative; display: grid; grid-template-columns: 56px 1fr; gap: 10px; align-items: start; padding: 12px 12px 40px; border-radius: 4px; background: #0d0824; border: 1px solid color-mix(in srgb, var(--ec) 45%, transparent); }
+.ev12-daily__it > img { justify-self: center; max-height: 72px; width: auto; image-rendering: pixelated; }
+.ev12-daily__it b { display: block; margin-bottom: 2px; font: 700 15px var(--font-chakra), var(--font-sarabun), sans-serif; color: var(--text); }
+.ev12-daily__it .navicopy { font-size: 12.5px; }
+.ev12-daily__get { position: absolute; right: 10px; bottom: 10px; padding: 2px 8px; border-radius: 4px; background: rgba(255, 210, 94, 0.12); border: 1px solid rgba(255, 210, 94, 0.55); color: var(--yellow); font: 700 12.5px var(--font-chakra), var(--font-sarabun), sans-serif; }
+
+.ev12-buffs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.ev12-buff { padding: 10px 12px; border-radius: 4px; background: #0d0824; border: 1px solid var(--bc); border-top-width: 4px; }
+.ev12-buff b { display: block; color: var(--bc); font: 700 14px var(--font-chakra), var(--font-sarabun), sans-serif; }
+.ev12-buff span { color: var(--text); font-size: 14px; }
+.ev12-buff--y { --bc: #FFC24D; }
+.ev12-buff--r { --bc: #FF4D5E; }
+.ev12-buff--b { --bc: #4DA6FF; }
+.ev12-buff--g { --bc: #3DDC84; }

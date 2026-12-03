@@ -538,6 +538,12 @@
     "until": "2026-09-22"
    }
   ],
+  "4323": [
+   {
+    "name": "Hatii Bebe Card",
+    "until": "2026-12-03"
+   }
+  ],
   "4326": [
    {
     "name": "Sea-Otter Card",
@@ -946,6 +952,18 @@
    {
     "name": "Elemental Potion Creation Guide",
     "until": "2026-09-22"
+   }
+  ],
+  "7461": [
+   {
+    "name": "Blue A Card",
+    "until": "2026-12-03"
+   }
+  ],
+  "7601": [
+   {
+    "name": "Blue S Card",
+    "until": "2026-12-03"
    }
   ],
   "7619": [
@@ -7146,6 +7164,18 @@
    {
     "name": "[Costume] Majestic Goat (Bound)",
     "until": "2026-09-22"
+   }
+  ],
+  "401152": [
+   {
+    "name": "[Costume] Snowman Hat [Bound]",
+    "until": "2026-12-03"
+   }
+  ],
+  "401156": [
+   {
+    "name": "[Costume] Ice And Snow Prayer Hat [Bound]",
+    "until": "2026-12-03"
    }
   ],
   "401169": [

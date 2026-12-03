@@ -415,10 +415,10 @@ export default function Patch20261126() {
             <tbody>
               <tr><td>วันที่</td><td className="num">พฤหัส 26 พ.ย. 2569</td></tr>
               <tr><td>เริ่มปิด</td><td className="num">08:00 น. (01:00 UTC)</td></tr>
-              <tr><td>เปิดเซิร์ฟ</td><td className="num">—</td></tr>
+              <tr><td>เปิดเซิร์ฟ</td><td className="num">13:00 น. (06:00 UTC) · ปิด 5 ชม.</td></tr>
             </tbody>
           </table>
-          <p className="muted" style={{ marginTop: 8, fontSize: 13.5 }}>ยังไม่มีประกาศปิดปรับปรุงเสร็จ</p>
+          <p className="muted" style={{ marginTop: 8, fontSize: 13.5 }}>ตามประกาศปิดปรับปรุงเสร็จใน Discord ทางการ 26 พ.ย.</p>
         </div>
       </section>
 

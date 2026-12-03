@@ -15,6 +15,11 @@
 | notice 196, 197 | ปิดปรับปรุง 26 พ.ย. 08:00 น. + อีเวนต์ที่จบ | /news/patch-2026-11-26#maint | 2026-11-25 |
 | update 199 | Update Notice 26 พ.ย. (5 รูป: MVP Raid Maya anthell02 175/190, Phreeoni moc_fild17 210/230, A Hard Choice, Bug Extermination, KP 10% รอบ 2, อีเวนต์จบ) | /news/patch-2026-11-26 | 2026-11-26 |
 | event 198, 200 | A Hard Choice (Guard Ars / Old Woman Enko, Token แลกคอสตูม) · Bug Extermination (Guillon → Jasper Crest, Lyrias รายวัน) | /news/patch-2026-11-26#hard-choice | 2026-11-26 |
+| Discord 26 พ.ย. | Maintenance Completed 26 พ.ย. (01:00–06:00 UTC = เปิดเซิร์ฟ 13:00 น.) | /news/patch-2026-11-26#maint | 2026-12-03 |
+| Discord 1 ธ.ค. · notice 209 | ปิดปรับปรุง 3 ธ.ค. เริ่ม 08:00 น. + แจ้งเตือน 2 ธ.ค. (Snowy Gifts, White Festa 2026, Find the Santa, คอสตูมคริสต์มาส) | /news/patch-2026-12-03 | 2026-12-03 |
+| event 210, 211 | Snowy Gifts Login (Ribello prontera 146/86, xmas 146/134 จาก 10 ธ.ค., Token แลก Snowman Hat 15) · Find the Santa (เสาร์+อาทิตย์ 4 รอบ) | /news/patch-2026-12-03 | 2026-12-03 |
+| event 213 | White Festa 2026 (Aldebaran: Winter, Sparkle, Marin, Cotty, Twinkle, Card Exchange Machine · Promoter 6 เมือง · ถึงปิดปรับปรุง 7 ม.ค.) | /news/patch-2026-12-03#white-festa | 2026-12-03 |
+| specialoffer 212 | Christmas Costume Collection 3–10 ธ.ค. (SEA = Christmas Scroll สุ่ม, EU = กล่องเลือก 2 แบบ) | /news/patch-2026-12-03#xmas-costumes | 2026-12-03 |
 | specialoffer 201 | Cosmic Costume Collection (SEA = Cosmic Scroll สุ่ม, EU = กล่องเลือก) | /news/patch-2026-11-26#cosmic | 2026-11-26 |
 
 notice 195 (18 พ.ย. ขอฟีดแบ็ก EXP Lv 2–70 ที่ลดไปแล้ว) ไม่มีข้อมูลใหม่ ไม่ได้ลงเว็บ · ประกาศ notice 179 (Black Friday บัฟสุดสัปดาห์ต่อเวลาถึง 2 พ.ย. 13:10 น.) ผ่านไปแล้ว ไม่ได้ลงเว็บ · notice 180 (WoE EU) อยู่ในหน้าแพทช์ 29 ต.ค. แล้ว · ประกาศ Discord ปิดปรับปรุง 5 พ.ย. (3 และ 4 พ.ย.) ทำที่ /news/patch-2026-11-05 วันที่ 4 พ.ย. — 5 พ.ย. เติมแล้ว: เปิดเซิร์ฟ 10:00 น. (ประกาศ notice 184) รอบนี้ไม่มี Update Notice — ถ้ามีแพตช์โน้ตตามมาค่อยเติม
@@ -27,11 +32,15 @@ notice 195 (18 พ.ย. ขอฟีดแบ็ก EXP Lv 2–70 ที่ล�
 
 | วันที่ | งาน |
 |---|---|
-| 2026-12-01 | โค้ด KUMAMON ใน /guides/codes#kumamon ย้ายไปกลุ่มหมดอายุ |
 | 2026-12-04 | KP Shop ลด 10% รอบ 2 (ถึง 3 ธ.ค. UTC) จบ: แก้ /news/patch-2026-11-26#shop และ /news/events-2026-11#promotion |
+| 2026-12-11 | คอสตูมคริสต์มาส KP Shop (ถึง 10 ธ.ค. UTC) จบ: แก้ /news/patch-2026-12-03#xmas-costumes เป็นจบแล้ว |
+| 2026-12-25 | Snowy Gifts (ถึง 24 ธ.ค. 23:59 UTC) จบ · 2026-12-28 Find the Santa จบ: หน้า /news/patch-2026-12-03 ขึ้น "จบแล้ว" เอง เช็กแถว NEWS ออกเอง |
+| 2027-01-08 | White Festa (ถึงปิดปรับปรุง 7 ม.ค.) จบ: หน้า /news/patch-2026-12-03#white-festa ขึ้นจบแล้วเอง เช็กแถว NEWS |
 | 2026-12-11 | A Hard Choice, Bug Extermination, คอสตูม Cosmic (ถึงปิดปรับปรุง 10 ธ.ค.) จบ: แก้ /news/patch-2026-11-26 เป็นจบแล้ว (แถว NEWS ออกจาก NOW PLAYING เอง) |
 
 ## รอรูป / รอข้อมูล
+
+- แพทช์ 3 ธ.ค.: อ่านไฟล์เกมแล้ว (snapshot 2026-12-03) · import ไอเทมใหม่ 48 ชิ้น · รูป NPC Ribello, Santa ทำแล้ว · ยังรอ: เวลาเปิดเซิร์ฟ (—) · แพตช์โน้ต Update Notice · notice 205 ขยายเวลา Blacksmith's Blessing Exchange (26 พ.ย.) ยังไม่ได้อ่าน (Cloudflare ถาม CAPTCHA) · Costume Ancient Resonance ไม่เจอชื่อในตารางไอเทมไคลเอนต์ · Honey Herbal Tea = Herbal Honey Tea 12048, Lutie Lady's Pancake = Lutie's Cookie 12045 (จับจากคำอธิบาย ป้ายจากไฟล์เกม) · Snowman Hat ในร้าน Ribello ลิงก์ #20231 ตามไอคอน ยังไม่ได้เช็กในเกม
 
 - บอสใต้ดิน 20175–20179: จำนวนใส่ DB แล้ว 30 ต.ค. (Sieglouse 1, General Orc 1, Jeniffer 1, Extra Joker 2, Erzsebet 1 — ไฟล์เกม navi_mob ตรงกับที่ prontera เช็กในเกม) · ยังไม่รู้เวลาเกิด · เลเวลใน DB 122–126 แต่ไฟล์เกมบอก 96–105 ยังไม่ได้แก้
 - ระบบปลุก ★: `/guides/star-gear` ยังเขียนว่ายังไม่เปิด — รอ owner เช็กในเกม
@@ -39,7 +48,7 @@ notice 195 (18 พ.ย. ขอฟีดแบ็ก EXP Lv 2–70 ที่ล�
 - ตาราง Cash Shop ใหม่ยังไม่เทียบกับ `cash_shop_items`
 - แพทช์ 12 พ.ย.: เควสรายวัน Lv 80 (ไม่เจอในไฟล์เควสไคลเอนต์ ประกาศไม่บอก NPC) · ราคา/อัตรา Light Gacha · Memorial แรงค์ II (Lv 80) เปิดหรือยัง — `lib/memorial-gear.ts` ล็อกไว้ที่ 70
 - Ant Hell: `b_an_d02`, `b_an_d02_z` เปิดแล้ว 26 พ.ย. (MANUAL_OPEN ใน build-map-availability.mjs, แมพ MVP Raid Maya)
-- แพทช์ 26 พ.ย.: อ่านไฟล์เกมแล้ว (snapshot 2026-11-26) · import ไอเทมใหม่ 67 ชิ้น (ข้ามแถวเปล่า "X Lv.N" ~130 แถวที่ยังไม่เปิดใช้) · รูป NPC 4 ตัวทำแล้ว · ยังรอ: Sun God’s Ornament, Poncho, Iguazu Falls, Grand Canyon ไม่มีไอคอนในไคลเอนต์ (ยังไม่เปิดขาย) · เพ็ต Pickyring (GetPoring) ยังไม่มีประกาศ · เวลาเปิดเซิร์ฟยังเป็น — รอประกาศ Maintenance Completed · จำนวนของรางวัลรายวัน A Hard Choice ประกาศไม่บอก
+- แพทช์ 26 พ.ย.: อ่านไฟล์เกมแล้ว (snapshot 2026-11-26) · import ไอเทมใหม่ 67 ชิ้น (ข้ามแถวเปล่า "X Lv.N" ~130 แถวที่ยังไม่เปิดใช้) · รูป NPC 4 ตัวทำแล้ว · ยังรอ: Sun God’s Ornament, Poncho, Iguazu Falls, Grand Canyon ไม่มีไอคอนในไคลเอนต์ (ยังไม่เปิดขาย) · เพ็ต Pickyring (GetPoring) ยังไม่มีประกาศ · จำนวนของรางวัลรายวัน A Hard Choice ประกาศไม่บอก
 
 ## ข้อมูลจากไฟล์เกมที่ยังไม่ได้เช็กในเกม
 

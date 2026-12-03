@@ -16,7 +16,7 @@ import NaviCopy from '@/components/NaviCopy';
 export const metadata = {
   title: 'โค้ดรับของ Ragnarok Zero (Coupon Code)',
   description:
-    'โค้ดคูปอง Ragnarok Zero Global ครบ 27 โค้ด ใหม่ KUMAMON20–KUMAMON60 ใช้ได้ถึง 1 ธ.ค. 2569 แยกชัดว่าอันไหนยังใช้ได้ (ROZGTH THAIROZG ROZGHYPE) อันไหนปิดไปแล้ว พร้อมวิธีกรอก — ของเข้าเมลในเกม (RODEX) ไม่ใช่กระเป๋า',
+    'โค้ดคูปอง Ragnarok Zero Global ครบ 27 โค้ด แยกชัดว่าอันไหนยังใช้ได้ (ROZGTH THAIROZG ROZGHYPE) อันไหนปิดไปแล้ว พร้อมวิธีกรอก — ของเข้าเมลในเกม (RODEX) ไม่ใช่กระเป๋า',
 };
 
 // Verbatim strings, because a code with a letter changed is not a code.
@@ -66,6 +66,7 @@ const EXPIRED_LATER_CODES = ['THAIEVENT', 'ZEROSTART', 'MIDGARD2026', 'ROZGCREAT
  *  maintenance notices use. What each code gives was not announced. */
 const KUMAMON_CODES = ['KUMAMON20', 'KUMAMON30', 'KUMAMON40', 'KUMAMON50', 'KUMAMON60'];
 const KUMAMON_UNTIL = '1 ธ.ค. 2569 06:59 น.';
+/** Kumamon codes passed their end time on 1 Dec 2026; kept as spent. */
 
 export default function CodesPage() {
   return (
@@ -79,18 +80,18 @@ export default function CodesPage() {
       />
       <PageHeader
         title="โค้ดรับของ Ragnarok Zero"
-        lead={<>โค้ดชุดเปิดเซิร์ฟ <strong>ปิดไปแล้ว {EXPIRED_CODES.length + EXPIRED_LATER_CODES.length} โค้ด</strong> ({EXPIRED_CODES.length} โค้ดเมื่อ {EXPIRED_ON} อีก {EXPIRED_LATER_CODES.length} โค้ดเมื่อ {EXPIRED_LATER_ON}) เหลือที่มีรายงานว่ายังใช้ได้ {LIVE_CODES.length} โค้ด · <strong>ใหม่ 29 ต.ค.: โค้ด Kumamon {KUMAMON_CODES.length} โค้ด</strong></>}
+        lead={<>โค้ดชุดเปิดเซิร์ฟ <strong>ปิดไปแล้ว {EXPIRED_CODES.length + EXPIRED_LATER_CODES.length} โค้ด</strong> ({EXPIRED_CODES.length} โค้ดเมื่อ {EXPIRED_ON} อีก {EXPIRED_LATER_CODES.length} โค้ดเมื่อ {EXPIRED_LATER_ON}) เหลือที่มีรายงานว่ายังใช้ได้ {LIVE_CODES.length} โค้ด · โค้ด Kumamon {KUMAMON_CODES.length} โค้ดหมดเขตแล้ว {KUMAMON_UNTIL}</>}
       />
 
       <div className="gtiles" style={{ marginBottom: 16 }}>
         <div className="gtile">
           <span className="gtile__k">ยังใช้ได้</span>
-          <span className="gtile__v">{LIVE_CODES.length + KUMAMON_CODES.length}</span>
-          <span className="gtile__s">Kumamon {KUMAMON_CODES.length} + ชุด 3 ก.ย. {LIVE_CODES.length}</span>
+          <span className="gtile__v">{LIVE_CODES.length}</span>
+          <span className="gtile__s">ชุด 3 ก.ย.</span>
         </div>
         <div className="gtile">
           <span className="gtile__k">ปิดแล้ว</span>
-          <span className="gtile__v" style={{ color: 'var(--faint)' }}>{EXPIRED_CODES.length + EXPIRED_LATER_CODES.length}</span>
+          <span className="gtile__v" style={{ color: 'var(--faint)' }}>{EXPIRED_CODES.length + EXPIRED_LATER_CODES.length + KUMAMON_CODES.length}</span>
           <span className="gtile__s">เก็บไว้ให้เช็ก</span>
         </div>
         <div className="gtile">
@@ -98,19 +99,6 @@ export default function CodesPage() {
           <span className="gtile__v">RODEX</span>
           <span className="gtile__s">เมลในเกม ไม่ใช่กระเป๋า</span>
         </div>
-      </div>
-
-      <div className="card card--cyan" id="kumamon">
-        <h2 className="section-title">ใหม่ · โค้ด Kumamon ใช้ได้ถึง {KUMAMON_UNTIL}</h2>
-        <div className="codegrid codegrid--live" style={{ marginTop: 10 }}>
-          {KUMAMON_CODES.map((code) => (
-            <NaviCopy key={code} cmd={code} />
-          ))}
-        </div>
-        <p className="muted" style={{ marginTop: 12, fontSize: 13 }}>
-          รางวัลจากกิจกรรมถ่ายรูปกับ Kumamon (15–29 ต.ค.) ผู้เล่นทำครบทุกเป้า ทีมงานเลยปล่อยครบ {KUMAMON_CODES.length} โค้ด ·
-          ประกาศใน Discord ทางการ 29 ต.ค. · ไม่ได้บอกว่าแต่ละโค้ดได้อะไร · กรอกวิธีเดียวกับด้านล่าง
-        </p>
       </div>
 
       <div className="card card--cyan" style={{ marginTop: 14 }}>
@@ -125,6 +113,19 @@ export default function CodesPage() {
           <li>กรอกในหน้าคูปองของบัญชี GNJOY ของคุณ</li>
           <li>เข้าเกม เปิด<strong>เมล (RODEX)</strong> แล้วกดรับของ</li>
         </ol>
+      </div>
+
+      <div className="card" id="kumamon" style={{ marginTop: 14 }}>
+        <h2 className="section-title">โค้ด Kumamon หมดเขต {KUMAMON_UNTIL}</h2>
+        <div className="codegrid" style={{ marginTop: 10 }}>
+          {KUMAMON_CODES.map((code) => (
+            <code key={code} className="codegrid__item mono codegrid__item--dead">{code}</code>
+          ))}
+        </div>
+        <p className="muted" style={{ marginTop: 12, fontSize: 13 }}>
+          รางวัลจากกิจกรรมถ่ายรูปกับ Kumamon (15–29 ต.ค.) ผู้เล่นทำครบทุกเป้า ทีมงานเลยปล่อยครบ {KUMAMON_CODES.length} โค้ด ·
+          ประกาศใน Discord ทางการ 29 ต.ค. · ไม่ได้บอกว่าแต่ละโค้ดได้อะไร
+        </p>
       </div>
 
       <div className="card" style={{ marginTop: 14 }}>
