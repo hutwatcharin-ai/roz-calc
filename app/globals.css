@@ -5277,3 +5277,7 @@ a.warps__dot:hover, a.warps__dot:focus-visible { outline: 2px solid #fff; outlin
 .farm-sortby button small { font-size: 11.5px; font-weight: 400; opacity: .8; }
 .farm-sortby button:hover { border-color: var(--cyan); color: #fff; }
 .farm-sortby button.is-on { border-color: var(--yellow); background: var(--yellow); color: #0b0820; }
+
+/* Monster page: the tools this monster leads into (lib/monster-tool-links). */
+.monsterTools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.monsterTools__label { font-size: 13px; color: var(--dim); }
