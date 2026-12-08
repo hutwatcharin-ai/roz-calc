@@ -6,7 +6,9 @@ import RecipeTable from '@/components/RecipeTable';
 import { breadcrumbJsonLd } from '@/lib/jsonld';
 import CraftCalc from '@/components/craft-calc/CraftCalc';
 import { craftCalcConfig } from '@/lib/craft-calc-config';
-import { CREATE_DEADLY_POISON, recipesOfKind, recipesOfSkill, type Recipe } from '@/lib/crafting';
+import { CREATE_DEADLY_POISON, recipesOfKind, recipesOfSkill, recipesUsing, type Recipe } from '@/lib/crafting';
+import { DYE_RECIPES, SOLUTION_RECIPES } from '@/lib/npc-recipes';
+import { itemHref } from '@/lib/item-href';
 
 export const metadata = {
   title: 'ทำยา Alchemist RO Zero — สูตรยากันธาตุ Alcohol ขวดพิษ Assassin',
@@ -14,46 +16,29 @@ export const metadata = {
     'วิธีปรุงยา Alchemist ด้วย Prepare Potion ใน Ragnarok Zero Global เตรียม Mortar Bowl ตำรา และวัตถุดิบ พร้อมสูตรยาฟื้น ไอเทมเคมี Slim Potion ยาต้านธาตุ และสูตร Poison Bottle ของ Assassin (Create Deadly Poison) · ทำ Counteragent Mixture และสีย้อม 8 สีกับ NPC',
 };
 
-// The NPC-made solutions and dyes (owner, 30 Sep 2026). Steps and amounts
-// from rozerodb's Alchemy Lab guide, which says its numbers follow the classic
-// RateMyServer quest pages and its NPC screenshots are from Global -- so the
-// NPCs are seen on Global and the amounts are classic RO's. Rewritten here,
-// not quoted. The "made into" column is ours: the hat quests that take each
-// dye, from data/crafting-recipes.json.
+// The NPC-made solutions and dyes (owner, 30 Sep 2026). The rows live in
+// lib/npc-recipes so item pages show the same chain (Red Herb -> Scarlet
+// Dyestuffs -> hat); the "made into" column is every hat quest that takes the
+// dye, read from the shared recipes rather than a list kept here.
 type Mat = { id: number; name: string; amount: number };
-const I = (id: number, name: string, amount = 1): Mat => ({ id, name, amount });
-const ALCOHOL = I(970, 'Alcohol');
-const BOTTLE = I(713, 'Empty Bottle');
-const COUNTER = I(973, 'Counteragent');
-const MIXTURE = I(974, 'Mixture');
+const toRow = (r: Recipe) => ({
+  out: { id: r.product.id, name: r.product.name, amount: 1 },
+  zeny: r.zeny ?? 0,
+  mats: r.materials.map((m) => ({ id: m.id, name: m.name, amount: m.amount })),
+});
+const SOLUTIONS = SOLUTION_RECIPES.map(toRow);
+const DYES = DYE_RECIPES.map(toRow);
+const HATS: Record<number, { id: number; name: string; category: string | null }[]> = Object.fromEntries(
+  DYE_RECIPES.map((d) => [
+    d.product.id,
+    [...new Map(recipesUsing(d.product.id).filter((r) => r.kind === 'quest').map((r) => [r.product.id, { id: r.product.id, name: r.product.name, category: r.product.category ?? null }])).values()],
+  ]),
+);
 
 const UNLOCK = [
   { who: 'Merchant Louitz', map: 'alberta_in', x: 130, y: 54, what: 'บ้านหลังใหญ่ทางเหนือของ Alberta ชั้นบน ห้องสุดทางเดิน · ต้องพก Alcohol, Detrimindexta และ Karvodailnirol อย่างละ 1 ติดตัว (ไม่ถูกใช้) เขาจะส่งไปหาคนต่อไป' },
   { who: 'Aure Dupon', map: 'geffen', x: 181, y: 114, what: 'ฝั่งตะวันออกของ Geffen ใต้เสาไฟ · ถามเรื่อง Morgenstein' },
   { who: 'Morgenstein', map: 'geffen_in', x: 141, y: 140, what: 'ชั้น 2 ตึกกิลด์ช่างตีเหล็กเก่า · ถามเรื่องงานวิจัยก่อน แล้วคุยอีกครั้งเพื่อทำน้ำยา' },
-];
-
-const SOLUTIONS = [
-  { out: COUNTER, zeny: 3000, mats: [ALCOHOL, I(971, 'Detrimindexta'), BOTTLE] },
-  { out: MIXTURE, zeny: 4000, mats: [ALCOHOL, I(972, 'Karvodailnirol'), BOTTLE] },
-];
-
-const RED = 507, YELLOW = 508, WHITE = 509, BLUE = 510, GREEN = 511;
-const HATS: Record<number, { id: number; name: string }[]> = {
-  975: [{ id: 5047, name: 'Fashionable Glasses' }, { id: 5444, name: 'Hair Brush' }, { id: 5039, name: 'Rainbow Eggshell' }, { id: 5077, name: 'Tulip Hairpin' }],
-  976: [{ id: 5039, name: 'Rainbow Eggshell' }],
-  978: [{ id: 5052, name: 'Blue Hairband' }, { id: 5039, name: 'Rainbow Eggshell' }, { id: 5049, name: 'Striped Hairband' }],
-  982: [{ id: 5026, name: 'Chef Hat' }],
-};
-const DYES = [
-  { out: I(975, 'Scarlet Dyestuffs'), zeny: 3000, mats: [I(RED, 'Red Herb', 30), COUNTER, BOTTLE] },
-  { out: I(976, 'Lemon Dyestuffs'), zeny: 3000, mats: [I(YELLOW, 'Yellow Herb', 30), COUNTER, BOTTLE] },
-  { out: I(978, 'Cobaltblue Dyestuffs'), zeny: 3500, mats: [I(BLUE, 'Blue Herb', 20), COUNTER, BOTTLE] },
-  { out: I(982, 'White Dyestuffs'), zeny: 3000, mats: [I(WHITE, 'White Herb', 30), COUNTER, BOTTLE] },
-  { out: I(979, 'Darkgreen Dyestuffs'), zeny: 5000, mats: [I(BLUE, 'Blue Herb', 5), I(GREEN, 'Green Herb', 20), I(YELLOW, 'Yellow Herb', 20), COUNTER, MIXTURE, BOTTLE] },
-  { out: I(980, 'Orange Dyestuffs'), zeny: 5000, mats: [I(RED, 'Red Herb', 20), I(YELLOW, 'Yellow Herb', 20), COUNTER, MIXTURE, BOTTLE] },
-  { out: I(981, 'Violet Dyestuffs'), zeny: 5000, mats: [I(BLUE, 'Blue Herb', 10), I(RED, 'Red Herb', 30), COUNTER, MIXTURE, BOTTLE] },
-  { out: I(983, 'Black Dyestuffs'), zeny: 7000, mats: [I(RED, 'Red Herb', 30), I(YELLOW, 'Yellow Herb', 30), I(GREEN, 'Green Herb', 30), I(BLUE, 'Blue Herb', 5), COUNTER, MIXTURE, BOTTLE] },
 ];
 
 function ItemChip({ m, href }: { m: Mat; href?: string }) {
@@ -85,9 +70,9 @@ function CraftTable({ rows, withHats }: { rows: { out: Mat; zeny: number; mats: 
               <td data-label="ค่าทำ" className="num">{r.zeny.toLocaleString('en-US')}z</td>
               {withHats && (
                 <td data-label="เอาไปทำหมวก">
-                  {HATS[r.out.id] ? (
+                  {HATS[r.out.id]?.length ? (
                     <span className="recipe__list">
-                      {HATS[r.out.id].map((h) => <ItemChip key={h.id} m={{ ...h, amount: 1 }} href={`/database/equipment/${h.id}`} />)}
+                      {HATS[r.out.id].map((h) => <ItemChip key={h.id} m={{ ...h, amount: 1 }} href={itemHref(h.id, h.category)} />)}
                     </span>
                   ) : (
                     <span className="muted">—</span>

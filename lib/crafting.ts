@@ -7,6 +7,7 @@
 import file from '@/data/crafting-recipes.json';
 import { toZeroId } from '@/lib/classic-twins';
 import { isAbsentFromGame } from '@/lib/game-absent';
+import { DYE_RECIPES, HAT_QUEST_RECIPES, NORDFELD_RECIPES, SOLUTION_RECIPES } from '@/lib/npc-recipes';
 
 export type CraftKind = 'forge' | 'arrow' | 'brew' | 'cook' | 'ore' | 'quest' | 'other';
 export type Confidence = 'both' | 'rathena-only' | 'prontera-only';
@@ -34,6 +35,12 @@ export interface Recipe {
   confidence: Confidence;
   otherRegion?: boolean;
   sources: string[];
+  /** Zeny an NPC charges on top of the materials (lib/npc-recipes). */
+  zeny?: number;
+  /** The guide section this recipe belongs to, when its kind has none. */
+  guide?: { title: string; href: string };
+  /** What the reader needs, when it is not the kind's usual requirement. */
+  needs?: string;
 }
 
 /**
@@ -138,6 +145,21 @@ export const RECIPES_HIDDEN_UNAVAILABLE =
 
 /** How many the not-in-game filter removes on top of that. */
 export const RECIPES_HIDDEN_ABSENT = OF_SKILLS_HERE.length - RECIPES.length;
+
+// NPC exchanges neither source carries (lib/npc-recipes). Added after the
+// counts above, which describe the generated file. A hat quest the file
+// already has keeps its own row; only the missing ones are added.
+const MADE_BY_QUEST = new Set(RECIPES.filter((r) => r.kind === 'quest').map((r) => r.product.id));
+const NPC_ADDED = [
+  ...SOLUTION_RECIPES,
+  ...DYE_RECIPES,
+  ...HAT_QUEST_RECIPES.filter((r) => !MADE_BY_QUEST.has(r.product.id)),
+  ...NORDFELD_RECIPES,
+];
+RECIPES.push(...NPC_ADDED);
+
+/** How many NPC exchanges lib/npc-recipes adds on top of the file. */
+export const RECIPES_ADDED_NPC = NPC_ADDED.length;
 
 /** Under every forge recipe: what comes out is not the item on the page. */
 export const FORGED_NOTE =

@@ -67,6 +67,8 @@ export default function RecipeTable({
                     <ItemCell key={m.id} item={m} amount={m.amount} />
                   ))}
                 </span>
+                {/* An NPC's fee is part of the cost (lib/npc-recipes). */}
+                {r.zeny ? <small className="recipe__effect">+ ค่าทำ {r.zeny.toLocaleString('en-US')}z</small> : null}
               </td>
             );
             return (

@@ -22,6 +22,9 @@ const GUIDE_OF: Partial<Record<CraftKind, string>> = {
 export default function ItemCrafting({ itemId }: { itemId: number }) {
   const making = recipesMaking(itemId);
   const using = recipesUsing(itemId);
+  // Capped at 12 for Iron and its 40-odd forging rows, but cutting 1 of 13
+  // hid a dye from Red Herb (8 Dec 2026): a short overflow is shown whole.
+  const shown = using.length <= 16 ? using.length : 12;
   if (making.length === 0 && using.length === 0) return null;
 
   // The guides these recipes live on, so the reader can see the whole set.
@@ -33,7 +36,9 @@ export default function ItemCrafting({ itemId }: { itemId: number }) {
     ...[...new Set([...making, ...using].map((r) => r.skillId))]
       .filter((id): id is number => id !== null && SKILL_NEEDS[id] !== undefined)
       .map((id) => ({ title: SKILL_NEEDS[id].title, href: SKILL_NEEDS[id].guide })),
-  ];
+    // An NPC exchange (dyes, hat quests) names its own guide.
+    ...[...making, ...using].flatMap((r) => (r.guide ? [r.guide] : [])),
+  ].filter((g, i, all) => all.findIndex((x) => x.href === g.href) === i);
 
   // What the reader needs, per recipe: the skill's own requirement when it
   // has one, else the kind's.
@@ -41,6 +46,7 @@ export default function ItemCrafting({ itemId }: { itemId: number }) {
     ...new Map(
       making.map((r) => {
         const skill = r.skillId !== null ? SKILL_NEEDS[r.skillId] : undefined;
+        if (r.needs) return [r.guide?.title ?? KIND_TITLES[r.kind as CraftKind], r.needs];
         return skill ? [skill.title, skill.needs] : [KIND_TITLES[r.kind as CraftKind], KIND_NEEDS[r.kind as CraftKind]];
       }),
     ),
@@ -74,10 +80,10 @@ export default function ItemCrafting({ itemId }: { itemId: number }) {
           <h2 className="section-title">เอาไปทำอะไรได้ ({using.length})</h2>
           {/* Capped: Iron feeds 40-odd forging recipes, and a wall of them
               buries everything under it. The guide holds the full list. */}
-          <RecipeTable rows={using.slice(0, 12)} />
-          {using.length > 12 && (
+          <RecipeTable rows={using.slice(0, shown)} />
+          {using.length > shown && (
             <p className="muted" style={{ marginTop: 8 }}>
-              แสดง 12 จาก {using.length} สูตร · ดูครบที่ไกด์ด้านล่าง
+              แสดง {shown} จาก {using.length} สูตร · ดูครบที่ไกด์ด้านล่าง
             </p>
           )}
         </div>
