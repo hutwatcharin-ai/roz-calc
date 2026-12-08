@@ -16,6 +16,7 @@
 
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
+import { useToolUse } from '@/lib/use-tool-use';
 import FarmNumbersBar from './FarmNumbersBar';
 import MapPicker from './MapPicker';
 import FeedbackButton from '@/components/FeedbackButton';
@@ -58,6 +59,8 @@ export default function BotSetup({ initialMap, initialTick }: { initialMap: stri
   const [bot, setBot] = useBotSettings();
   const [code, setCode] = useState<string | null>(initialMap);
   const [tick, setTick] = useState<number[] | null>(initialTick);
+  // Counted once the reader picks a map or ticks a monster (lib/use-tool-use).
+  useToolUse('bot-setup', { map: code ?? '', tick: tick?.join(',') ?? '' });
   const player = useMemo(() => playerFromNumbers(numbers, style), [numbers, style]);
   const data = farm.data;
   const map = data?.maps.find((m) => m.code === code) ?? null;

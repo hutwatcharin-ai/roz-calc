@@ -37,7 +37,7 @@ export const revalidate = 86400;
 
 const PATH = '/news/patch-2026-12-03';
 const PUBLISHED = '2026-12-03T09:00:00+07:00';
-const MODIFIED = '2026-12-03T17:00:00+07:00';
+const MODIFIED = '2026-12-08T10:00:00+07:00';
 // Snowy Gifts ends 24 Dec 23:59 UTC; Find the Santa's last day is 27 Dec UTC;
 // White Festa runs to the 7 Jan 2027 maintenance (event notice 213; the
 // hour is not announced, 08:00 is this season's usual start).
@@ -552,11 +552,11 @@ export default function Events202612() {
             <tbody>
               <tr><td>วันที่</td><td className="num">พฤหัส 3 ธ.ค. 2569</td></tr>
               <tr><td>เริ่มปิด</td><td className="num">08:00 น. (01:00 UTC)</td></tr>
-              <tr><td>เปิดเซิร์ฟ</td><td className="num">—</td></tr>
+              <tr><td>เปิดเซิร์ฟ</td><td className="num">13:00 น. (06:00 UTC) · ปิด 5 ชั่วโมง</td></tr>
             </tbody>
           </table>
           <p className="muted" style={{ marginTop: 8, fontSize: 13.5 }}>
-            ประกาศบอกว่าเวลายังเลื่อนได้ · ออกจากเกมก่อนปิดกันข้อมูลตัวละครหาย ·
+            เวลาเปิดจากประกาศปิดปรับปรุงเสร็จใน Discord ทางการ (3 ธ.ค. 13:05 น.) ·
             ของใน Kafra Shop บางชิ้นอาจหมดรอบหลังปิดปรับปรุง ดูวันหมดเขตในร้าน
           </p>
         </div>

@@ -40,7 +40,7 @@ notice 195 (18 พ.ย. ขอฟีดแบ็ก EXP Lv 2–70 ที่ล�
 
 ## รอรูป / รอข้อมูล
 
-- แพทช์ 3 ธ.ค.: อ่านไฟล์เกมแล้ว (snapshot 2026-12-03) · import ไอเทมใหม่ 48 ชิ้น · รูป NPC Ribello, Santa ทำแล้ว · ยังรอ: เวลาเปิดเซิร์ฟ (—) · แพตช์โน้ต Update Notice · notice 205 ขยายเวลา Blacksmith's Blessing Exchange (26 พ.ย.) ยังไม่ได้อ่าน (Cloudflare ถาม CAPTCHA) · Costume Ancient Resonance = 31721 (iteminfo_enUS; ไฟล์ไทยชื่อ Resonate Taego) · ชื่อไม่เจอในไฟล์ไทยให้ค้น iteminfo_enUS ด้วย · Honey Herbal Tea = Herbal Honey Tea 12048, Lutie Lady's Pancake = Lutie's Cookie 12045 (จับจากคำอธิบาย ป้ายจากไฟล์เกม) · Snowman Hat ในร้าน Ribello ลิงก์ #20231 ตามไอคอน ยังไม่ได้เช็กในเกม
+- แพทช์ 3 ธ.ค.: อ่านไฟล์เกมแล้ว (snapshot 2026-12-03) · import ไอเทมใหม่ 48 ชิ้น · รูป NPC Ribello, Santa ทำแล้ว · เปิดเซิร์ฟ 13:00 น. (Discord 3 ธ.ค. ลงเว็บ 8 ธ.ค.) · ยังรอ: แพตช์โน้ต Update Notice · notice 205 ขยายเวลา Blacksmith's Blessing Exchange (26 พ.ย.) ยังไม่ได้อ่าน (Cloudflare ถาม CAPTCHA) · Costume Ancient Resonance = 31721 (iteminfo_enUS; ไฟล์ไทยชื่อ Resonate Taego) · ชื่อไม่เจอในไฟล์ไทยให้ค้น iteminfo_enUS ด้วย · Honey Herbal Tea = Herbal Honey Tea 12048, Lutie Lady's Pancake = Lutie's Cookie 12045 (จับจากคำอธิบาย ป้ายจากไฟล์เกม) · Snowman Hat ในร้าน Ribello ลิงก์ #20231 ตามไอคอน ยังไม่ได้เช็กในเกม
 
 - บอสใต้ดิน 20175–20179: จำนวนใส่ DB แล้ว 30 ต.ค. (Sieglouse 1, General Orc 1, Jeniffer 1, Extra Joker 2, Erzsebet 1 — ไฟล์เกม navi_mob ตรงกับที่ prontera เช็กในเกม) · ยังไม่รู้เวลาเกิด · เลเวลใน DB 122–126 แต่ไฟล์เกมบอก 96–105 ยังไม่ได้แก้
 - ระบบปลุก ★: `/guides/star-gear` ยังเขียนว่ายังไม่เปิด — รอ owner เช็กในเกม

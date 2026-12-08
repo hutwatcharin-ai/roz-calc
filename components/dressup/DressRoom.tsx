@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { DEFAULT_LOOK, slotsOf, wear, type Look } from '@/lib/dress-up/look';
 import DressPicker from './DressPicker';
 import DressStage from './DressStage';
+import { useToolUse } from '@/lib/use-tool-use';
 
 const SCENES = [
   { id: 'neon', th: 'นีออน' },
@@ -23,6 +24,10 @@ export default function DressRoom({ names, aliases, costume, classNames, initial
 }) {
   const [look, setLook] = useState<Look>(initial);
   const [scene, setScene] = useState<string>('neon');
+  // Armed once ?wear has been applied, so arriving from a costume page's
+  // button is not counted as a change the reader made.
+  const [ready, setReady] = useState(false);
+  useToolUse('dress-up', { ...look, scene }, ready);
   useEffect(() => {
     try {
       const saved = localStorage.getItem(SCENE_KEY);
@@ -33,6 +38,7 @@ export default function DressRoom({ names, aliases, costume, classNames, initial
     const id = Number(new URLSearchParams(window.location.search).get('wear'));
     const slots = Number.isInteger(id) ? slotsOf(id) : [];
     if (slots.length) setLook((l) => ({ ...wear(l, id), dir: slots.includes('garment') ? 4 : l.dir }));
+    setReady(true);
   }, []);
   const pickScene = (id: string) => {
     setScene(id);

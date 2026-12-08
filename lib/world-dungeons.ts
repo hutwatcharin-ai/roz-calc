@@ -68,13 +68,23 @@ export function dungeonsByTile(
   // table; otherwise the world map showed a passage named d6alde_gld that no
   // warp, page or name knows (owner, 6 Oct 2026).
   // (Sphinx B5F's four copies share rin_sphinx5, which no warp names either:
-  // a base shared by several maps still folds them together.)
+  // a base shared by several maps still folds them together -- under the
+  // sharer the warp table does name, in_sphinx5. Folding under rin_sphinx5
+  // itself dropped B5F from the world map, since no page or spawn row has
+  // that code; found 8 Dec 2026.)
   const inTable = new Set(file.links.flatMap(([from, , , to]) => [from, to]));
   const sharers = new Map<string, number>();
   for (const base of Object.values(file.channelOf)) sharers.set(base, (sharers.get(base) ?? 0) + 1);
+  const named = new Map<string, string>();
+  for (const [code, base] of Object.entries(file.channelOf)) {
+    if (!inTable.has(base) && inTable.has(code) && !named.has(base)) named.set(base, code);
+  }
   const fold = (code: string) => {
     const base = file.channelOf[code];
-    return canonical(base && (inTable.has(base) || (sharers.get(base) ?? 0) > 1) ? base : code);
+    if (!base) return canonical(code);
+    if (inTable.has(base)) return canonical(base);
+    if ((sharers.get(base) ?? 0) > 1) return canonical(named.get(base) ?? base);
+    return canonical(code);
   };
   const floorsOnSite = new Set<string>();
   const channelsOf = new Map<string, Set<string>>();

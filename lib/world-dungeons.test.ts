@@ -88,3 +88,20 @@ describe('file-base folding', () => {
     expect(via).not.toContain('d6alde_gld');
   });
 });
+
+describe('a shared file base no warp names', () => {
+  it('folds Sphinx B5F and its channels under in_sphinx5, not rin_sphinx5', () => {
+    const sphinx: MapLinksFile = {
+      links: [
+        ['moc_fild19', 1, 1, 'in_sphinx4', 200],
+        ['in_sphinx4', 2, 2, 'in_sphinx5', 200],
+        ['in_sphinx5', 3, 3, 'sp_d05_a', 201],
+      ],
+      channelOf: { in_sphinx5: 'rin_sphinx5', sp_d05_a: 'rin_sphinx5', sp_d05_b: 'rin_sphinx5' },
+    };
+    const out = dungeonsByTile(sphinx, new Set(['moc_fild19']), new Set(['in_sphinx4', 'in_sphinx5', 'sp_d05_a', 'sp_d05_b']));
+    const floors = out.get('moc_fild19')!.flatMap((d) => d.floors.map((f) => f.code));
+    expect(floors).toContain('in_sphinx5');
+    expect(JSON.stringify(out.get('moc_fild19'))).not.toContain('rin_sphinx5');
+  });
+});
