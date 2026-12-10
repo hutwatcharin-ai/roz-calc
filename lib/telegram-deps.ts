@@ -7,29 +7,36 @@ import { getMapCanonical } from './map-canonical';
 import { itemHref } from './item-href';
 import { isAbsentFromGame } from './game-absent';
 import { ga4, googleToken, gsc } from './google-service';
-import { SITE, type BotDeps, type Found, type InboxPost } from './telegram-bot';
+import { SITE, type BotDeps, type Found, type Inbox } from './telegram-bot';
 
 const REPO = 'hutwatcharin-ai/roz-calc';
 
 // The discord-inbox branch is public, so state.json needs no token.
-async function inbox(): Promise<InboxPost[]> {
+// raw.githubusercontent.com caches up to 5 minutes; post numbers never move,
+// so a slightly old copy still names the right posts for /skip.
+async function inbox(): Promise<Inbox> {
   const res = await fetch(`https://raw.githubusercontent.com/${REPO}/discord-inbox/state.json`, { cache: 'no-store' });
   if (!res.ok) throw new Error(`state.json ${res.status}`);
-  return (await res.json()).posts ?? [];
+  const state = await res.json();
+  return { posts: state.posts ?? [], lastRun: state.lastRun ?? null };
 }
 
 // GITHUB_DISPATCH_TOKEN: fine-grained, this repository only, Actions read and
 // write -- it can start a workflow and nothing else.
-async function dispatch(): Promise<void> {
+async function runWorkflow(file: string, inputs?: Record<string, string>): Promise<void> {
   const token = process.env.GITHUB_DISPATCH_TOKEN;
   if (!token) throw new Error('GITHUB_DISPATCH_TOKEN ยังไม่ได้ตั้ง');
-  const res = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/discord-news.yml/dispatches`, {
+  const res = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${file}/dispatches`, {
     method: 'POST',
     headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json', 'content-type': 'application/json' },
-    body: JSON.stringify({ ref: 'master' }),
+    body: JSON.stringify({ ref: 'master', ...(inputs && { inputs }) }),
   });
   if (res.status !== 204) throw new Error(`GitHub ${res.status}`);
 }
+const dispatch = () => runWorkflow('discord-news.yml');
+// The workflow, not this server, writes state.json, so the token here never
+// gets to push to the repository (owner, 10 Dec 2026).
+const skip = (action: 'skip' | 'unskip', target: string) => runWorkflow('inbox-skip.yml', { action, target });
 
 async function visitors() {
   const token = await googleToken('https://www.googleapis.com/auth/analytics.readonly');
@@ -134,5 +141,5 @@ async function find(query: string): Promise<Found[]> {
 }
 
 export function liveDeps(): BotDeps {
-  return { now: Date.now(), inbox, dispatch, visitors, searchWeek, status, find };
+  return { now: Date.now(), inbox, dispatch, skip, visitors, searchWeek, status, find };
 }

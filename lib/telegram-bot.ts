@@ -8,6 +8,7 @@
 // shows on "/" -- scripts/telegram-setup.mjs sends COMMANDS as is.
 
 import { NEWS, daysLeft, isLive } from './news';
+import { oldLine, openPosts, pickPosts } from './inbox-state.mjs';
 
 export const SITE = 'https://rozerothai.com';
 const GUILD = '1562409530212614216';
@@ -16,7 +17,9 @@ const CHANNEL = { official: '1562409676228792371', player: '1562420024122277888'
 
 export const COMMANDS: { command: string; description: string }[] = [
   { command: 'news', description: 'ประกาศ Discord ทางการ 5 อันล่าสุด' },
-  { command: 'inbox', description: 'ประกาศที่ยังไม่ได้ทำข่าวบนเว็บ' },
+  { command: 'inbox', description: 'ประกาศที่ยังไม่ได้ทำข่าว (/inbox old = ค้างจากรอบก่อน)' },
+  { command: 'skip', description: 'ข้ามข่าวที่ไม่ต้องทำ เช่น /skip 3 5 หรือ /skip old' },
+  { command: 'unskip', description: 'เอาข่าวที่ข้ามกลับมา เช่น /unskip 3' },
   { command: 'check', description: 'ดึงข่าวจาก Discord เดี๋ยวนี้' },
   { command: 'today', description: 'คนเข้าเว็บวันนี้ เมื่อวาน และตอนนี้' },
   { command: 'week', description: 'Google Search 7 วันล่าสุด' },
@@ -35,6 +38,14 @@ export interface InboxPost {
   done: boolean;
   /** Only says when the servers go down or come back; arrives done. */
   notice?: boolean;
+  /** When the owner skipped it with /skip: needs nothing, no longer counted. */
+  skipped?: string;
+}
+
+export interface Inbox {
+  posts: InboxPost[];
+  /** When the last "ทำข่าว" round finished (lib/inbox-state.mjs). */
+  lastRun?: string | null;
 }
 
 export interface Visitors {
@@ -62,9 +73,11 @@ export interface Found {
 
 export interface BotDeps {
   now: number;
-  inbox(): Promise<InboxPost[]>;
+  inbox(): Promise<Inbox>;
   /** Starts the discord-news workflow. */
   dispatch(): Promise<void>;
+  /** Starts the inbox-skip workflow, which writes state.json and confirms on Telegram. */
+  skip(action: 'skip' | 'unskip', target: string): Promise<void>;
   visitors(): Promise<Visitors>;
   searchWeek(): Promise<SearchWeek>;
   status(): Promise<{ path: string; status: number | string }[]>;
@@ -86,8 +99,8 @@ function pct(now: number, before: number | null | undefined): string {
   const p = ((now - before) / before) * 100;
   return ` (${p >= 0 ? '+' : ''}${p.toFixed(0)}%)`;
 }
-const postLine = (p: InboxPost) =>
-  `• ${p.urgent ? '🔴 ' : ''}<a href="https://discord.com/channels/${GUILD}/${CHANNEL[p.kind]}/${p.id}">${esc(p.title)}</a> · ${thaiDay(p.at)}${p.kind === 'player' ? ' · ผู้เล่นส่งต่อ' : ''}`;
+const postLine = (p: InboxPost & { no?: number }) =>
+  `• ${p.no ? `#${p.no} ` : ''}${p.urgent ? '🔴 ' : ''}<a href="https://discord.com/channels/${GUILD}/${CHANNEL[p.kind]}/${p.id}">${esc(p.title)}</a> · ${thaiDay(p.at)}${p.kind === 'player' ? ' · ผู้เล่นส่งต่อ' : ''}`;
 
 /** "/find@rozerothaibot poring" -> { cmd: 'find', arg: 'poring' }. */
 export function parseCommand(text: string): { cmd: string; arg: string } | null {
@@ -108,20 +121,37 @@ export async function reply(text: string, deps: BotDeps): Promise<string> {
         return HELP;
 
       case 'news': {
-        const posts = (await deps.inbox()).filter((p) => p.kind === 'official');
+        const posts = (await deps.inbox()).posts.filter((p) => p.kind === 'official');
         const last = posts.sort((a, b) => Date.parse(b.at) - Date.parse(a.at)).slice(0, 5);
         if (!last.length) return 'ยังไม่มีประกาศ';
-        return ['📢 <b>ประกาศ Discord ล่าสุด</b>', ...last.map((p) => postLine(p) + (p.notice ? ' 🔔 แจ้งเวลา' : p.done ? ' ✅' : ''))].join('\n');
+        return ['📢 <b>ประกาศ Discord ล่าสุด</b>', ...last.map((p) => postLine(p) + (p.notice ? ' 🔔 แจ้งเวลา' : p.done ? ' ✅' : p.skipped ? ' ⏭ ข้าม' : ''))].join('\n');
       }
 
       case 'inbox': {
-        const left = (await deps.inbox()).filter((p) => !p.done);
-        if (!left.length) return '📥 ไม่มีประกาศค้าง ✅';
-        const urgent = left.filter((p) => p.urgent).length;
+        const { fresh, old } = openPosts(await deps.inbox());
+        if (arg.toLowerCase() === 'old') {
+          if (!old.length) return '📥 ไม่มีข่าวค้างจากรอบก่อน ✅';
+          return [`🗂 <b>ค้างจากรอบก่อน ${old.length} อัน</b>`, ...old.map(postLine), 'ไม่ทำ: /skip เลข หรือ /skip old · ทำ: บอก Claude ว่า "ทำข่าว #เลข"'].join('\n');
+        }
+        if (!fresh.length && !old.length) return '📥 ไม่มีประกาศค้าง ✅';
+        const urgent = fresh.filter((p) => p.urgent).length;
         return [
-          `📥 <b>ค้าง ${left.length} อัน</b>${urgent ? ` (🔴 ด่วน ${urgent})` : ''}`,
-          ...left.map(postLine),
-          'พิมพ์บอก Claude ว่า "ทำข่าว"',
+          fresh.length ? `📥 <b>ข่าวใหม่ ${fresh.length} อัน</b>${urgent ? ` (🔴 ด่วน ${urgent})` : ''}` : '📥 ไม่มีข่าวใหม่',
+          ...fresh.map(postLine),
+          ...(old.length ? [oldLine(old, deps.now)] : []),
+          fresh.length ? 'พิมพ์บอก Claude ว่า "ทำข่าว" · ไม่ทำ: /skip เลข' : '',
+        ].filter(Boolean).join('\n');
+      }
+
+      case 'skip':
+      case 'unskip': {
+        const action = cmd as 'skip' | 'unskip';
+        const inbox = await deps.inbox();
+        const picked = pickPosts(inbox, action, arg).map((i) => ({ ...inbox.posts[i], no: i + 1 }));
+        await deps.skip(action, picked.map((p) => p.no).join(' '));
+        return [
+          `⏳ ${action === 'skip' ? 'กำลังข้าม' : 'กำลังเอากลับมา'} ${picked.length} อัน (ยืนยันในอีกราว 30 วินาที)`,
+          ...picked.map((p) => `• #${p.no} ${esc(p.title)}`),
         ].join('\n');
       }
 

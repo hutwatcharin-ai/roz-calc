@@ -19,7 +19,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: scripts/telegram-report.mjs
+          sparse-checkout: |
+            scripts/telegram-report.mjs
+            lib/inbox-state.mjs
           sparse-checkout-cone-mode: false
       - uses: actions/checkout@v4 # Discord posts still to do, for the daily report
         with:

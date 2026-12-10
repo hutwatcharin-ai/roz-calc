@@ -19,6 +19,7 @@
 
 import { createSign } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
+import { oldLine, openPosts } from '../lib/inbox-state.mjs';
 
 const MODE = process.argv[2];
 const DRY = process.argv.includes('--dry');
@@ -170,19 +171,26 @@ async function daily() {
 }
 
 // Discord posts not yet turned into site changes (scripts/discord-news.mjs),
-// so one nobody acted on does not sit unseen. The workflow checks the
-// discord-inbox branch out at INBOX; without it the report just leaves this out.
+// so one nobody acted on does not sit unseen. New ones are listed; ones left
+// from an earlier "ทำข่าว" round get one line, and skipped ones none
+// (lib/inbox-state.mjs). The workflow checks the discord-inbox branch out at
+// INBOX; without it the report just leaves this out.
 function inboxLines() {
   const file = `${process.env.INBOX || 'inbox'}/state.json`;
   if (!existsSync(file)) return [];
-  const left = (JSON.parse(readFileSync(file, 'utf8')).posts ?? []).filter((p) => !p.done);
-  if (!left.length) return [];
-  const urgent = left.filter((p) => p.urgent).length;
+  const { fresh, old } = openPosts(JSON.parse(readFileSync(file, 'utf8')));
+  if (!fresh.length && !old.length) return [];
+  const urgent = fresh.filter((p) => p.urgent).length;
   return [
     '',
-    `📥 <b>ประกาศ Discord ค้าง ${left.length} อัน</b>${urgent ? ` (🔴 ด่วน ${urgent})` : ''}`,
-    ...left.slice(0, 5).map((p) => `• ${p.urgent ? '🔴 ' : ''}${esc(p.title)}`),
-    'พิมพ์บอก Claude ว่า "ทำข่าว"',
+    ...(fresh.length
+      ? [
+          `📥 <b>ประกาศ Discord ใหม่ ${fresh.length} อัน</b>${urgent ? ` (🔴 ด่วน ${urgent})` : ''}`,
+          ...fresh.slice(0, 5).map((p) => `• #${p.no} ${p.urgent ? '🔴 ' : ''}${esc(p.title)}`),
+          'พิมพ์บอก Claude ว่า "ทำข่าว" · ไม่ทำ: /skip เลข',
+        ]
+      : []),
+    ...(old.length ? [oldLine(old, Date.now())] : []),
   ];
 }
 

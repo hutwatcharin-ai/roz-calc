@@ -1,0 +1,46 @@
+name: Inbox skip
+
+# /skip and /unskip from @rozerothaibot (scripts/inbox-skip.mjs). Started by
+# the bot's server with GITHUB_DISPATCH_TOKEN, which can only start
+# workflows; the push uses this job's own GITHUB_TOKEN.
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: skip or unskip
+        required: true
+      target:
+        description: post numbers, or old
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  skip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/inbox-skip.mjs
+            lib/inbox-state.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@v4
+        with:
+          ref: discord-inbox
+          path: inbox
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Skip
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          INBOX: inbox
+          ACTION: ${{ github.event.inputs.action }}
+          TARGET: ${{ github.event.inputs.target }}
+        run: |
+          git -C inbox config user.name "rozerothai-bot"
+          git -C inbox config user.email "actions@users.noreply.github.com"
+          node scripts/inbox-skip.mjs "$ACTION" "$TARGET"
