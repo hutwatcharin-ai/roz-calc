@@ -570,7 +570,7 @@ export default function Events202612() {
         </div>
         <h3 className="evh" id="ongoing">ที่ยังเล่นได้ต่อ</h3>
         <Link href="/news/patch-2026-11-26#hard-choice" className="pevents">
-          <span className="pevents__tag">ถึง 10 ธ.ค.</span>
+          <span className="pevents__tag">จบ 10 ธ.ค.</span>
           <span className="pevents__body">
             <strong>A Hard Choice · Bug Extermination</strong>
             <small>เลือกข้าง Guard Ars หรือ Old Woman Enko แลกคอสตูม · เควส Guillon ได้ Jasper Crest · คอสตูม Cosmic</small>

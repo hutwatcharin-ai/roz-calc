@@ -82,6 +82,9 @@ const MANUAL_AVAILABLE = new Map([
   ...['brilight', 'erzsebet', 'extrajoker', 'highorc', 'jeniffer', 'joker', 'orcarcher', 'orcgeneral', 'owlduke', 'penomena', 'sieglouse'].map(
     (key) => [key, 'Clock Tower, 29 Oct 2026 patch'],
   ),
+  // Lutie, Lutie Field and Toy Factory opened with the 10 Dec 2026 update
+  // (Discord maintenance reminder, 9 Dec). Hatii Bebe spawns in Lutie Field.
+  ...['mystcase', 'christmascookie', 'cookie', 'cruiser', 'hatiibebe'].map((key) => [key, 'Lutie, 10 Dec 2026 update']),
 ]);
 
 // Cards both sources call available whose monsters spawn nowhere a player can
@@ -99,8 +102,6 @@ const CLIENT = 'game client (navi_mob, 10 Nov 2026)';
 const MANUAL_UNAVAILABLE = new Map([
   // Pirate Cave iz_dun03-04 (closed, owner in-game 14 Sep 2026)
   ...['phen', 'marinesphere', 'swordfish', 'strouf', 'deviace', 'merman'].map((key) => [key, null]),
-  // Lutie / Toy Factory
-  ...['mystcase', 'christmascookie', 'cookie', 'cruiser'].map((key) => [key, 'JAN 2027']),
   // Guild dungeons (gld_dun01-04), not in navi_map
   ...['gullinbursti', 'leibolmai', 'wraithdead', 'ancientworm', 'gianthornet', 'zombiemaster', 'caterpillar', 'creamyfear'].map(
     (key) => [key, null],

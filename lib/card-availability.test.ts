@@ -31,7 +31,8 @@ describe('cardRelease', () => {
 
   it('flags cards the sources call available but whose monsters spawn on no open map', () => {
     // Live client navi_mob, 10 Nov 2026.
-    expect(cardRelease('Cookie Card')?.when).toBe('JAN 2027'); // Lutie
+    // Lutie cards were here until Lutie opened with the 10 Dec 2026 update.
+    expect(cardRelease('Cookie Card')).toBeNull();
     expect(cardRelease('Phen Card')?.sources).toEqual(['game client (navi_mob, 10 Nov 2026)']); // Pirate Cave
     expect(cardRelease('Phen Card')?.when).toBeNull();
     // Neither source lists it at all; the client check alone flags it.

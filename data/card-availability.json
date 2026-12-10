@@ -125,13 +125,6 @@
         "rozerodb"
       ]
     },
-    "christmascookie": {
-      "when": "JAN 2027",
-      "sortKey": 202701,
-      "sources": [
-        "game client (navi_mob, 10 Nov 2026)"
-      ]
-    },
     "cloudhermit": {
       "when": "MAR 2027",
       "sortKey": 202703,
@@ -139,23 +132,9 @@
         "game client (navi_mob, 10 Nov 2026)"
       ]
     },
-    "cookie": {
-      "when": "JAN 2027",
-      "sortKey": 202701,
-      "sources": [
-        "game client (navi_mob, 10 Nov 2026)"
-      ]
-    },
     "creamyfear": {
       "when": null,
       "sortKey": 999999,
-      "sources": [
-        "game client (navi_mob, 10 Nov 2026)"
-      ]
-    },
-    "cruiser": {
-      "when": "JAN 2027",
-      "sortKey": 202701,
       "sources": [
         "game client (navi_mob, 10 Nov 2026)"
       ]
@@ -403,14 +382,6 @@
         "game client (navi_mob, 10 Nov 2026)"
       ]
     },
-    "hatiibebe": {
-      "when": "DEC 2026",
-      "sortKey": 202612,
-      "sources": [
-        "roz-global.info",
-        "rozerodb"
-      ]
-    },
     "heater": {
       "when": "FEB 2027",
       "sortKey": 202702,
@@ -592,13 +563,6 @@
     "miyabidoll": {
       "when": "MAY 2027",
       "sortKey": 202705,
-      "sources": [
-        "game client (navi_mob, 10 Nov 2026)"
-      ]
-    },
-    "mystcase": {
-      "when": "JAN 2027",
-      "sortKey": 202701,
       "sources": [
         "game client (navi_mob, 10 Nov 2026)"
       ]

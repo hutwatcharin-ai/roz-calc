@@ -274,6 +274,7 @@ export default function Patch20261126() {
       {/* ---------------- A Hard Choice ---------------- */}
       <section id="hard-choice" className="evsec evsec--pink">
         <p className="evsec__tag">EVENT · 26 NOV – 10 DEC</p>
+        <p className="evnote" style={{ marginTop: 0 }}><span className="tag tag--unknown">จบแล้ว</span> จบพร้อมปิดปรับปรุง 10 ธ.ค. · <Link href="/news/patch-2026-12-10">แพทช์ 10 ธ.ค.</Link></p>
         <h2 className="evsec__title">A Hard Choice: ช่วยนักท่องเที่ยว หรือช่วย Medusa</h2>
         <p className="evsec__lead">
           นักท่องเที่ยวกลายเป็นหินใน Western Cave Karu ที่ Comodo · มีเควสหลักกับเควสรายวัน
@@ -315,6 +316,7 @@ export default function Patch20261126() {
       {/* ---------------- Bug Extermination ---------------- */}
       <section id="bug" className="evsec evsec--cyan">
         <p className="evsec__tag">EVENT · 26 NOV – 10 DEC</p>
+        <p className="evnote" style={{ marginTop: 0 }}><span className="tag tag--unknown">จบแล้ว</span> จบพร้อมปิดปรับปรุง 10 ธ.ค. · <Link href="/news/patch-2026-12-10">แพทช์ 10 ธ.ค.</Link></p>
         <h2 className="evsec__title">Bug Extermination: กำจัดแมลงใน Ant Hell</h2>
         <p className="evsec__lead">
           เนื้อเรื่องเปิดตัว MVP Maya และปูทางสู่ <Link href="/guides/ant-hell">Ant Hell Memorial</Link> · มีเควสหลักกับเควสรายวัน

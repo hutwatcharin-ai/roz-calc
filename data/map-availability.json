@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03",
+  "generated": "2026-12-10",
   "sources": {
     "roadmap": "docs/rozglobal-export/pages/10-roadmap.html (publisher calendar, Aug 2026 - Jul 2027)",
     "rozerodb": "docs/rozerodb-export/data/maps.jsonl UPCOMING banners (crawled 2026-08-31)",
@@ -1142,96 +1142,6 @@
       "area": "Turtle Island",
       "sources": [
         "roadmap"
-      ]
-    },
-    "xma_d01_a": {
-      "when": "JAN 2027",
-      "area": "Lutie",
-      "sources": [
-        "roadmap"
-      ]
-    },
-    "xma_d01_b": {
-      "when": "JAN 2027",
-      "area": "Lutie",
-      "sources": [
-        "roadmap"
-      ]
-    },
-    "xma_d01_z": {
-      "when": "JAN 2027",
-      "area": "Lutie",
-      "sources": [
-        "roadmap"
-      ]
-    },
-    "xma_d02_a": {
-      "when": "JAN 2027",
-      "area": "Lutie",
-      "sources": [
-        "roadmap"
-      ]
-    },
-    "xma_d02_b": {
-      "when": "JAN 2027",
-      "area": "Lutie",
-      "sources": [
-        "roadmap"
-      ]
-    },
-    "xma_d02_z": {
-      "when": "JAN 2027",
-      "area": "Lutie",
-      "sources": [
-        "roadmap"
-      ]
-    },
-    "xma_f01_a": {
-      "when": "JAN 2027",
-      "area": "Lutie",
-      "sources": [
-        "roadmap",
-        "rozerodb"
-      ]
-    },
-    "xma_f01_b": {
-      "when": "JAN 2027",
-      "area": "Lutie",
-      "sources": [
-        "roadmap",
-        "rozerodb"
-      ]
-    },
-    "xma_f01_z": {
-      "when": "JAN 2027",
-      "area": "Lutie",
-      "sources": [
-        "roadmap",
-        "rozerodb"
-      ]
-    },
-    "xmas_dun01": {
-      "when": "JAN 2027",
-      "area": "Lutie",
-      "sources": [
-        "roadmap",
-        "rozerodb"
-      ]
-    },
-    "xmas_dun02": {
-      "when": "JAN 2027",
-      "area": "Lutie",
-      "sources": [
-        "roadmap",
-        "rozerodb"
-      ]
-    },
-    "xmas_fild01": {
-      "when": "JAN 2027",
-      "area": "Lutie",
-      "sources": [
-        "roadmap",
-        "rozerodb"
       ]
     },
     "yuno_fild01": {

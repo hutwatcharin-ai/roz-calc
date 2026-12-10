@@ -13,8 +13,14 @@ describe('mapRelease', () => {
   });
 
   it('closes the Zero copies rozerodb files under another name', () => {
-    // xma_d is rozerodb's "Toy Factory".
-    expect(mapRelease('xma_d01_a')?.area).toBe('Lutie');
+    // ama_d is Amatsu's Zero copy.
+    expect(mapRelease('ama_d02_a')?.area).toBe('Amatsu');
+  });
+
+  it('opens Lutie from the 10 Dec 2026 update notice, roadmap JAN 2027 notwithstanding', () => {
+    for (const code of ['xma_d01_a', 'xma_d02_z', 'xma_f01_a', 'xmas_fild01', 'xmas_dun02']) expect(mapRelease(code), code).toBeNull();
+    // The event map on the same roadmap line stays closed.
+    expect(mapRelease('ztw_e03_a')?.area).toBe('Lutie');
   });
 
   it('prefers the roadmap month when the two sources disagree', () => {

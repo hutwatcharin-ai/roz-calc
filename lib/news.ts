@@ -30,6 +30,16 @@ export interface NewsItem {
 
 export const NEWS: NewsItem[] = [
   {
+    href: '/news/patch-2026-12-10',
+    kind: 'patch',
+    title: 'แพทช์ 10 ธ.ค. · Lutie เมืองหิมะ',
+    blurb: 'เปิด Lutie, Lutie Field, Toy Factory · Card Exchange Event · Advent Calendar 16–24 ธ.ค. · A Hard Choice, Bug Extermination จบ',
+    date: '2026-12-10T08:00:00+07:00',
+    dateTh: '10 ธ.ค.',
+    badge: '10/12',
+    cast: ['/images/monsters/1265.gif', '/images/monsters/1249.gif', '/images/monsters/1243.gif'],
+  },
+  {
     href: '/news/patch-2026-12-03',
     kind: 'patch',
     title: 'แพทช์ 3 ธ.ค. · คริสต์มาส',

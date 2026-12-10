@@ -80,6 +80,11 @@ const MANUAL_OPEN = [
   // but the 26 Nov 2026 Update Notice opens this raid (/navi anthell02
   // 175/190). The rest of b_an_d* stays with the roadmap.
   { area: 'Ant Hell MVP Raid', test: /^b_an_d02/, source: 'official notice, 26 Nov 2026 update (MVP Raid Maya)' },
+  // The roadmap had Lutie in JAN 2027; the Discord maintenance reminder of
+  // 9 Dec 2026 opens Lutie, Lutie Field and Toy Factory with the 10 Dec
+  // update. Town xmas, field xmas_fild01 / xma_f01, Toy Factory xmas_dun01-02
+  // / xma_d01-02. (ztw_e, the event map on the same roadmap line, stays closed.)
+  { area: 'Lutie', test: /^(xmas|xma_)/, source: 'official Discord notice, 10 Dec 2026 update (Lutie, Lutie Field, Toy Factory)' },
 ];
 
 // The client's own navigation table is the strongest "open" signal there is

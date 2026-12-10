@@ -20,6 +20,7 @@
 | event 210, 211 | Snowy Gifts Login (Ribello prontera 146/86, xmas 146/134 จาก 10 ธ.ค., Token แลก Snowman Hat 15) · Find the Santa (เสาร์+อาทิตย์ 4 รอบ) | /news/patch-2026-12-03 | 2026-12-03 |
 | event 213 | White Festa 2026 (Aldebaran: Winter, Sparkle, Marin, Cotty, Twinkle, Card Exchange Machine · Promoter 6 เมือง · ถึงปิดปรับปรุง 7 ม.ค.) | /news/patch-2026-12-03#white-festa | 2026-12-03 |
 | specialoffer 212 | Christmas Costume Collection 3–10 ธ.ค. (SEA = Christmas Scroll สุ่ม, EU = กล่องเลือก 2 แบบ) | /news/patch-2026-12-03#xmas-costumes | 2026-12-03 |
+| Discord 8, 9 ธ.ค. (#30, #31) | ปิดปรับปรุง 10 ธ.ค. 08:00 น. + แจ้งเตือน (Lutie, Lutie Field, Toy Factory, Card Exchange Event, Advent Calendar 16–24 ธ.ค., A Hard Choice/Bug Extermination จบ) · เปิดแมพ Lutie (MANUAL_OPEN) + การ์ด 5 ใบ | /news/patch-2026-12-10 | 2026-12-10 |
 | specialoffer 201 | Cosmic Costume Collection (SEA = Cosmic Scroll สุ่ม, EU = กล่องเลือก) | /news/patch-2026-11-26#cosmic | 2026-11-26 |
 
 notice 195 (18 พ.ย. ขอฟีดแบ็ก EXP Lv 2–70 ที่ลดไปแล้ว) ไม่มีข้อมูลใหม่ ไม่ได้ลงเว็บ · ประกาศ notice 179 (Black Friday บัฟสุดสัปดาห์ต่อเวลาถึง 2 พ.ย. 13:10 น.) ผ่านไปแล้ว ไม่ได้ลงเว็บ · notice 180 (WoE EU) อยู่ในหน้าแพทช์ 29 ต.ค. แล้ว · ประกาศ Discord ปิดปรับปรุง 5 พ.ย. (3 และ 4 พ.ย.) ทำที่ /news/patch-2026-11-05 วันที่ 4 พ.ย. — 5 พ.ย. เติมแล้ว: เปิดเซิร์ฟ 10:00 น. (ประกาศ notice 184) รอบนี้ไม่มี Update Notice — ถ้ามีแพตช์โน้ตตามมาค่อยเติม
@@ -36,10 +37,11 @@ notice 195 (18 พ.ย. ขอฟีดแบ็ก EXP Lv 2–70 ที่ล�
 | 2026-12-11 | คอสตูมคริสต์มาส KP Shop (ถึง 10 ธ.ค. UTC) จบ: แก้ /news/patch-2026-12-03#xmas-costumes เป็นจบแล้ว |
 | 2026-12-25 | Snowy Gifts (ถึง 24 ธ.ค. 23:59 UTC) จบ · 2026-12-28 Find the Santa จบ: หน้า /news/patch-2026-12-03 ขึ้น "จบแล้ว" เอง เช็กแถว NEWS ออกเอง |
 | 2027-01-08 | White Festa (ถึงปิดปรับปรุง 7 ม.ค.) จบ: หน้า /news/patch-2026-12-03#white-festa ขึ้นจบแล้วเอง เช็กแถว NEWS |
-| 2026-12-11 | A Hard Choice, Bug Extermination, คอสตูม Cosmic (ถึงปิดปรับปรุง 10 ธ.ค.) จบ: แก้ /news/patch-2026-11-26 เป็นจบแล้ว (แถว NEWS ออกจาก NOW PLAYING เอง) |
+| 2026-12-16 | 9 Days Advent Calendar เริ่ม (16–24 ธ.ค. UTC): เติม /news/patch-2026-12-10#advent ให้ครบก่อน · 2026-12-25 จบ: ขึ้นจบแล้ว |
 
 ## รอรูป / รอข้อมูล
 
+- แพทช์ 10 ธ.ค. (หน้า /news/patch-2026-12-10 ทำก่อนแพตช์โน้ต owner สั่ง "เตรียมหน้า รอข้อมูลเพิ่ม"): ยังรอ Update Notice · เวลาเปิดเซิร์ฟ (ประกาศ Completed) · รายละเอียด Card Exchange Event · ของรางวัล Advent Calendar · ไฟล์เกม snapshot 10 ธ.ค. (owner ยังไม่รัน GrfDiffTool) → เช็กมอน/จำนวนใน Lutie กับ navi_mob, เช็กว่า Toy Factory 2F (xmas_dun02 / xma_d02) อยู่ใน navi_map จริง (เปิดทั้งหมดตามประกาศไว้ก่อน), import ไอเทมใหม่, รูป NPC Lutie · กล่อง "รอข้อมูล" 4 จุดในหน้า เติมแล้วลบออก
 - แพทช์ 3 ธ.ค.: อ่านไฟล์เกมแล้ว (snapshot 2026-12-03) · import ไอเทมใหม่ 48 ชิ้น · รูป NPC Ribello, Santa ทำแล้ว · เปิดเซิร์ฟ 13:00 น. (Discord 3 ธ.ค. ลงเว็บ 8 ธ.ค.) · ยังรอ: แพตช์โน้ต Update Notice · notice 205 ขยายเวลา Blacksmith's Blessing Exchange (26 พ.ย.) ยังไม่ได้อ่าน (Cloudflare ถาม CAPTCHA) · Costume Ancient Resonance = 31721 (iteminfo_enUS; ไฟล์ไทยชื่อ Resonate Taego) · ชื่อไม่เจอในไฟล์ไทยให้ค้น iteminfo_enUS ด้วย · Honey Herbal Tea = Herbal Honey Tea 12048, Lutie Lady's Pancake = Lutie's Cookie 12045 (จับจากคำอธิบาย ป้ายจากไฟล์เกม) · Snowman Hat ในร้าน Ribello ลิงก์ #20231 ตามไอคอน ยังไม่ได้เช็กในเกม
 
 - บอสใต้ดิน 20175–20179: จำนวนใส่ DB แล้ว 30 ต.ค. (Sieglouse 1, General Orc 1, Jeniffer 1, Extra Joker 2, Erzsebet 1 — ไฟล์เกม navi_mob ตรงกับที่ prontera เช็กในเกม) · ยังไม่รู้เวลาเกิด · เลเวลใน DB 122–126 แต่ไฟล์เกมบอก 96–105 ยังไม่ได้แก้
