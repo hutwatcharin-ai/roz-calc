@@ -56,7 +56,7 @@ const BOSS_CARDS: [number, string][] = [
 const REWARD_ITEMS: { id: number | null; name: string; note?: string }[] = [
   { id: 480934, name: 'Costume Diabolic Friends (Bound)' },
   { id: 481040, name: 'Costume Mechanical Fairy Wing (Bound)' },
-  { id: null, name: 'Costume Kid Deviling (Bound)', note: 'ยังไม่มีในไฟล์เกม' },
+  { id: 410411, name: 'Costume Little Deviling (Bound)', note: 'ประกาศเรียก Kid Deviling · ในไฟล์เกมชื่อ Little Deviling (꼬마데빌링 แปลว่า Deviling ตัวเล็ก) ตำแหน่ง Middle เดินตามตัวละคร' },
   { id: 421082, name: 'Costume Elephangel (Bound)' },
   { id: 421083, name: 'Costume Dark Knight Cloak (Bound)' },
   { id: 421084, name: 'Costume Warm Cat Muffler (Bound)' },
@@ -256,7 +256,7 @@ export default function Patch20261210() {
             <li key={r.name} className="card">
               {r.id ? (
                 <Link href={`/database/items/${r.id}`} className="p1210-xchg__head">
-                  <img src={r.id === 616 ? '/images/items/616.gif' : ICON(r.id)} alt="" width={28} height={28} />
+                  <img src={r.id === 616 || r.id === 410411 ? `/images/items/${r.id}.gif` : ICON(r.id)} alt="" width={28} height={28} />
                   <strong>{r.name}</strong>
                 </Link>
               ) : (
