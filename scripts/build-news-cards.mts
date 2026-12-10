@@ -26,7 +26,7 @@ const EXTRA: Record<string, NewsCardExtra> = {
   'events-2026-11': { blurb: 'Gatchaman ถึง 26 พ.ย. · EXP x2 ทุกเสาร์อาทิตย์ · คอสตูมผี' },
   // Clock Tower monsters: Clock, Alarm, Rideword.
   'patch-2026-10-29': { blurb: 'ปิดปรับปรุง 29 ต.ค. 08:00–14:00 น. · ดันใหม่ เควสรายวัน อุปกรณ์ใหม่ 12 ชิ้น', cast: ['/images/monsters/1269.gif', '/images/monsters/1193.gif', '/images/monsters/1195.gif'] },
-  'patch-2026-12-10': { blurb: 'เปิด Lutie · Lutie Field · Toy Factory · Card Exchange Event · Advent Calendar', cast: ['/images/monsters/1265.gif', '/images/monsters/1249.gif', '/images/monsters/1243.gif'] },
+  'patch-2026-12-10': { blurb: 'เปิด Lutie · Toy Factory · แลกการ์ดที่ Comodo ถึง 24 ธ.ค.', cast: ['/images/monsters/1265.gif', '/images/monsters/1249.gif', '/images/monsters/1243.gif'] },
   'patch-2026-12-03': { blurb: 'คริสต์มาส: White Festa, Snowy Gifts, Find the Santa · คอสตูม KP Shop', cast: ['/images/events/2026-12-03/sparkle.png', '/images/events/2026-12-03/santa.png'] },
   'patch-2026-11-26': { blurb: 'MVP Raid Maya, Phreeoni · อีเวนต์ A Hard Choice, Bug Extermination · KP Shop ลด 10% รอบ 2' },
   // Ant Hell's Maya, Hode and Orc Warrior from the hunting event.
