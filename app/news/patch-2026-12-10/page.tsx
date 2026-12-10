@@ -39,18 +39,29 @@ export const metadata: Metadata = {
 const MON = (id: number) => `/images/monsters/${id}.gif`;
 const ICON = (id: number) => `/images/items/${id}.png`;
 
-// Card Exchange boxes, from the 10 Dec client: lapineddukddakbox_data.lub
-// (what goes in) and the Thai item descriptions (what comes out, where given).
+// Card Exchange Event Guide (roz.mygnjoy.com/en/news/event/223, 10 Dec 2026).
+// Item ids are the client's; the Guide calls the third option "MVP Card Exchange".
 const EXCHANGE = [
-  { id: 106477, name: 'Normal Card Exchange', put: 'การ์ด 5 ใบที่ไม่ซ้ำกัน (หรือ Card Coin)', get: 'สุ่มของรางวัล' },
-  { id: 106478, name: 'Duplicate Card Exchange', put: 'การ์ดใบเดียวกัน 5 ใบ (หรือ Card Coin 5)', get: 'สุ่มของรางวัล' },
-  { id: 106501, name: 'Boss Card Exchange', put: 'การ์ดบอส 1 ใบ', get: 'Card Coin 100' },
+  { id: 106477, name: 'Normal Card Exchange', put: 'การ์ดมอนต่างกัน 5 ใบ', get: 'ของรางวัลสุ่ม 1 ชิ้น', coin: 'ใช้ Card Coin แทนการ์ดได้ 1 ใบ' },
+  { id: 106478, name: 'Duplicate Card Exchange', put: 'การ์ดใบเดียวกัน 5 ใบ', get: 'ของรางวัลสุ่ม 1 ชิ้น', coin: 'ใช้ Card Coin 5 เหรียญแทนได้' },
+  { id: 106501, name: 'MVP Card Exchange', put: 'การ์ด MVP 1 ใบ (ดูรายชื่อข้างล่าง)', get: 'Card Coin 100 เหรียญ', coin: '' },
 ];
 // The eleven cards the Boss box takes, in the client's order.
 const BOSS_CARDS: [number, string][] = [
   [4143, 'Orc Hero'], [27153, 'Golden Thief Bug'], [27207, 'Moonlight Flower'], [4135, 'Orc Lord'],
   [27206, 'Doppelganger'], [27208, 'Osiris'], [27268, 'Dracula'], [4147, 'Baphomet'],
   [4236, 'Amon Ra'], [27154, 'Maya'], [27267, 'Phreeoni'],
+];
+// Random rewards besides the 11 MVP cards (same Guide). Costumes are Bound.
+const REWARD_ITEMS: { id: number | null; name: string; note?: string }[] = [
+  { id: 480934, name: 'Costume Diabolic Friends (Bound)' },
+  { id: 481040, name: 'Costume Mechanical Fairy Wing (Bound)' },
+  { id: null, name: 'Costume Kid Deviling (Bound)', note: 'ยังไม่มีในไฟล์เกม' },
+  { id: 421082, name: 'Costume Elephangel (Bound)' },
+  { id: 421083, name: 'Costume Dark Knight Cloak (Bound)' },
+  { id: 421084, name: 'Costume Warm Cat Muffler (Bound)' },
+  { id: 12246, name: 'Mystical Card Album', note: 'สุ่มการ์ด 1 ใบจากพูลการ์ดบอสที่ไม่ใช่ MVP เช่น Ghostring, Angeling และการ์ด Nordfeld, Clock Tower บางใบ' },
+  { id: 616, name: 'Old Card Album', note: 'สุ่มการ์ด 1 ใบจากพูลการ์ดมอนปกติ รวมการ์ด Nordfeld, Clock Tower บางใบ' },
 ];
 
 // Monsters and counts from the 10 Dec client's navi_mob.lub for the classic
@@ -129,12 +140,12 @@ export default function Patch20261210() {
         </p>
         <ul className="evtiles">
           <li><a href="#lutie"><img src={MON(1265)} alt="" width={40} /><span>Lutie · Toy Factory</span><small>เมือง ทุ่ง ดันเจี้ยนใหม่</small></a></li>
-          <li><a href="#card-exchange"><span className="p1210-glyph">🃏</span><span>Card Exchange Event</span><small>Comodo · แลกการ์ดเหลือ</small></a></li>
+          <li><a href="#card-exchange"><span className="p1210-glyph">🃏</span><span>Card Exchange Event</span><small>Comodo · ถึง 24 ธ.ค.</small></a></li>
           <li><a href="#advent"><span className="p1210-glyph">🎁</span><span>9 Days Advent Calendar</span><small>โค้ดวันละอัน 16–24 ธ.ค.</small></a></li>
           <li><a href="#maint"><span className="p1210-glyph">⏱</span><span>ปิดปรับปรุง · อีเวนต์ที่จบ</span><small>A Hard Choice · Bug Extermination</small></a></li>
         </ul>
         <p className="muted evhero__src">
-          สรุปจาก <a href="https://roz.mygnjoy.com/en/news/update/222" target="_blank" rel="noopener">Update Notice 10 ธ.ค.</a> และประกาศ Discord ทางการ · จำนวนมอนและกติกาตู้แลกการ์ดมาจากไฟล์เกม 10 ธ.ค.
+          สรุปจาก <a href="https://roz.mygnjoy.com/en/news/update/222" target="_blank" rel="noopener">Update Notice 10 ธ.ค.</a> และประกาศ Discord ทางการ · จำนวนมอนมาจากไฟล์เกม 10 ธ.ค. · ตู้แลกการ์ดตาม Event Guide
         </p>
       </header>
 
@@ -147,6 +158,15 @@ export default function Patch20261210() {
           <NaviCopy cmd="/navi aldebaran 168/168" /> · Ribello ของ <Link href="/news/patch-2026-12-03#snowy">Snowy Gifts</Link> ที่ Lutie
           {' '}<NaviCopy cmd="/navi xmas 146/134" /> เริ่มตั้งแต่วันนี้
         </p>
+        <div className="evnpcs">
+          <figure className="evnpc">
+            <span className="evnpc__art"><img src="/images/events/2026-12-03/santa.png" alt="Link Santa" width={64} loading="lazy" /></span>
+            <figcaption>
+              <strong>Link Santa</strong>
+              <span className="muted" style={{ fontSize: 13 }}>Al De Baran 168/168 · พาไป Lutie</span>
+            </figcaption>
+          </figure>
+        </div>
         <div className="p1210-areas">
           {AREAS.map((a) => (
             <article key={a.id} id={a.id} className="card p1210-area">
@@ -182,9 +202,24 @@ export default function Patch20261210() {
         <p className="evsec__tag">EVENT</p>
         <h2 className="evsec__title">Card Exchange Event</h2>
         <p className="evsec__lead">
-          เอาการ์ดที่เหลือไปแลกที่ <b>Card Exchange Vending Machine</b> ใน Comodo <NaviCopy cmd="/navi comodo 33/212" /> ได้ของสุ่ม
-          เช่น Card Album, คอสตูม และการ์ดบอส
+          เอาการ์ดที่เหลือไปแลกของสุ่ม เช่น Card Album, คอสตูม และการ์ด MVP · <b>10 ธ.ค. ถึงก่อนปิดปรับปรุง 24 ธ.ค. 2569</b> (ตามประกาศเป็นเวลา UTC)
         </p>
+        <div className="evnpcs">
+          <figure className="evnpc">
+            <span className="evnpc__art"><img src="/images/events/2026-12-10/card-vending.png" alt="Card Exchange Vending Machine" width={52} loading="lazy" /></span>
+            <figcaption>
+              <strong>Card Exchange Vending Machine</strong>
+              <span className="muted" style={{ fontSize: 13 }}>Comodo <NaviCopy cmd="/navi comodo 138/289" /></span>
+            </figcaption>
+          </figure>
+        </div>
+        <h3 className="evh">วิธีแลก</h3>
+        <ol className="evsteps">
+          <li>เอาการ์ดที่เข้าเงื่อนไขไปที่ตู้ใน Comodo</li>
+          <li>เลือกแบบแลกให้ตรงกับการ์ดที่จะส่ง</li>
+          <li>เลือกการ์ดที่ต้องใช้ แล้วกดยืนยัน</li>
+          <li>ได้ของรางวัลสุ่ม 1 ชิ้นจากพูลของอีเวนต์</li>
+        </ol>
         <h3 className="evh">ตู้แลก 3 แบบ</h3>
         <ul className="p1210-xchg">
           {EXCHANGE.map((x) => (
@@ -195,18 +230,46 @@ export default function Patch20261210() {
               </Link>
               <span><small>ใส่</small> {x.put}</span>
               <span><small>ได้</small> {x.get}</span>
+              {x.coin ? <span><small>Coin</small> {x.coin}</span> : null}
             </li>
           ))}
         </ul>
         <p className="muted" style={{ fontSize: 13.5 }}>
-          การ์ดบอสที่ใส่ได้ {BOSS_CARDS.length} ใบ:{' '}
+          การ์ด MVP ที่ตู้ที่ 3 รับ {BOSS_CARDS.length} ใบ:{' '}
           {BOSS_CARDS.map(([id, name], i) => (
             <span key={id}>{i ? ' · ' : ''}<Link href={`/database/items/${id}`}>{name}</Link></span>
           ))}
-          {' '}· ได้ <Link href="/database/items/6379">Card Coin</Link> ไปใส่ตู้แบบอื่นแทนการ์ดได้
         </p>
-        <p className="evnote">กติกาตู้มาจากไฟล์เกม 10 ธ.ค. ยังไม่ได้เช็กในเกม</p>
-        <Pending>อัตราของรางวัลแต่ละตู้และวันจบ ประกาศบอกว่าจะออก Event Overview แยก</Pending>
+        <div className="evnote">
+          <b>เงื่อนไขการ์ด:</b> การ์ด Novice Poring และการ์ดบอสส่งผ่านตู้แบบ Normal หรือ Duplicate ไม่ได้ · การ์ด MVP ที่รับ ไปแลกที่ตู้ MVP แยกต่างหาก ·
+          <Link href="/database/items/6379"> Card Coin</Link> เป็นเหรียญของอีเวนต์ แลกเปลี่ยนระหว่างผู้เล่นและเก็บคลังได้
+        </div>
+        <h3 className="evh">ของรางวัลที่สุ่มได้</h3>
+        <ul className="p1210-xchg">
+          {BOSS_CARDS.map(([id, name]) => (
+            <li key={id} className="card">
+              <Link href={`/database/items/${id}`} className="p1210-xchg__head"><strong>{name} Card</strong></Link>
+              <span><small>การ์ด</small> MVP</span>
+            </li>
+          ))}
+          {REWARD_ITEMS.map((r) => (
+            <li key={r.name} className="card">
+              {r.id ? (
+                <Link href={`/database/items/${r.id}`} className="p1210-xchg__head">
+                  <img src={r.id === 616 ? '/images/items/616.gif' : ICON(r.id)} alt="" width={28} height={28} />
+                  <strong>{r.name}</strong>
+                </Link>
+              ) : (
+                <span className="p1210-xchg__head"><strong>{r.name}</strong></span>
+              )}
+              {r.note ? <span style={{ fontSize: 13 }}>{r.note}</span> : null}
+            </li>
+          ))}
+        </ul>
+        <div className="evnote">
+          <b>ข้อควรรู้:</b> การ์ดที่ส่งแล้วหายไป · เลือกของรางวัลเองไม่ได้ · คอสตูมที่ได้เป็นแบบ Bound เก็บคลังได้ แต่เทรด ทิ้ง ใส่รถเข็น หรือขาย NPC ไม่ได้ ·
+          ประกาศไม่บอกอัตราการสุ่ม · แลกให้เสร็จก่อนปิดปรับปรุง 24 ธ.ค.
+        </div>
         <p className="muted" style={{ fontSize: 13.5 }}>
           คนละตู้กับ Card Exchange Machine ของ <Link href="/news/patch-2026-12-03#white-festa">White Festa</Link> ที่ Aldebaran ซึ่งยังเล่นได้ถึง 7 ม.ค.
         </p>
@@ -264,7 +327,8 @@ export default function Patch20261210() {
 
       <p className="source-note" style={{ marginTop: 20 }}>
         <strong>ที่มา:</strong> <a href="https://roz.mygnjoy.com/en/news/update/222" target="_blank" rel="noopener">[Update Notice] A Winter Adventure Awaits! | December 10 Update!</a> (10 ธ.ค. 2569) ·
-        ประกาศ Discord ทางการ เรื่องปิดปรับปรุง 10 ธ.ค. (8, 9 และ 10 ธ.ค. 2569) · จำนวนมอนต่อแมพและกติกาตู้แลกการ์ดจากไฟล์เกม 10 ธ.ค. ·
+        <a href="https://roz.mygnjoy.com/en/news/event/223" target="_blank" rel="noopener">[Event Guide] Card Exchange Event</a> (10 ธ.ค. 2569 · พิกัดตู้ใช้ตามฉบับนี้และไฟล์เกม ซึ่งตรงกัน ส่วน Update Notice เขียน /navi comodo 33/212) ·
+        ประกาศ Discord ทางการ เรื่องปิดปรับปรุง 10 ธ.ค. (8, 9 และ 10 ธ.ค. 2569) · จำนวนมอนต่อแมพจากไฟล์เกม 10 ธ.ค. ·
         หน้านี้เป็นสรุปแปล ไม่ใช่ประกาศทางการ
       </p>
     </main>
