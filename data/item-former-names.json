@@ -5204,12 +5204,20 @@
    {
     "name": "RO FACTORY Test 1",
     "until": "2026-09-22"
+   },
+   {
+    "name": "RO FACTORY ทดสอบ1",
+    "until": "2026-12-10"
    }
   ],
   "107594": [
    {
     "name": "RO FACTORY Test 2",
     "until": "2026-09-22"
+   },
+   {
+    "name": "RO FACTORY ทดสอบ2",
+    "until": "2026-12-10"
    }
   ],
   "107666": [
@@ -8252,6 +8260,12 @@
    {
     "name": "[Costume] Crimson Explosion Wave (Bound)",
     "until": "2026-09-22"
+   }
+  ],
+  "410558": [
+   {
+    "name": "[Costume] Moon Eyepatch [Bound]",
+    "until": "2026-12-10"
    }
   ],
   "410619": [

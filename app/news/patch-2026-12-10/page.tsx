@@ -6,11 +6,15 @@
 // filled in as more arrives (10 Dec 2026), so most sections say plainly what
 // is still to come.
 //
-// What the reminder gives: Lutie, Lutie Field and Toy Factory open; a Card
-// Exchange Event; a 9 Days Advent Calendar 16-24 Dec (UTC); A Hard Choice and
-// Bug Extermination end with this maintenance. The monsters listed per map
-// are the site's existing spawn rows (rozerodb), not yet checked against the
-// 10 Dec client -- labelled so on the page. UTC is converted to Thai (+7).
+// Filled in the same afternoon from the Update Notice (roz.mygnjoy.com
+// /en/news/update/222): Link Santa in Al De Baran, the Card Exchange
+// Vending Machine in Comodo, Advent codes on the official site valid to
+// 31 Dec. The maintenance window (08:00-14:00) is the Discord "has begun"
+// notice. From the 10 Dec client: the monsters and counts per map
+// (navi_mob.lub; the high 16 bits of the packed field are the count, which
+// matches our DB on 1,274 rows elsewhere) and the three exchange boxes'
+// rules (lapineddukddakbox_data.lub, item descriptions). UTC is converted
+// to Thai (+7).
 import '../patch-2026-10-01/page.css';
 import '../events-2026-10/page.css';
 import '../patch-2026-10-29/page.css';
@@ -24,7 +28,7 @@ import { articleJsonLd, breadcrumbJsonLd } from '@/lib/jsonld';
 
 const PATH = '/news/patch-2026-12-10';
 const PUBLISHED = '2026-12-10T12:00:00+07:00';
-const MODIFIED = '2026-12-10T12:00:00+07:00';
+const MODIFIED = '2026-12-10T16:00:00+07:00';
 
 export const metadata: Metadata = {
   title: 'แพทช์ 10 ธ.ค. 2569 Ragnarok Zero — เปิด Lutie เมืองหิมะ, Toy Factory, อีเวนต์แลกการ์ด, Advent Calendar 16–24 ธ.ค.',
@@ -33,9 +37,24 @@ export const metadata: Metadata = {
 };
 
 const MON = (id: number) => `/images/monsters/${id}.gif`;
+const ICON = (id: number) => `/images/items/${id}.png`;
 
-// Spawn rows already in the site's database (monster_spawns, from rozerodb)
-// for the classic copy of each map; the Zero copies (xma_*) carry the same.
+// Card Exchange boxes, from the 10 Dec client: lapineddukddakbox_data.lub
+// (what goes in) and the Thai item descriptions (what comes out, where given).
+const EXCHANGE = [
+  { id: 106477, name: 'Normal Card Exchange', put: 'การ์ด 5 ใบที่ไม่ซ้ำกัน (หรือ Card Coin)', get: 'สุ่มของรางวัล' },
+  { id: 106478, name: 'Duplicate Card Exchange', put: 'การ์ดใบเดียวกัน 5 ใบ (หรือ Card Coin 5)', get: 'สุ่มของรางวัล' },
+  { id: 106501, name: 'Boss Card Exchange', put: 'การ์ดบอส 1 ใบ', get: 'Card Coin 100' },
+];
+// The eleven cards the Boss box takes, in the client's order.
+const BOSS_CARDS: [number, string][] = [
+  [4143, 'Orc Hero'], [27153, 'Golden Thief Bug'], [27207, 'Moonlight Flower'], [4135, 'Orc Lord'],
+  [27206, 'Doppelganger'], [27208, 'Osiris'], [27268, 'Dracula'], [4147, 'Baphomet'],
+  [4236, 'Amon Ra'], [27154, 'Maya'], [27267, 'Phreeoni'],
+];
+
+// Monsters and counts from the 10 Dec client's navi_mob.lub for the classic
+// copy of each map; the Zero copies (xma_*) carry the same.
 const AREAS: { id: string; name: string; code: string; what: string; mobs: { id: number; name: string; lv: number; n: number | null }[] }[] = [
   {
     id: 'lutie-field',
@@ -43,10 +62,10 @@ const AREAS: { id: string; name: string; code: string; what: string; mobs: { id:
     code: 'xmas_fild01',
     what: 'ทุ่งหิมะรอบเมือง',
     mobs: [
-      { id: 1242, name: 'Marin', lv: 40, n: 65 },
-      { id: 1243, name: 'Sasquatch', lv: 88, n: 9 },
-      { id: 25239, name: 'Furious Sasquatch', lv: 88, n: null },
-      { id: 1515, name: 'Hatii Bebe', lv: 94, n: 1 },
+      { id: 1243, name: 'Sasquatch', lv: 88, n: 78 },
+      { id: 1242, name: 'Marin', lv: 40, n: 36 },
+      { id: 1515, name: 'Hatii Bebe', lv: 94, n: 10 },
+      { id: 25239, name: 'Furious Sasquatch', lv: 88, n: 3 },
     ],
   },
   {
@@ -55,11 +74,13 @@ const AREAS: { id: string; name: string; code: string; what: string; mobs: { id:
     code: 'xmas_dun01',
     what: 'โกดังของเล่น ชั้น 1',
     mobs: [
-      { id: 1265, name: 'Cookie', lv: 70, n: 49 },
-      { id: 1246, name: 'Christmas Cookie', lv: 74, n: 49 },
-      { id: 2865, name: 'Cookie Ringleader', lv: 70, n: 2 },
+      { id: 1265, name: 'Cookie', lv: 70, n: 72 },
+      { id: 1246, name: 'Christmas Cookie', lv: 74, n: 72 },
       { id: 1242, name: 'Marin', lv: 40, n: 24 },
       { id: 1031, name: 'Poporing', lv: 33, n: 24 },
+      { id: 1113, name: 'Drops', lv: 2, n: 12 },
+      { id: 1002, name: 'Poring', lv: 1, n: 12 },
+      { id: 2865, name: 'Cookie Ringleader', lv: 70, n: 3 },
     ],
   },
   {
@@ -68,11 +89,11 @@ const AREAS: { id: string; name: string; code: string; what: string; mobs: { id:
     code: 'xmas_dun02',
     what: 'ห้องคัดแยกของเล่น ชั้น 2',
     mobs: [
-      { id: 1249, name: 'Mystcase', lv: 78, n: 70 },
-      { id: 2737, name: 'Furious Mystcase', lv: 78, n: 2 },
-      { id: 1248, name: 'Cruiser', lv: 82, n: 49 },
+      { id: 1249, name: 'Mystcase', lv: 78, n: 90 },
+      { id: 1248, name: 'Cruiser', lv: 82, n: 69 },
       { id: 1246, name: 'Christmas Cookie', lv: 74, n: 28 },
       { id: 1265, name: 'Cookie', lv: 70, n: 28 },
+      { id: 2737, name: 'Furious Mystcase', lv: 78, n: 3 },
     ],
   },
 ];
@@ -104,16 +125,16 @@ export default function Patch20261210() {
         <p className="evhero__kicker">❄ PATCH 10 ธ.ค. 2569 · LUTIE ❄</p>
         <h1 className="pagehead__title">Lutie เมืองหิมะ · Toy Factory · อีเวนต์แลกการ์ด</h1>
         <p className="evhero__date">
-          <span className="evhero__live">วันนี้</span> พฤหัส 10 ธ.ค. ปิดปรับปรุงเริ่ม 08:00 น.
+          <span className="evhero__live">วันนี้</span> พฤหัส 10 ธ.ค. ปิดปรับปรุง 08:00–14:00 น.
         </p>
         <ul className="evtiles">
           <li><a href="#lutie"><img src={MON(1265)} alt="" width={40} /><span>Lutie · Toy Factory</span><small>เมือง ทุ่ง ดันเจี้ยนใหม่</small></a></li>
-          <li><a href="#card-exchange"><span className="p1210-glyph">🃏</span><span>Card Exchange Event</span><small>รอรายละเอียด</small></a></li>
-          <li><a href="#advent"><span className="p1210-glyph">🎁</span><span>9 Days Advent Calendar</span><small>16–24 ธ.ค. (เร็วๆ นี้)</small></a></li>
+          <li><a href="#card-exchange"><span className="p1210-glyph">🃏</span><span>Card Exchange Event</span><small>Comodo · แลกการ์ดเหลือ</small></a></li>
+          <li><a href="#advent"><span className="p1210-glyph">🎁</span><span>9 Days Advent Calendar</span><small>โค้ดวันละอัน 16–24 ธ.ค.</small></a></li>
           <li><a href="#maint"><span className="p1210-glyph">⏱</span><span>ปิดปรับปรุง · อีเวนต์ที่จบ</span><small>A Hard Choice · Bug Extermination</small></a></li>
         </ul>
         <p className="muted evhero__src">
-          หน้านี้ทำจากประกาศ Discord ทางการ (8 และ 9 ธ.ค.) ซึ่งบอกแค่หัวข้อ · <b>แพตช์โน้ตตัวเต็มยังไม่ออก</b> ออกเมื่อไรจะเติมรายละเอียดในหน้านี้
+          สรุปจาก <a href="https://roz.mygnjoy.com/en/news/update/222" target="_blank" rel="noopener">Update Notice 10 ธ.ค.</a> และประกาศ Discord ทางการ · จำนวนมอนและกติกาตู้แลกการ์ดมาจากไฟล์เกม 10 ธ.ค.
         </p>
       </header>
 
@@ -122,7 +143,8 @@ export default function Patch20261210() {
         <p className="evsec__tag">NEW AREA</p>
         <h2 className="evsec__title">Lutie · Lutie Field · Toy Factory</h2>
         <p className="evsec__lead">
-          เมืองหิมะ Lutie เปิดพร้อมทุ่งรอบเมืองและดันเจี้ยนโรงงานของเล่น 2 ชั้น · Ribello ของ <Link href="/news/patch-2026-12-03#snowy">Snowy Gifts</Link> ที่ Lutie
+          เมืองหิมะ Lutie เปิดพร้อมทุ่งรอบเมืองและดันเจี้ยนโรงงานของเล่น 2 ชั้น · ไปได้โดยคุยกับ <b>Link Santa</b> ที่ Al De Baran{' '}
+          <NaviCopy cmd="/navi aldebaran 168/168" /> · Ribello ของ <Link href="/news/patch-2026-12-03#snowy">Snowy Gifts</Link> ที่ Lutie
           {' '}<NaviCopy cmd="/navi xmas 146/134" /> เริ่มตั้งแต่วันนี้
         </p>
         <div className="p1210-areas">
@@ -147,10 +169,10 @@ export default function Patch20261210() {
           ))}
         </div>
         <p className="evnote">
-          รายชื่อมอน เลเวล และจำนวน มาจากฐานข้อมูลเดิมของเว็บ <b>ยังไม่ได้เทียบกับไฟล์เกมรอบ 10 ธ.ค.</b> · การ์ด Cookie, Christmas Cookie, Mystcase, Cruiser และ Hatii Bebe
+          รายชื่อมอนและจำนวนต่อแมพจากไฟล์เกม 10 ธ.ค. (navi_mob) · การ์ด Cookie, Christmas Cookie, Mystcase, Cruiser และ Hatii Bebe
           ขึ้นเป็นการ์ดที่หาได้แล้วในหน้า <Link href="/database/cards">การ์ด</Link> · ดูทุกแมพบน <Link href="/database/world-map">แผนที่โลก</Link>
         </p>
-        <Pending>เควสในเมือง Lutie, NPC ร้านค้า, พิกัดทางเข้า Toy Factory และมอนที่เปลี่ยนในเซิร์ฟ Global รอแพตช์โน้ตและไฟล์เกม</Pending>
+        <Pending>เควสในเมือง Lutie, NPC ร้านค้า และพิกัดทางเข้า Toy Factory ประกาศไม่ได้บอก</Pending>
       </section>
 
       <AdSlot slot="bonus" />
@@ -159,10 +181,34 @@ export default function Patch20261210() {
       <section id="card-exchange" className="evsec evsec--yellow">
         <p className="evsec__tag">EVENT</p>
         <h2 className="evsec__title">Card Exchange Event</h2>
-        <p className="evsec__lead">ประกาศแจ้งเตือน 9 ธ.ค. บอกแค่ชื่ออีเวนต์</p>
-        <Pending>NPC, วิธีแลก, การ์ดที่แลกได้ และวันจบ รอประกาศอีเวนต์</Pending>
+        <p className="evsec__lead">
+          เอาการ์ดที่เหลือไปแลกที่ <b>Card Exchange Vending Machine</b> ใน Comodo <NaviCopy cmd="/navi comodo 33/212" /> ได้ของสุ่ม
+          เช่น Card Album, คอสตูม และการ์ดบอส
+        </p>
+        <h3 className="evh">ตู้แลก 3 แบบ</h3>
+        <ul className="p1210-xchg">
+          {EXCHANGE.map((x) => (
+            <li key={x.id} className="card">
+              <Link href={`/database/items/${x.id}`} className="p1210-xchg__head">
+                <img src={ICON(x.id)} alt="" width={28} height={28} />
+                <strong>{x.name}</strong>
+              </Link>
+              <span><small>ใส่</small> {x.put}</span>
+              <span><small>ได้</small> {x.get}</span>
+            </li>
+          ))}
+        </ul>
         <p className="muted" style={{ fontSize: 13.5 }}>
-          ยังไม่รู้ว่าเกี่ยวกับ Card Exchange Machine ของ <Link href="/news/patch-2026-12-03#white-festa">White Festa</Link> ที่ Aldebaran หรือไม่ · White Festa ยังเล่นได้ถึง 7 ม.ค.
+          การ์ดบอสที่ใส่ได้ {BOSS_CARDS.length} ใบ:{' '}
+          {BOSS_CARDS.map(([id, name], i) => (
+            <span key={id}>{i ? ' · ' : ''}<Link href={`/database/items/${id}`}>{name}</Link></span>
+          ))}
+          {' '}· ได้ <Link href="/database/items/6379">Card Coin</Link> ไปใส่ตู้แบบอื่นแทนการ์ดได้
+        </p>
+        <p className="evnote">กติกาตู้มาจากไฟล์เกม 10 ธ.ค. ยังไม่ได้เช็กในเกม</p>
+        <Pending>อัตราของรางวัลแต่ละตู้และวันจบ ประกาศบอกว่าจะออก Event Overview แยก</Pending>
+        <p className="muted" style={{ fontSize: 13.5 }}>
+          คนละตู้กับ Card Exchange Machine ของ <Link href="/news/patch-2026-12-03#white-festa">White Festa</Link> ที่ Aldebaran ซึ่งยังเล่นได้ถึง 7 ม.ค.
         </p>
       </section>
 
@@ -171,9 +217,13 @@ export default function Patch20261210() {
         <p className="evsec__tag">COMING SOON</p>
         <h2 className="evsec__title">9 Days Advent Calendar</h2>
         <p className="evsec__lead">
-          <b>16–24 ธ.ค. 2569</b> (วันตามเวลา UTC) · ประกาศจัดไว้ในหัวข้อ &ldquo;เร็วๆ นี้&rdquo; ยังไม่เริ่มในแพทช์นี้
+          เว็บทางการเปิดโค้ดของขวัญวันละ 1 โค้ด <b>16–24 ธ.ค. 2569</b> (วันตามเวลา UTC เริ่ม 07:00 น. เวลาไทย) ·
+          ทุกโค้ดใช้ได้ถึง <b>31 ธ.ค. 2569 (UTC)</b> = ก่อน 07:00 น. วันที่ 1 ม.ค. 2570 เวลาไทย
         </p>
-        <Pending>ของรางวัลแต่ละวัน วิธีรับ และเวลาเริ่ม–จบแบบเวลาไทย รอประกาศ</Pending>
+        <p className="muted" style={{ fontSize: 13.5 }}>
+          โค้ดที่ออกแล้วรวมไว้ใน <Link href="/guides/codes">หน้าโค้ด</Link>
+        </p>
+        <Pending>ของในแต่ละโค้ด ยังไม่ประกาศ</Pending>
       </section>
 
       {/* ---------------- Maintenance ---------------- */}
@@ -185,11 +235,11 @@ export default function Patch20261210() {
             <tbody>
               <tr><td>วันที่</td><td className="num">พฤหัส 10 ธ.ค. 2569</td></tr>
               <tr><td>เริ่มปิด</td><td className="num">08:00 น. (01:00 UTC)</td></tr>
-              <tr><td>เปิดเซิร์ฟ</td><td className="num">—</td></tr>
+              <tr><td>เปิดเซิร์ฟ (ตามกำหนด)</td><td className="num">14:00 น. (07:00 UTC) · 6 ชม.</td></tr>
             </tbody>
           </table>
           <p className="muted" style={{ marginTop: 8, fontSize: 13.5 }}>
-            ประกาศไม่บอกเวลาเปิด · ของใน Kafra Shop บางชิ้นอาจหมดรอบหลังปิดปรับปรุง ดูวันหมดเขตในร้าน
+            เวลาตามประกาศ Discord &ldquo;Maintenance Has Begun&rdquo; · ของใน Kafra Shop บางชิ้นอาจหมดรอบหลังปิดปรับปรุง ดูวันหมดเขตในร้าน
           </p>
         </div>
         <h3 className="evh">จบรอบนี้</h3>
@@ -213,8 +263,8 @@ export default function Patch20261210() {
       </section>
 
       <p className="source-note" style={{ marginTop: 20 }}>
-        <strong>ที่มา:</strong> ประกาศ Discord ทางการ Ragnarok Zero: Global &ldquo;Scheduled Maintenance – December 10, 2026&rdquo; (8 ธ.ค. 2569) และ
-        &ldquo;Scheduled Maintenance Reminder – December 10, 2026&rdquo; (9 ธ.ค. 2569) · มอนในแต่ละแมพจากฐานข้อมูลของเว็บ (rozerodb) ยังไม่ได้เทียบกับไฟล์เกม 10 ธ.ค. ·
+        <strong>ที่มา:</strong> <a href="https://roz.mygnjoy.com/en/news/update/222" target="_blank" rel="noopener">[Update Notice] A Winter Adventure Awaits! | December 10 Update!</a> (10 ธ.ค. 2569) ·
+        ประกาศ Discord ทางการ เรื่องปิดปรับปรุง 10 ธ.ค. (8, 9 และ 10 ธ.ค. 2569) · จำนวนมอนต่อแมพและกติกาตู้แลกการ์ดจากไฟล์เกม 10 ธ.ค. ·
         หน้านี้เป็นสรุปแปล ไม่ใช่ประกาศทางการ
       </p>
     </main>

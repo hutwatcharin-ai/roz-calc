@@ -33,7 +33,7 @@ export const NEWS: NewsItem[] = [
     href: '/news/patch-2026-12-10',
     kind: 'patch',
     title: 'แพทช์ 10 ธ.ค. · Lutie เมืองหิมะ',
-    blurb: 'เปิด Lutie, Lutie Field, Toy Factory · Card Exchange Event · Advent Calendar 16–24 ธ.ค. · A Hard Choice, Bug Extermination จบ',
+    blurb: 'เปิด Lutie, Lutie Field, Toy Factory · ตู้แลกการ์ดที่ Comodo · โค้ด Advent วันละอัน 16–24 ธ.ค. · A Hard Choice, Bug Extermination จบ',
     date: '2026-12-10T08:00:00+07:00',
     dateTh: '10 ธ.ค.',
     badge: '10/12',

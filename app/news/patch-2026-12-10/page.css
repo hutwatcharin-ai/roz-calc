@@ -11,3 +11,8 @@
 .p1210-mobs small { color: var(--dim); font-size: 12px; }
 .p1210-wait { margin: 12px 0 0; padding: 10px 12px; border: 1px dashed var(--yellow); border-radius: 3px; line-height: 1.6; }
 .p1210-wait__tag { display: inline-block; margin-inline-end: 6px; padding: 0 7px; border-radius: 2px; background: var(--yellow); color: var(--yellow-ink, #0B0820); font: 700 12px/1.7 var(--font-chakra), var(--font-sarabun), sans-serif; }
+
+.p1210-xchg{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.p1210-xchg li{display:flex;flex-direction:column;gap:4px;padding:12px;font-size:14px}
+.p1210-xchg__head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.p1210-xchg small{display:inline-block;min-width:2.2em;color:var(--muted);font-size:12px}
