@@ -43,7 +43,7 @@ notice 195 (18 พ.ย. ขอฟีดแบ็ก EXP Lv 2–70 ที่ล�
 
 ## รอรูป / รอข้อมูล
 
-- แพทช์ 10 ธ.ค.: ยังรอของในโค้ด Advent · เควส/NPC ใน Lutie · ประกาศ [Crossover Event] ROZG X RO Lite Arrow Cross Event #6 (8 ธ.ค., /en/news/event/216) ยังไม่ได้อ่าน: Cloudflare ขึ้นหน้าตรวจบอท · DB monster_spawns.amount ทั้งเว็บต่างจาก navi_mob 806 แถว (ตรง 1,274) รอ owner ตัดสินว่าจะ sync ทั้งเว็บไหม · คอสตูมใหม่ในไฟล์เกมที่ยังไม่รู้ที่มา: Starrysky Fountainpen, Astrologer Tricorne, Moon Eyepatch (น่าจะ Astrology Scroll)
+- แพทช์ 10 ธ.ค.: ยังรอของในโค้ด Advent · เควส/NPC ใน Lutie · ประกาศ [Crossover Event] ROZG X RO Lite Arrow Cross Event #6 (8 ธ.ค., /en/news/event/216) ยังไม่ได้อ่าน: Cloudflare ขึ้นหน้าตรวจบอท · คอสตูมใหม่ในไฟล์เกมที่ยังไม่รู้ที่มา: Starrysky Fountainpen, Astrologer Tricorne, Moon Eyepatch (น่าจะ Astrology Scroll)
 - แพทช์ 3 ธ.ค.: อ่านไฟล์เกมแล้ว (snapshot 2026-12-03) · import ไอเทมใหม่ 48 ชิ้น · รูป NPC Ribello, Santa ทำแล้ว · เปิดเซิร์ฟ 13:00 น. (Discord 3 ธ.ค. ลงเว็บ 8 ธ.ค.) · ยังรอ: แพตช์โน้ต Update Notice · notice 205 ขยายเวลา Blacksmith's Blessing Exchange (26 พ.ย.) ยังไม่ได้อ่าน (Cloudflare ถาม CAPTCHA) · Costume Ancient Resonance = 31721 (iteminfo_enUS; ไฟล์ไทยชื่อ Resonate Taego) · ชื่อไม่เจอในไฟล์ไทยให้ค้น iteminfo_enUS ด้วย · Honey Herbal Tea = Herbal Honey Tea 12048, Lutie Lady's Pancake = Lutie's Cookie 12045 (จับจากคำอธิบาย ป้ายจากไฟล์เกม) · Snowman Hat ในร้าน Ribello ลิงก์ #20231 ตามไอคอน ยังไม่ได้เช็กในเกม
 
 - บอสใต้ดิน 20175–20179: จำนวนใส่ DB แล้ว 30 ต.ค. (Sieglouse 1, General Orc 1, Jeniffer 1, Extra Joker 2, Erzsebet 1 — ไฟล์เกม navi_mob ตรงกับที่ prontera เช็กในเกม) · ยังไม่รู้เวลาเกิด · เลเวลใน DB 122–126 แต่ไฟล์เกมบอก 96–105 ยังไม่ได้แก้
@@ -62,6 +62,8 @@ notice 195 (18 พ.ย. ขอฟีดแบ็ก EXP Lv 2–70 ที่ล�
 - Thor's Flame (หลอม Mithril Ore 10 → Mithril 1) owner เห็นในเกม 2 พ.ย. อยู่ตรงจุดตีบวกทุกเมือง · Februs กับ Thor's Dismantle Flame owner เช็กแล้ว 2 พ.ย. (บ้าน /navi prontera 50/290 ในบ้านคือแมพ paramk)
 
 ## ตัดสินแล้ว ไม่ต้องทำ
+
+- 11 ธ.ค.: monster_spawns.amount 745 แถว sync ตาม navi_mob 10 ธ.ค. (owner สั่ง) ยกเว้นหอนาฬิกา (c_tower*, alde_dun*) 25 แถว คงเลขเดิม · ค่าก่อนแก้ทั้งตารางอยู่ `D:\Data grf rozackup-monster-spawns-2026-12-11.json` · ห้ามรัน scripts/import-spawn-amounts.ts ซ้ำ (จะทับด้วยเลข rozerodb)
 
 - จำนวนมอนธรรมดาในหอนาฬิกา: คงเลข rozerodb ไว้ ไม่ใช้เลขจาก navi_mob ของไคลเอนต์ (ไคลเอนต์บอก High Orc ใต้ดิน B2 แค่ 1 ตัว แต่ owner เห็นในเกมว่าเยอะ, 30 ต.ค.) · navi_mob ช่องที่ 4 = จำนวน<<16 | id มอน
 - Galaring, Mutant Galaring, Squid Bomb ไม่ต้องใส่ DB (owner 30 ต.ค.)
