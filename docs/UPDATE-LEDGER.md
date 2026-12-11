@@ -63,7 +63,7 @@ notice 195 (18 พ.ย. ขอฟีดแบ็ก EXP Lv 2–70 ที่ล�
 
 ## ตัดสินแล้ว ไม่ต้องทำ
 
-- 11 ธ.ค.: monster_spawns.amount 745 แถว sync ตาม navi_mob 10 ธ.ค. (owner สั่ง) ยกเว้นหอนาฬิกา (c_tower*, alde_dun*) 25 แถว คงเลขเดิม · ค่าก่อนแก้ทั้งตารางอยู่ `D:\Data grf rozackup-monster-spawns-2026-12-11.json` · ห้ามรัน scripts/import-spawn-amounts.ts ซ้ำ (จะทับด้วยเลข rozerodb)
+- 11 ธ.ค.: monster_spawns.amount 745 แถว sync ตาม navi_mob 10 ธ.ค. (owner สั่ง) ยกเว้นหอนาฬิกา (c_tower*, alde_dun*) 25 แถว คงเลขเดิม · ค่าก่อนแก้ทั้งตารางอยู่ `D:\Data grf roz\backup-monster-spawns-2026-12-11.json` · ห้ามรัน scripts/import-spawn-amounts.ts ซ้ำ (จะทับด้วยเลข rozerodb)
 
 - จำนวนมอนธรรมดาในหอนาฬิกา: คงเลข rozerodb ไว้ ไม่ใช้เลขจาก navi_mob ของไคลเอนต์ (ไคลเอนต์บอก High Orc ใต้ดิน B2 แค่ 1 ตัว แต่ owner เห็นในเกมว่าเยอะ, 30 ต.ค.) · navi_mob ช่องที่ 4 = จำนวน<<16 | id มอน
 - Galaring, Mutant Galaring, Squid Bomb ไม่ต้องใส่ DB (owner 30 ต.ค.)
