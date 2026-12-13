@@ -4,3 +4,10 @@
    by character and a proportional font hides the difference between 0 and O. */
 .codegrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }
 .gx .codegrid--live .navicopy { justify-content: space-between; min-height: 46px; font-size: 17px; font-weight: 800; letter-spacing: .06em; border-width: 2px; box-shadow: 0 0 10px rgba(61, 232, 255, .2); }
+
+/* Advent Calendar: nine day tiles, three across on a phone. */
+.advent { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+.advent__day { display: flex; flex-direction: column; gap: 4px; padding: 10px; min-height: 64px; border: 1px solid var(--hair); border-radius: 8px; }
+.advent__day--out { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 12px; }
+.advent__date { font-weight: 800; white-space: nowrap; }
+.advent__wait { font-size: 13px; color: var(--dim); }

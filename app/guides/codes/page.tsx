@@ -12,11 +12,15 @@ import Caveat from '@/components/Caveat';
 import JsonLd from '@/components/JsonLd';
 import { breadcrumbJsonLd } from '@/lib/jsonld';
 import NaviCopy from '@/components/NaviCopy';
+import { ADVENT_CODES_END, ADVENT_DAYS, ADVENT_START, adventState } from '@/lib/advent-codes';
+
+// The Advent days open by the clock, so the page is rebuilt hourly.
+export const revalidate = 3600;
 
 export const metadata = {
   title: 'โค้ดรับของ Ragnarok Zero (Coupon Code)',
   description:
-    'โค้ดคูปอง Ragnarok Zero Global ครบ 27 โค้ด แยกชัดว่าอันไหนยังใช้ได้ (ROZGTH THAIROZG ROZGHYPE) อันไหนปิดไปแล้ว พร้อมวิธีกรอก — ของเข้าเมลในเกม (RODEX) ไม่ใช่กระเป๋า',
+    'โค้ดคูปอง Ragnarok Zero Global ครบ 27 โค้ด แยกชัดว่าอันไหนยังใช้ได้ (ROZGTH THAIROZG ROZGHYPE) อันไหนปิดไปแล้ว โค้ด Advent Calendar 16–24 ธ.ค. พร้อมวิธีกรอก — ของเข้าเมลในเกม (RODEX) ไม่ใช่กระเป๋า',
 };
 
 // Verbatim strings, because a code with a letter changed is not a code.
@@ -69,6 +73,9 @@ const KUMAMON_UNTIL = '1 ธ.ค. 2569 06:59 น.';
 /** Kumamon codes passed their end time on 1 Dec 2026; kept as spent. */
 
 export default function CodesPage() {
+  const now = Date.now();
+  const adventOver = now >= ADVENT_CODES_END;
+  const adventOut = adventOver ? 0 : ADVENT_DAYS.filter((d) => d.code).length;
   return (
     <main className="shell" style={{ paddingBlock: 32 }}>
       <JsonLd
@@ -86,8 +93,8 @@ export default function CodesPage() {
       <div className="gtiles" style={{ marginBottom: 16 }}>
         <div className="gtile">
           <span className="gtile__k">ยังใช้ได้</span>
-          <span className="gtile__v">{LIVE_CODES.length}</span>
-          <span className="gtile__s">ชุด 3 ก.ย.</span>
+          <span className="gtile__v">{LIVE_CODES.length + adventOut}</span>
+          <span className="gtile__s">{adventOut ? `ชุด 3 ก.ย. ${LIVE_CODES.length} · Advent ${adventOut}` : 'ชุด 3 ก.ย.'}</span>
         </div>
         <div className="gtile">
           <span className="gtile__k">ปิดแล้ว</span>
@@ -99,6 +106,37 @@ export default function CodesPage() {
           <span className="gtile__v">RODEX</span>
           <span className="gtile__s">เมลในเกม ไม่ใช่กระเป๋า</span>
         </div>
+      </div>
+
+      <div className="card card--cyan" id="advent" style={{ marginTop: 14 }}>
+        <h2 className="section-title">
+          {adventOver ? 'โค้ด Advent Calendar หมดเขตแล้ว' : now < ADVENT_START ? 'โค้ด Advent Calendar เริ่ม 16 ธ.ค.' : 'โค้ด Advent Calendar'}
+        </h2>
+        <p style={{ marginTop: 0 }}>
+          แจกวันละ 1 โค้ด 16–24 ธ.ค. 2569 ออกตั้งแต่ <strong>07:00 น.</strong> ของแต่ละวัน · ทุกโค้ดใช้ได้ถึง <strong>1 ม.ค. 2570 ก่อน 07:00 น.</strong>
+        </p>
+        <ul className="advent">
+          {ADVENT_DAYS.map((d) => {
+            const state = adventState(d, now);
+            return (
+              <li key={d.day} className={`advent__day advent__day--${state}`}>
+                <span className="advent__date">{d.day} ธ.ค.</span>
+                {state === 'out' && d.code ? (
+                  <NaviCopy cmd={d.code} />
+                ) : (
+                  <span className="advent__wait">
+                    {state === 'waiting' ? 'ยังไม่ถึงวัน' : state === 'unlisted' ? 'ดูที่เว็บทางการ' : d.code ?? 'หมดเขต'}
+                  </span>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+        <p className="muted" style={{ marginTop: 12, fontSize: 13 }}>
+          โค้ดออกที่ <a href="https://roz.mygnjoy.com/en" target="_blank" rel="noopener">เว็บทางการ</a> เราจะเอามาลงที่นี่ให้กดก๊อป ·
+          ของในแต่ละโค้ดยังไม่ประกาศ · ที่มา{' '}
+          <a href="https://roz.mygnjoy.com/en/news/update/222" target="_blank" rel="noopener">Update Notice 10 ธ.ค.</a>
+        </p>
       </div>
 
       <div className="card card--cyan" style={{ marginTop: 14 }}>

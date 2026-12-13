@@ -9,8 +9,8 @@
 // Filled in the same afternoon from the Update Notice (roz.mygnjoy.com
 // /en/news/update/222): Link Santa in Al De Baran, the Card Exchange
 // Vending Machine in Comodo, Advent codes on the official site valid to
-// 31 Dec. The maintenance window (08:00-14:00) is the Discord "has begun"
-// notice. From the 10 Dec client: the monsters and counts per map
+// 31 Dec. Servers came back at 12:30, not the planned 14:00 (Discord "completed"
+// notice, added 13 Dec). From the 10 Dec client: the monsters and counts per map
 // (navi_mob.lub; the high 16 bits of the packed field are the count, which
 // matches our DB on 1,274 rows elsewhere) and the three exchange boxes'
 // rules (lapineddukddakbox_data.lub, item descriptions). UTC is converted
@@ -24,11 +24,16 @@ import type { Metadata } from 'next';
 import JsonLd from '@/components/JsonLd';
 import AdSlot from '@/components/AdSlot';
 import NaviCopy from '@/components/NaviCopy';
+import { ADVENT_LAST_DAY_END, ADVENT_START } from '@/lib/advent-codes';
 import { articleJsonLd, breadcrumbJsonLd } from '@/lib/jsonld';
 
 const PATH = '/news/patch-2026-12-10';
 const PUBLISHED = '2026-12-10T12:00:00+07:00';
-const MODIFIED = '2026-12-10T16:00:00+07:00';
+const MODIFIED = '2026-12-13T12:00:00+07:00';
+
+// Card Exchange and the last Advent day both close out on 24 Dec; the hero
+// badge and the Advent tag follow the clock.
+export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: 'แพทช์ 10 ธ.ค. 2569 Ragnarok Zero — เปิด Lutie เมืองหิมะ, Toy Factory, อีเวนต์แลกการ์ด, Advent Calendar 16–24 ธ.ค.',
@@ -114,6 +119,9 @@ function Pending({ children }: { children: React.ReactNode }) {
 }
 
 export default function Patch20261210() {
+  const now = Date.now();
+  const over = now >= ADVENT_LAST_DAY_END;
+  const adventOpen = now >= ADVENT_START;
   return (
     <main className="shell evpage" style={{ paddingBlock: 28 }}>
       <JsonLd
@@ -136,7 +144,7 @@ export default function Patch20261210() {
         <p className="evhero__kicker">❄ PATCH 10 ธ.ค. 2569 · LUTIE ❄</p>
         <h1 className="pagehead__title">Lutie เมืองหิมะ · Toy Factory · อีเวนต์แลกการ์ด</h1>
         <p className="evhero__date">
-          <span className="evhero__live">วันนี้</span> พฤหัส 10 ธ.ค. ปิดปรับปรุง 08:00–14:00 น.
+          {over ? <span className="tag tag--unknown">จบแล้ว</span> : <span className="evhero__live">กำลังจัด</span>} พฤหัส 10 ธ.ค. เปิดเซิร์ฟ 12:30 น. · อีเวนต์ถึง 24 ธ.ค.
         </p>
         <ul className="evtiles">
           <li><a href="#lutie"><img src={MON(1265)} alt="" width={40} /><span>Lutie · Toy Factory</span><small>เมือง ทุ่ง ดันเจี้ยนใหม่</small></a></li>
@@ -156,7 +164,7 @@ export default function Patch20261210() {
         <p className="evsec__lead">
           เมืองหิมะ Lutie เปิดพร้อมทุ่งรอบเมืองและดันเจี้ยนโรงงานของเล่น 2 ชั้น · ไปได้โดยคุยกับ <b>Link Santa</b> ที่ Al De Baran{' '}
           <NaviCopy cmd="/navi aldebaran 168/168" /> · Ribello ของ <Link href="/news/patch-2026-12-03#snowy">Snowy Gifts</Link> ที่ Lutie
-          {' '}<NaviCopy cmd="/navi xmas 146/134" /> เริ่มตั้งแต่วันนี้
+          {' '}<NaviCopy cmd="/navi xmas 146/134" /> เริ่มตั้งแต่ 10 ธ.ค.
         </p>
         <div className="evnpcs">
           <figure className="evnpc">
@@ -277,14 +285,14 @@ export default function Patch20261210() {
 
       {/* ---------------- Advent ---------------- */}
       <section id="advent" className="evsec evsec--pink">
-        <p className="evsec__tag">COMING SOON</p>
+        <p className="evsec__tag">{over ? 'ENDED' : adventOpen ? 'NOW' : 'COMING SOON'}</p>
         <h2 className="evsec__title">9 Days Advent Calendar</h2>
         <p className="evsec__lead">
           เว็บทางการเปิดโค้ดของขวัญวันละ 1 โค้ด <b>16–24 ธ.ค. 2569</b> (วันตามเวลา UTC เริ่ม 07:00 น. เวลาไทย) ·
           ทุกโค้ดใช้ได้ถึง <b>31 ธ.ค. 2569 (UTC)</b> = ก่อน 07:00 น. วันที่ 1 ม.ค. 2570 เวลาไทย
         </p>
         <p className="muted" style={{ fontSize: 13.5 }}>
-          โค้ดที่ออกแล้วรวมไว้ใน <Link href="/guides/codes">หน้าโค้ด</Link>
+          โค้ดที่ออกแล้วรวมไว้ใน <Link href="/guides/codes#advent">หน้าโค้ด</Link>
         </p>
         <Pending>ของในแต่ละโค้ด ยังไม่ประกาศ</Pending>
       </section>
@@ -298,11 +306,11 @@ export default function Patch20261210() {
             <tbody>
               <tr><td>วันที่</td><td className="num">พฤหัส 10 ธ.ค. 2569</td></tr>
               <tr><td>เริ่มปิด</td><td className="num">08:00 น. (01:00 UTC)</td></tr>
-              <tr><td>เปิดเซิร์ฟ (ตามกำหนด)</td><td className="num">14:00 น. (07:00 UTC) · 6 ชม.</td></tr>
+              <tr><td>เปิดเซิร์ฟ</td><td className="num">12:30 น. (05:30 UTC) · ปิด 4 ชม. 30 นาที</td></tr>
             </tbody>
           </table>
           <p className="muted" style={{ marginTop: 8, fontSize: 13.5 }}>
-            เวลาตามประกาศ Discord &ldquo;Maintenance Has Begun&rdquo; · ของใน Kafra Shop บางชิ้นอาจหมดรอบหลังปิดปรับปรุง ดูวันหมดเขตในร้าน
+            เปิดก่อนกำหนดเดิม 14:00 น. · เวลาตามประกาศ Discord &ldquo;Maintenance Completed&rdquo; · ของใน Kafra Shop บางชิ้นอาจหมดรอบหลังปิดปรับปรุง ดูวันหมดเขตในร้าน
           </p>
         </div>
         <h3 className="evh">จบรอบนี้</h3>
