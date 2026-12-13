@@ -25,8 +25,12 @@ export function botMapFor(spawns: SpawnRow[], byCode: Record<string, string>): {
     const code = byCode[row.map_code] ?? row.map_code;
     if (walkInReason(code) || walkInReason(row.map_code)) continue;
     if (mapRelease(code) || mapRelease(row.map_code)) continue;
+    // A map whose only name is its code (tow_d02_a) tells the reader nothing,
+    // and is a channel copy or an unopened map more often than a place to go.
+    const name = row.map_display_name;
+    if (!name || name === row.map_code) continue;
     const amount = row.amount ?? 0;
-    if (!best || amount > best.amount) best = { code, name: row.map_display_name ?? code, amount };
+    if (!best || amount > best.amount) best = { code, name, amount };
   }
   return best && { code: best.code, name: best.name };
 }

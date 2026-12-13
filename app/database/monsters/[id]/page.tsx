@@ -38,6 +38,7 @@ import RecordVisit from '@/components/RecordVisit';
 import { getMapCanonical } from '@/lib/map-canonical';
 import { foldSpawns, type SpawnRow } from '@/lib/spawn-chips';
 import { monsterToolLinks } from '@/lib/monster-tool-links';
+import MonsterToolLinks from '@/components/MonsterToolLinks';
 import { isAbsentFromGame } from '@/lib/game-absent';
 import { TwCostumesCard } from '@/components/TwDropReports';
 import { twReportsByMonster } from '@/lib/costume-drops-tw';
@@ -394,6 +395,10 @@ export default async function MonsterDetailPage({ params }: { params: { id: stri
           {monster.loots_items && <span className="tag" title="เก็บของที่ตกบนพื้น">เก็บของตก</span>}
           <AddToPlanButton monsterId={monster.id} />
         </div>
+        {/* What the reader can do with this monster in the tools (owner, 8 Dec
+            2026). In the header since 13 Dec: under the EXP card it sat 910px
+            down on a desktop, below the first screen. */}
+        <MonsterToolLinks links={monsterToolLinks(monster, (spawns ?? []) as SpawnRow[], canonical.byCode)} />
         </div>
       </div>
         );
@@ -449,15 +454,6 @@ export default async function MonsterDetailPage({ params }: { params: { id: stri
           </div>
         </div>
       </div>
-
-      {/* What the reader can do with this monster in the tools (owner, 8 Dec
-          2026): monster pages are the most read and sent almost no one on. */}
-      <nav className="monsterTools" aria-label="เอาไปใช้ต่อ">
-        <span className="monsterTools__label">เอาไปใช้ต่อ</span>
-        {monsterToolLinks(monster, (spawns ?? []) as SpawnRow[], canonical.byCode).map((l) => (
-          <Link key={l.href} className="chiplink" href={l.href}>{l.label} →</Link>
-        ))}
-      </nav>
 
       {/* Nine sections and 5,600px of page. A reader arrives wanting one of
           them, so the page says which are there and jumps. */}

@@ -5280,4 +5280,6 @@ a.warps__dot:hover, a.warps__dot:focus-visible { outline: 2px solid #fff; outlin
 
 /* Monster page: the tools this monster leads into (lib/monster-tool-links). */
 .monsterTools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
-.monsterTools__label { font-size: 13px; color: var(--dim); }
+.monsterTools__go { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--cyan); border-radius: 6px; color: var(--cyan); font-weight: 700; font-size: 14px; text-decoration: none; }
+.monsterTools__go:hover { background: rgba(61, 232, 255, .12); }
+@media (max-width: 700px) { .monsterTools { justify-content: center; } }

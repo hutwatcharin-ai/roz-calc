@@ -17,7 +17,12 @@ describe('monster page tool links', () => {
     expect(links[1].label).toContain('Prontera Field 05');
   });
   it('folds a channel copy to the map that owns the page', () => {
-    expect(botMapFor([spawn('gef_fild10_a', 40)], { gef_fild10_a: 'gef_fild10' })?.code).toBe('gef_fild10');
+    expect(botMapFor([spawn('gef_fild10_a', 40, 'Geffen Field')], { gef_fild10_a: 'gef_fild10' })?.code).toBe('gef_fild10');
+  });
+  it('never sends anyone to a map known only by its code', () => {
+    const named = spawn('c_tower2', 55, 'Clock Tower 2F');
+    expect(botMapFor([named, spawn('tow_d02_a', 109, 'tow_d02_a')], {})?.name).toBe('Clock Tower 2F');
+    expect(botMapFor([spawn('gef_fild03_', null, 'gef_fild03_')], {})).toBeNull();
   });
   it('offers no bot for an MVP or when there is nowhere to send it', () => {
     expect(monsterToolLinks({ id: 1039, name_en: 'Baphomet', is_mvp: true }, [spawn('prt_maze03', 1)], {})).toHaveLength(1);
