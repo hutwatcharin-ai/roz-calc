@@ -22,6 +22,8 @@ import { isCVariant } from '@/lib/c-variant';
 import JsonLd from '@/components/JsonLd';
 import { breadcrumbJsonLd, entityJsonLd } from '@/lib/jsonld';
 import RecordVisit from '@/components/RecordVisit';
+import WishButton from '@/components/WishButton';
+import { isAbsentFromGame } from '@/lib/game-absent';
 import ItemIcon from '@/components/ItemIcon';
 import ItemHoloCard from '@/components/ItemHoloCard';
 import { itemArt } from '@/lib/item-art';
@@ -249,6 +251,15 @@ export default function GearDetail({
               said only "Crystal Pumps" (Search Console, 90 days to 23 Sep
               2026). data/aliases-th.json holds the query behind each one. */}
           <ThaiAliasLine kind="items" id={item.id} />
+          {!isAbsentFromGame(item.id) && (
+            <WishButton
+              kind={section.recentKind}
+              id={item.id}
+              name={displayName}
+              icon={item.icon_url}
+              drops={Boolean(extras.droppedBy?.length || extras.boundTwin?.droppedBy.length)}
+            />
+          )}
           {sameName.length > 0 && (
             <p className="aliasline">
               อีกแบบในเกม:{' '}

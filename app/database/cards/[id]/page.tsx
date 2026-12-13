@@ -13,6 +13,7 @@ import Link from 'next/link';
 import JsonLd from '@/components/JsonLd';
 import { breadcrumbJsonLd, entityJsonLd } from '@/lib/jsonld';
 import RecordVisit from '@/components/RecordVisit';
+import WishButton from '@/components/WishButton';
 import AdSlot from '@/components/AdSlot';
 import FeedbackButton from '@/components/FeedbackButton';
 import DescriptionLanguageToggle from '@/components/DescriptionLanguageToggle';
@@ -170,6 +171,7 @@ export default async function CardDetailPage({ params }: { params: { id: string 
         buyPrice={item.buy_price}
         sellPrice={item.sell_price}
         release={release}
+        wish={isAbsentFromGame(item.id) ? null : <WishButton kind="card" id={item.id} name={item.name_en} icon={item.icon_url} drops={rows.length > 0} />}
       />
       <InSetBox itemId={item.id} />
       {item.id === CREAMY_CARD && (

@@ -3,6 +3,7 @@
 // Split out of the page so the two candidate layouts could be built and
 // screenshotted side by side (9 Sep 2026); the cabinet layout lost and is
 // gone. What is left is the one that shipped: artwork beside the answer.
+import type { ReactNode } from 'react';
 import Link from 'next/link';
 import CardSlab from '@/components/CardSlab';
 import DropperGrid from '@/components/DropperGrid';
@@ -19,6 +20,8 @@ export interface CardHeroProps {
   buyPrice: number | null;
   sellPrice: number | null;
   release: CardRelease | null;
+  /** The ☆ ตามหา button; null for a card the game does not have. */
+  wish: ReactNode;
 }
 
 function price(value: number | null): string {
@@ -61,7 +64,7 @@ function ReleaseLine({ release }: { release: CardRelease }) {
 
 /** Art beside the answer; everything the page also says elsewhere is demoted. */
 export function CardHero(props: CardHeroProps) {
-  const { id, name, slot, effect, buyPrice, sellPrice, release } = props;
+  const { id, name, slot, effect, buyPrice, sellPrice, release, wish } = props;
   return (
     <section className="cardhero">
       <Art id={id} name={name} slot={slot} />
@@ -70,6 +73,7 @@ export function CardHero(props: CardHeroProps) {
           การ์ด{slot && <> · ใส่ช่อง {slot}</>} · <span className="mono">ID {id}</span>
         </p>
         <h1 className="cardhero__name">{name}</h1>
+        {wish}
         {/* Labelled and boxed (owner, 1 Oct 2026): as a bare line under the
             name it did not read as "this is what the card does". */}
         {effect && (

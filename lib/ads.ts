@@ -146,6 +146,7 @@ export const INLINE_AD_PAGES = [
   '/tools/bot-setup',
   '/tools/enchant',
   '/tools/weight',
+  '/tools/wishlist',
   '/guides/clock-tower-hats',
   '/guides/costume-craft',
   '/guides/faq',

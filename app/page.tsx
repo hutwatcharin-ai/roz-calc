@@ -4,6 +4,7 @@ import FarmingTable from '@/components/FarmingTable';
 import Link from 'next/link';
 import SiteStats, { getSiteStats } from '@/components/SiteStats';
 import RecentlyViewed from '@/components/RecentlyViewed';
+import HomeWish from '@/components/HomeWish';
 import CVariantToggle from '@/components/CVariantToggle';
 import JsonLd from '@/components/JsonLd';
 import { websiteJsonLd } from '@/lib/jsonld';
@@ -140,6 +141,7 @@ export default async function HomePage({
         </div>
       )}
 
+      <HomeWish />
       <RecentlyViewed />
 
       {/* Tools beside what the site added lately (owner's pick C, 26 Oct

@@ -21,6 +21,7 @@ import JsonLd from '@/components/JsonLd';
 import { breadcrumbJsonLd, entityJsonLd } from '@/lib/jsonld';
 import Link from 'next/link';
 import RecordVisit from '@/components/RecordVisit';
+import WishButton from '@/components/WishButton';
 import ItemIcon from '@/components/ItemIcon';
 import ItemHoloCard from '@/components/ItemHoloCard';
 import { itemArt } from '@/lib/item-art';
@@ -273,6 +274,10 @@ export default async function ItemDetailPage({ params }: { params: { id: string 
             )}
           </h1>
           <ThaiAliasLine kind="items" id={item.id} />
+          {/* Not on a ladder page: one star could not say which level. */}
+          {!family && !isAbsentFromGame(item.id) && (
+            <WishButton kind="item" id={item.id} name={item.slots > 0 ? `${item.name_en} [${item.slots}]` : item.name_en} icon={item.icon_url} drops={Boolean(droppedBy?.length)} />
+          )}
           {/* One fluent sentence a crawler or reader can lift whole (GEO
               audit), built from this item's own facts (lib/item-summary). */}
           {summary.length > 0 && (

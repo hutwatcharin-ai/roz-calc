@@ -1994,6 +1994,8 @@ a.pager__btn:hover { border-color: var(--cyan); color: var(--text); }
 
 /* Equipment detail hero: sprite beside the name and the slot/type chips. */
 .equiphero { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.equiphero > div { min-width: 0; flex: 1 1 200px; }
+.equiphero__chips .tag { white-space: normal; }
 .equiphero__chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 
 /* The random-option pool, collapsed. Open, it is 40+ rows -- longer than the
@@ -5283,3 +5285,18 @@ a.warps__dot:hover, a.warps__dot:focus-visible { outline: 2px solid #fff; outlin
 .monsterTools__go { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--cyan); border-radius: 6px; color: var(--cyan); font-weight: 700; font-size: 14px; text-decoration: none; }
 .monsterTools__go:hover { background: rgba(61, 232, 255, .12); }
 @media (max-width: 700px) { .monsterTools { justify-content: center; } }
+
+/* ☆ ตามหา: the star under an item's name, and the homepage box (13 Dec 2026). */
+.wish { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 10px; }
+.wish__btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 16px; border: 1px solid var(--yellow); border-radius: 6px; background: transparent; color: var(--yellow); font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; }
+.wish__btn:hover { background: rgba(255, 229, 61, .12); }
+.wish__btn.is-on { background: var(--yellow); color: var(--yellow-ink); box-shadow: 0 0 14px rgba(255, 229, 61, .35); }
+.wish__star { font-size: 20px; line-height: 1; }
+.wish__go { display: inline-flex; align-items: center; min-height: 44px; color: var(--cyan); font-weight: 700; font-size: 14px; }
+.wish__problem { color: var(--pink); font-size: 13px; }
+.wish__problem:empty { display: none; }
+.homewish { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 20px; padding: 10px 16px; border: 1px solid var(--yellow); border-radius: var(--radius); background: #0d0824; box-shadow: inset 4px 0 0 var(--yellow); }
+.homewish__h { margin: 0; color: var(--yellow); font: 700 16px/1.5 var(--font-sarabun), sans-serif; }
+.homewish__list { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; flex: 1 1 300px; min-width: 0; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+.homewish__list a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--text); }
+.homewish__go { display: inline-flex; align-items: center; min-height: 44px; color: var(--cyan); font-weight: 700; }

@@ -19,6 +19,7 @@ export const metadata: Metadata = {
 const MAIL = 'rozthai.contact@gmail.com';
 
 const STORED = [
+  ['roz-calc:wishlist', 'รายการตามหาที่คุณกดดาวไว้ ตอนเปิดรายการ เบราว์เซอร์ส่งเฉพาะรหัสไอเทมมาถามว่าดรอปแมพไหน เราไม่ได้เก็บไว้'],
   ['roz-calc:farm-plan', 'แผนฟาร์มที่คุณกดเก็บไว้'],
   ['roz-calc:recent', 'หน้าที่คุณเพิ่งเปิด เพื่อแสดงรายการดูล่าสุด'],
   ['roz-calc:tool-numbers', 'ตัวเลขตัวละครที่กรอกในเครื่องมือ จะได้ไม่ต้องกรอกซ้ำ'],
