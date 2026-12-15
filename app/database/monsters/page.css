@@ -169,3 +169,18 @@ html .moncard--l1 .moncard__meta { font-size: 12px; }
 html .moncard--l1 .moncard__drops { max-width: 100%; margin-top: 2px; }
 @media (max-width: 560px) { html .mongrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } }
 @media (prefers-reduced-motion: reduce) { html .moncard--l1, .moncard__cur { transition: none; } }
+
+/* "ของที่ดรอปเอาไปทำอะไรได้" (components/MonsterDropUses). */
+.dropuses { list-style: none; margin: 0; padding: 0; display: grid; }
+.dropuses__row { display: grid; grid-template-columns: minmax(140px, 200px) 1fr; gap: 12px; align-items: start; padding: 10px 0; border-top: 1px solid var(--hair); }
+.dropuses__row:first-child { border-top: 0; padding-top: 0; }
+.dropuses__item { display: flex; align-items: center; gap: 8px; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.dropuses__uses { display: grid; gap: 6px; min-width: 0; }
+.dropuses__line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.dropuses__label { font: 700 11px var(--font-chakra), var(--font-sarabun), sans-serif; letter-spacing: 0.06em; color: var(--faint); min-width: 40px; }
+.dropuses__chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border: 1px solid color-mix(in srgb, var(--cyan) 45%, transparent); border-radius: 999px; font-size: 13px; color: var(--text); background: color-mix(in srgb, var(--cyan) 8%, transparent); max-width: 100%; overflow-wrap: anywhere; }
+.dropuses__chip:hover { border-color: var(--cyan); }
+.dropuses__chip--quest { border-color: color-mix(in srgb, var(--pink) 45%, transparent); background: color-mix(in srgb, var(--pink) 8%, transparent); }
+.dropuses__chip--quest:hover { border-color: var(--pink); }
+.dropuses__more { font-size: 12.5px; color: var(--cyan); }
+@media (max-width: 560px) { .dropuses__row { grid-template-columns: 1fr; gap: 6px; } }

@@ -39,6 +39,7 @@ import { getMapCanonical } from '@/lib/map-canonical';
 import { foldSpawns, type SpawnRow } from '@/lib/spawn-chips';
 import { monsterToolLinks } from '@/lib/monster-tool-links';
 import MonsterToolLinks from '@/components/MonsterToolLinks';
+import MonsterDropUses from '@/components/MonsterDropUses';
 import { isAbsentFromGame } from '@/lib/game-absent';
 import { TwCostumesCard } from '@/components/TwDropReports';
 import { twReportsByMonster } from '@/lib/costume-drops-tw';
@@ -582,6 +583,14 @@ export default async function MonsterDetailPage({ params }: { params: { id: stri
             <MonsterDropsTable drops={(drops ?? []) as unknown as MonsterDropRow[]} failed={Boolean(dropsError)} />
             <TwCostumesCard reports={twReportsByMonster(monster.id)} />
           </div>
+
+          {/* Right under the drop table: "is this worth keeping" is the
+              question the table raises and cannot answer. */}
+          <MonsterDropUses
+            drops={(drops ?? [])
+              .filter((d: any) => d.items?.id && d.items.category !== 'Card')
+              .map((d: any) => ({ id: d.items.id, name: d.items.name_en ?? '—', icon: d.items.icon_url, category: d.items.category }))}
+          />
 
           <div className="card">
             <h2 className="section-title" id="sec-spawns">จุดเกิด</h2>
