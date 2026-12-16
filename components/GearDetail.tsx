@@ -44,6 +44,7 @@ import { ELEMENT_TH } from '@/lib/monster-th';
 import { starTwinOf } from '@/lib/star-twins';
 import { isEnchantableCostume } from '@/lib/costume-enchant';
 import type { GearExtras } from '@/lib/gear-detail';
+import { gearVariant, SOURCE_LABEL } from '@/lib/gear-variants';
 
 export const CATEGORY_LABELS: Record<string, string> = {
   Weapon: 'อาวุธ',
@@ -260,20 +261,36 @@ export default function GearDetail({
               drops={Boolean(extras.droppedBy?.length || extras.boundTwin?.droppedBy.length)}
             />
           )}
-          {sameName.length > 0 && (
-            <p className="aliasline">
-              อีกแบบในเกม:{' '}
-              {sameName.map((other, i) => (
-                <span key={other.id}>
-                  {i > 0 && ' · '}
-                  <Link href={itemHref(other.id, other.category)}>
-                    <strong>{item.name_en}{other.slots ? ` [${other.slots}]` : ' [0]'}</strong>
-                  </Link>
-                  {other.slots === item.slots && <span className="aliasline__code"> (ช่องเท่ากัน ต่างแค่รหัส #{other.id})</span>}
-                </span>
-              ))}
-            </p>
-          )}
+          {/* Every copy of this name as a switch, this one lit (owner, 16 Dec
+              2026: the [2] he was hunting was a small link on the [1]'s page). */}
+          {sameName.length > 0 && (() => {
+            const copies = [{ id: item.id, slots: item.slots, category: item.category }, ...sameName].sort(
+              (a, b) => (a.slots ?? 0) - (b.slots ?? 0) || a.id - b.id,
+            );
+            const sameSlots = (c: { id: number; slots: number | null }) =>
+              copies.some((o) => o.id !== c.id && (o.slots ?? 0) === (c.slots ?? 0));
+            return (
+              <nav className="variantswitch" aria-label="แบบอื่นของชิ้นนี้">
+                {copies.map((c) => {
+                  const v = gearVariant(c, copies.filter((o) => o.id !== c.id));
+                  const here = c.id === item.id;
+                  const inner = (
+                    <>
+                      <span className="variantswitch__slots">[{c.slots ?? 0}]</span>
+                      <span className="variantswitch__src">
+                        {v?.source ? SOURCE_LABEL[v.source] : sameSlots(c) ? `#${c.id}` : 'แบบอื่น'}
+                      </span>
+                    </>
+                  );
+                  return here ? (
+                    <span key={c.id} className="variantswitch__btn is-on" aria-current="page">{inner}</span>
+                  ) : (
+                    <Link key={c.id} href={itemHref(c.id, c.category)} className="variantswitch__btn">{inner}</Link>
+                  );
+                })}
+              </nav>
+            );
+          })()}
           {(() => {
             const twin = starTwinOf(item.id);
             if (!twin) return null;

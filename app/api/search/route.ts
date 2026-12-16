@@ -7,6 +7,7 @@ import { supabaseRead } from '@/lib/supabase';
 import { escapeLikePattern } from '@/lib/like-escape';
 import { searchWords } from '@/lib/smart-search';
 import { isAbsentFromGame } from '@/lib/game-absent';
+import { gearVariant } from '@/lib/gear-variants';
 
 export const dynamic = 'force-dynamic';
 
@@ -46,7 +47,7 @@ export async function GET(req: Request) {
       'name_en',
     ).limit(ITEM_READ),
     allWords(db.from('items').select('id, name_en, icon_url').eq('category', 'Card'), 'name_en').limit(ITEM_READ),
-    allWords(db.from('items').select('id, name_en, icon_url').in('category', ['Armor', 'Weapon']), 'name_en').limit(ITEM_READ),
+    allWords(db.from('items').select('id, name_en, icon_url, slots, category').in('category', ['Armor', 'Weapon']), 'name_en').limit(ITEM_READ),
     // Costumes are their own group, not gear: they outnumber real
     // equipment 940 to 875, so sharing one bucket of five meant a search
     // for "wing" could return nothing a player can fight in.
@@ -71,6 +72,34 @@ export async function GET(req: Request) {
     }
     const rows = (r.data ?? []) as { id?: number }[];
     groups[kind] = ITEM_KINDS.has(kind) ? rows.filter((row) => !isAbsentFromGame(Number(row.id))).slice(0, LIMIT_PER_KIND) : rows;
+  }
+
+  // Gear that shares its name with another copy says which copy it is, so
+  // the box can show Two-Handed Axe [1] and [2] as two rows instead of
+  // folding them into one (lib/gear-variants). The siblings are read by
+  // name, since the five rows above may hold only one of them.
+  const gear = groups.equipment as { id: number; name_en: string; slots: number | null; category: string | null }[];
+  if (gear.length) {
+    const { data: siblings, error } = await db
+      .from('items')
+      .select('id, name_en, icon_url, slots, category')
+      .in('name_en', [...new Set(gear.map((g) => g.name_en))])
+      .in('category', ['Armor', 'Weapon']);
+    if (error) console.error('api/search: gear siblings query failed', error);
+    const live = (siblings ?? []).filter((s) => !isAbsentFromGame(s.id));
+    // Every copy of each name found, fewest slots first, so the [2] the
+    // player is hunting is a row even when only the [1] made the top five.
+    const names = [...new Set(gear.map((g) => g.name_en.toLowerCase()))];
+    const rowsOf = (name: string) => {
+      const copies = live.filter((s) => s.name_en.toLowerCase() === name);
+      return (copies.length ? copies : gear.filter((g) => g.name_en.toLowerCase() === name)).sort(
+        (a, b) => (a.slots ?? 0) - (b.slots ?? 0) || a.id - b.id,
+      );
+    };
+    groups.equipment = names.flatMap((name) => {
+      const copies = rowsOf(name);
+      return copies.map((g) => ({ ...g, variant: gearVariant(g, copies.filter((s) => s.id !== g.id)) }));
+    });
   }
   return NextResponse.json(
     { groups, failed },

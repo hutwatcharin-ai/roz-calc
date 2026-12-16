@@ -5300,3 +5300,14 @@ a.warps__dot:hover, a.warps__dot:focus-visible { outline: 2px solid #fff; outlin
 .homewish__list { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; flex: 1 1 300px; min-width: 0; margin: 0; padding: 0; list-style: none; font-size: 14px; }
 .homewish__list a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--text); }
 .homewish__go { display: inline-flex; align-items: center; min-height: 44px; color: var(--cyan); font-weight: 700; }
+
+/* Which copy of a same-named piece of gear (lib/gear-variants, 16 Dec 2026). */
+.searchmodal__slots { color: var(--cyan); font-family: var(--font-mono, monospace); }
+.searchmodal__src { display: block; margin-top: 1px; font: 500 12px var(--font-sarabun), sans-serif; color: var(--faint); }
+.variantswitch { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 2px; }
+.variantswitch__btn { display: inline-flex; flex-direction: column; align-items: center; min-width: 76px; padding: 5px 12px; border: 1px solid var(--hair); border-radius: 10px; background: var(--panel); color: var(--text); text-decoration: none; line-height: 1.25; }
+a.variantswitch__btn:hover { border-color: var(--cyan); }
+.variantswitch__btn.is-on { border-color: var(--yellow); background: color-mix(in srgb, var(--yellow) 12%, var(--panel)); box-shadow: 0 0 10px color-mix(in srgb, var(--yellow) 30%, transparent); }
+.variantswitch__slots { font: 700 16px var(--font-chakra), monospace; color: var(--cyan); }
+.variantswitch__btn.is-on .variantswitch__slots { color: var(--yellow); }
+.variantswitch__src { font-size: 12px; color: var(--faint); }

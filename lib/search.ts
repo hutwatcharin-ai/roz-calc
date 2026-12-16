@@ -18,6 +18,13 @@ export interface SearchRow {
   name_en: string;
   image_url?: string | null;
   icon_url?: string | null;
+  /** Gear sharing its name with another copy (lib/gear-variants). */
+  variant?: SearchVariant | null;
+}
+
+export interface SearchVariant {
+  slots: number;
+  source: 'shop' | 'drop' | null;
 }
 
 export interface SkillSearchRow {
@@ -52,6 +59,7 @@ export interface SearchResult {
   name: string;
   href: string;
   iconUrl: string | null;
+  variant?: SearchVariant | null;
 }
 
 export const SEARCH_TYPE_LABELS: Record<SearchType, string> = {
@@ -83,6 +91,7 @@ function fromItemRow(row: SearchRow, type: SearchType): SearchResult {
               ? `/database/items/${FAMILY_HEAD[row.id]}#i${row.id}`
               : `/database/items/${row.id}`,
     iconUrl: row.icon_url ?? null,
+    variant: row.variant ?? null,
   };
 }
 

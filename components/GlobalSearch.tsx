@@ -19,6 +19,7 @@ import { highlightParts } from '@/lib/suggest';
 import { monsterLabel } from '@/lib/monster-known-as';
 import { mergeSearchResults, SEARCH_TYPE_LABELS, type SearchResult } from '@/lib/search';
 import { matchScore } from '@/lib/smart-search';
+import { SOURCE_LABEL } from '@/lib/gear-variant-labels';
 
 // The arcade tag per kind (owner, 1 Oct 2026: the header search in the same
 // "SELECT ..." look as the list boxes). English caps like a cabinet's menu;
@@ -130,7 +131,9 @@ export default function GlobalSearch() {
           // Monsters by the label players use, so Baphomet Jr. is not folded
           // into the MVP that shares its client name.
           const shown = r.type === 'monster' ? monsterLabel(Number(r.id), r.name) : r.name;
-          const key = `${r.type}:${shown.toLowerCase()}`;
+          // Copies of one name with different slots are different rows: a
+          // player hunting the [2] must see it (owner, 16 Dec 2026).
+          const key = `${r.type}:${shown.toLowerCase()}${r.variant ? `[${r.variant.slots}]` : ''}`;
           // And one row per page: a (Bound) costume folds into its free
           // twin's page (lib/costume-twins), so "Feather Beret" and "Feather
           // Beret (Bound)" were two rows opening the same page.
@@ -213,7 +216,7 @@ export default function GlobalSearch() {
                   onMouseEnter={() => setActive(i)}
                   className={'searchmodal__row' + (i === active ? ' is-on' : '')}
                   data-kind={r.type}
-                  aria-label={`${r.type === 'monster' ? monsterLabel(Number(r.id), r.name) : r.name} (${SEARCH_TYPE_LABELS[r.type]})`}
+                  aria-label={`${r.type === 'monster' ? monsterLabel(Number(r.id), r.name) : r.name}${r.variant ? ` [${r.variant.slots}]` : ''}${r.variant?.source ? ` ${SOURCE_LABEL[r.variant.source]}` : ''} (${SEARCH_TYPE_LABELS[r.type]})`}
                 >
                   <span className="searchmodal__cur" aria-hidden="true">▶</span>
                   <span className={'searchmodal__pic' + (r.type === 'monster' ? ' searchmodal__pic--sprite' : '')}>
@@ -221,6 +224,8 @@ export default function GlobalSearch() {
                   </span>
                   <span className="searchmodal__name">
                     <Marked text={r.type === 'monster' ? monsterLabel(Number(r.id), r.name) : r.name} query={query} />
+                    {r.variant && <span className="searchmodal__slots"> [{r.variant.slots}]</span>}
+                    {r.variant?.source && <span className="searchmodal__src">{SOURCE_LABEL[r.variant.source]}</span>}
                   </span>
                   <span className="searchmodal__badge" aria-hidden="true">{ARCADE_TAG[r.type] ?? SEARCH_TYPE_LABELS[r.type]}</span>
                 </Link>
