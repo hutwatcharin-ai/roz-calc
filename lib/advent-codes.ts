@@ -8,7 +8,15 @@ export interface AdventDay {
   code: string | null;
 }
 
-export const ADVENT_DAYS: AdventDay[] = [16, 17, 18, 19, 20, 21, 22, 23, 24].map((day) => ({ day, code: null }));
+const CODES: Record<number, string> = {
+  16: 'ROZGSNOW',
+  17: 'WHITEFESTA2026',
+};
+
+export const ADVENT_DAYS: AdventDay[] = [16, 17, 18, 19, 20, 21, 22, 23, 24].map((day) => ({
+  day,
+  code: CODES[day] ?? null,
+}));
 
 export const ADVENT_START = Date.UTC(2026, 11, 16);
 /** The last day's code is out by the end of 24 Dec UTC. */
