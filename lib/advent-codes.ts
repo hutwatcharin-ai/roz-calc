@@ -11,6 +11,7 @@ export interface AdventDay {
 const CODES: Record<number, string> = {
   16: 'ROZGSNOW',
   17: 'WHITEFESTA2026',
+  18: 'LUTIE2026',
 };
 
 export const ADVENT_DAYS: AdventDay[] = [16, 17, 18, 19, 20, 21, 22, 23, 24].map((day) => ({
