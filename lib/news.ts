@@ -7,7 +7,7 @@
 // An event leaves NOW PLAYING by itself when `ends` passes; the newest patch
 // stays there until a newer one is added.
 
-export type NewsKind = 'event' | 'patch' | 'timeline';
+export type NewsKind = 'event' | 'patch' | 'notice' | 'timeline';
 
 export interface NewsItem {
   href: string;
@@ -29,6 +29,14 @@ export interface NewsItem {
 }
 
 export const NEWS: NewsItem[] = [
+  {
+    href: '/news/notice-2026-12-21',
+    kind: 'notice',
+    title: 'ประกาศ 21 ธ.ค. · ทีมงานกำลังดูเรื่องอะไร',
+    blurb: 'แล็กตอน WoE · Elemental Converter · PvP · คอสตูมอีเวนต์ซ้ำ ยังไม่มีวันแก้',
+    date: '2026-12-21T18:00:00+07:00',
+    dateTh: '21 ธ.ค.',
+  },
   {
     href: '/news/patch-2026-12-10',
     kind: 'patch',

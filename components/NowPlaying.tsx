@@ -5,7 +5,7 @@
 import Link from 'next/link';
 import { TIMELINE, daysLeft, type NewsItem } from '@/lib/news';
 
-const KIND_TAG: Record<NewsItem['kind'], string> = { event: 'EVENT', patch: 'PATCH', timeline: 'TIMELINE' };
+const KIND_TAG: Record<NewsItem['kind'], string> = { event: 'EVENT', patch: 'PATCH', notice: 'NOTICE', timeline: 'TIMELINE' };
 
 function SideCard({ item, now }: { item: NewsItem; now: number }) {
   const left = daysLeft(item, now);
