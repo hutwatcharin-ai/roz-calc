@@ -122,7 +122,10 @@ export default function CodesPage() {
               <li key={d.day} className={`advent__day advent__day--${state}`}>
                 <span className="advent__date">{d.day} ธ.ค.</span>
                 {state === 'out' && d.code ? (
-                  <NaviCopy cmd={d.code} />
+                  <>
+                    <NaviCopy cmd={d.code} />
+                    {d.reward && <span className="advent__reward">ได้ {d.reward}</span>}
+                  </>
                 ) : (
                   <span className="advent__wait">
                     {state === 'waiting' ? 'ยังไม่ถึงวัน' : state === 'unlisted' ? 'ดูที่เว็บทางการ' : d.code ?? 'หมดเขต'}
@@ -134,7 +137,7 @@ export default function CodesPage() {
         </ul>
         <p className="muted" style={{ marginTop: 12, fontSize: 13 }}>
           โค้ดออกที่ <a href="https://roz.mygnjoy.com/en" target="_blank" rel="noopener">เว็บทางการ</a> เราจะเอามาลงที่นี่ให้กดก๊อป ·
-          ของในแต่ละโค้ดยังไม่ประกาศ · ที่มา{' '}
+          ของในกล่องดูจากประวัติกรอกโค้ดในบัญชีจริง (ประกาศไม่ได้บอกไว้) · ที่มา{' '}
           <a href="https://roz.mygnjoy.com/en/news/update/222" target="_blank" rel="noopener">Update Notice 10 ธ.ค.</a>
         </p>
       </div>

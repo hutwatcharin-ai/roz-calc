@@ -10,4 +10,5 @@
 .advent__day { display: flex; flex-direction: column; gap: 4px; padding: 10px; min-height: 64px; border: 1px solid var(--hair); border-radius: 8px; }
 .advent__day--out { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 12px; }
 .advent__date { font-weight: 800; white-space: nowrap; }
+.advent__reward { font-size: 14px; color: var(--yellow); }
 .advent__wait { font-size: 13px; color: var(--dim); }
