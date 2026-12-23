@@ -23,10 +23,12 @@ import os
 import re
 
 WEEKLY = 'D:/Data grf roz/weekly'
+# Wearable sprites from deleted snapshots (scripts/keep-client-sprites.mjs).
+KEPT = 'D:/Data grf roz/client-kept/files/data'
 
 
 def weekly_roots():
-    """'<snapshot>/<added|changed>/data' folders, newest snapshot first."""
+    """'<snapshot>/<added|changed>/data' folders, newest snapshot first, then KEPT."""
     if not os.path.isdir(WEEKLY):
         return []
     dates = sorted((d for d in os.listdir(WEEKLY) if re.fullmatch(r'\d{4}-\d{2}-\d{2}', d)), reverse=True)
@@ -36,6 +38,8 @@ def weekly_roots():
             p = f'{WEEKLY}/{d}/{part}/data'
             if os.path.isdir(p):
                 roots.append(p)
+    if os.path.isdir(KEPT):
+        roots.append(KEPT)
     return roots
 
 

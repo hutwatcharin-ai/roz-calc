@@ -23,7 +23,9 @@ Headgear also gets a head close-up sheet in the same layout.
 non-costume headgear (type Headgear, an Upper/Middle/Lower position) gets the
 same sheet. Ordinary garments are left out: the game draws no robe for them.
 
-Usage: python scripts/build-costume-fit.py
+Usage: python scripts/build-costume-fit.py [--new]
+  --new  draw only view ids that have no sheet yet (about a minute, not 20);
+         run it in full when the client changed sprites it already had
 """
 import functools
 import json
@@ -162,7 +164,8 @@ def is_headgear(desc):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    items, sheets, skipped = {}, {}, {'no_view': 0, 'no_sprite': 0, 'no_position': 0}
+    old = json.load(open(MAP, encoding='utf-8')) if os.path.exists(MAP) else {'items': {}, 'sheets': {}}
+    items, sheets, skipped = {}, dict(old['sheets']) if '--new' in sys.argv else {}, {'no_view': 0, 'no_sprite': 0, 'no_position': 0}
     naked = {(sex, d): draw(sex, d).getbbox() for sex in SEXES for d in DIRS}
     for sid, it in sorted(game.items(), key=lambda kv: int(kv[0])):
         kind = position(it['desc'])
@@ -263,6 +266,11 @@ def main():
             entry['head'] = HEAD
         sheets[key] = entry
         items[sid] = key
+    lost = [sid for sid in old['items'] if sid not in items]
+    if lost:
+        # Overwriting the map now would take these pictures off the site.
+        sys.exit(f'{len(lost)} items had a picture and have none now: {", ".join(lost)}\n'
+                 'Map not written. Run node scripts/keep-client-sprites.mjs, then this again.')
     json.dump(
         {
             '_meta': {
