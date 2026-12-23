@@ -30,6 +30,17 @@ export interface NewsItem {
 
 export const NEWS: NewsItem[] = [
   {
+    href: '/news/patch-2026-12-24',
+    kind: 'patch',
+    title: 'แพทช์ 24 ธ.ค. · MVP ใหม่ Hatii, Stormy Knight',
+    blurb: 'อีเวนต์ Christmas Special, Year End Rush · Izlude Undersea 2F · อุปกรณ์ Memorial Lv 80 · แก้แล็ก WoE · ปิด 08:00 น. (ประกาศมีแค่ชื่อ)',
+    // Dated when the page went up (the day before), so it leads NOW PLAYING
+    // ahead of the maintenance it announces.
+    date: '2026-12-23T20:00:00+07:00',
+    dateTh: '24 ธ.ค.',
+    badge: 'MVP',
+  },
+  {
     href: '/news/notice-2026-12-21',
     kind: 'notice',
     title: 'ประกาศ 21 ธ.ค. · ทีมงานกำลังดูเรื่องอะไร',
