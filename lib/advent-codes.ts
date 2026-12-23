@@ -20,6 +20,7 @@ const CODES: Record<number, { code: string; reward: string }> = {
   20: { code: 'ROZGADVENT2026', reward: '[Event] Premium Course Meal 10 Box' },
   21: { code: 'CUTESANTAPORING', reward: '[Event] Growth Elixir 5 Box' },
   22: { code: 'SNOWINLUTIE2026', reward: '[Event] Bubble Gum 5 Box' },
+  23: { code: 'PORINGINSNOW', reward: '[Event] Challenge Drink 10 Box' },
 };
 
 export const ADVENT_DAYS: AdventDay[] = [16, 17, 18, 19, 20, 21, 22, 23, 24].map((day) => ({
