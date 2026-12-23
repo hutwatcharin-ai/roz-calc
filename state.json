@@ -1,6 +1,6 @@
 {
   "cursor": {
-    "1562409676228792371": "1584797991477190820"
+    "1562409676228792371": "1585175509766250542"
   },
   "posts": [
     {
@@ -318,6 +318,15 @@
       "kind": "official",
       "urgent": true,
       "at": "2026-12-22T05:01:25.291000+00:00",
+      "done": false
+    },
+    {
+      "id": "1585175509766250542",
+      "file": "posts/2026-12-23-1585175509766250542.md",
+      "title": "[Notice] Scheduled Maintenance Reminder – December 24, 2026",
+      "kind": "official",
+      "urgent": true,
+      "at": "2026-12-23T06:01:32.665000+00:00",
       "done": false
     }
   ],
