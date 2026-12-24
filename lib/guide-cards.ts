@@ -50,7 +50,7 @@ export const GUIDES = [
   {
     href: '/guides/memorial-gear',
     title: 'ชุดดันเจี้ยนความทรงจำ 4 แรงค์',
-    blurb: 'Subjugation → Expedition → Contingent → Conqueror ครบทุกชิ้น ชิ้นไหนอัปเป็นชิ้นไหน ใช้อะไรอัป และตอนนี้ใส่ได้แค่แรงค์ไหน',
+    blurb: 'Subjugation → Expedition → Expeditionary Force → Conqueror ครบทุกชิ้น ชิ้นไหนอัปเป็นชิ้นไหน ใช้อะไรอัป และตอนนี้ใส่ได้แค่แรงค์ไหน',
   },
   {
     href: '/guides/job-change',

@@ -33,6 +33,8 @@ const ALLOWED: { file: string; text: string; why: string }[] = [
   { file: 'app/news/patch-2026-10-29/page.tsx', text: '10 ชิ้น', why: 'the exclusive equipment count from the same patch notes, beside the 2 Hat Maker hats' },
   { file: 'app/news/events-2026-10/page.tsx', text: '30 ตัว', why: 'Ancient Mummy kill count for the Amon Ra daily quest, from the NPC dialogue' },
   { file: 'app/news/events-2026-10/page.tsx', text: '10 ใบ', why: 'RO Lite crossover reward tier (10 cleared cards), from the official Discord post' },
+  // Event goals, quest counts and reward quantities, from the official 24 Dec 2026 notices (events 234, 235, 236).
+  ...['10,000 ชิ้น', '20,000 ชิ้น', '30,000 ชิ้น', '50,000,000 ตัว', '100,000,000 ตัว', '500 ตัว', '1,000 ตัว', '50,000 ชิ้น', '100,000 ชิ้น', '30 ตัว', '15 ตัว', '13 ตัว'].map((text) => ({ file: 'app/news/patch-2026-12-24/page.tsx', text, why: 'goal or quantity printed in the official event notice' })),
   // Guild Hall of Fame quest and exchange quantities, from the official event tabs step2-step6 (15 Oct 2026).
   ...['10 ชิ้น', '10 ตัว', '30 ตัว', '50 ตัว', '40 ชิ้น', '20 ชิ้น'].map((text) => ({ file: 'app/news/guild-hall-of-fame-s1/page.tsx', text, why: 'quest and exchange quantities from the official Guild Hall of Fame pages' })),
   { file: 'app/guides/memorial-dungeons/page.tsx', text: '50 ชิ้น', why: 'Jellopy cost of one headgear enchant, a game price quoted from the guide' },

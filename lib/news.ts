@@ -32,13 +32,50 @@ export const NEWS: NewsItem[] = [
   {
     href: '/news/patch-2026-12-24',
     kind: 'patch',
-    title: 'แพทช์ 24 ธ.ค. · MVP ใหม่ Hatii, Stormy Knight',
-    blurb: 'อีเวนต์ Christmas Special, Year End Rush · Izlude Undersea 2F · อุปกรณ์ Memorial Lv 80 · แก้แล็ก WoE · ปิด 08:00 น. (ประกาศมีแค่ชื่อ)',
+    title: 'แพทช์ 24 ธ.ค. · อีเวนต์คริสต์มาส · MVP ใหม่ Hatii, Stormy Knight',
+    blurb: 'Let It Snow 25 ธ.ค. วันเดียว · Year End Rush ปลดล็อกคอสตูม 4 ชิ้น · Reset Cat ที่ Payon · Undersea 2F Lv 80 · แก้แล็ก WoE',
     // Dated when the page went up (the day before), so it leads NOW PLAYING
     // ahead of the maintenance it announces.
     date: '2026-12-23T20:00:00+07:00',
     dateTh: '24 ธ.ค.',
     badge: 'MVP',
+    cast: ['/images/monsters/1251.gif', '/images/monsters/1252.gif'],
+  },
+  {
+    href: '/news/patch-2026-12-24#snow',
+    kind: 'event',
+    title: 'Let It Snow · Make A Tree',
+    blurb: 'ตามผู้ช่วยซานต้า 5 เมือง ได้ถุงสุ่ม 5 ถุง (25 ธ.ค. วันเดียว) · แต่งต้นคริสต์มาส ลุ้น Costume Angeling Knitted Cap',
+    date: '2026-12-24T08:00:00+07:00',
+    dateTh: '24 ธ.ค.',
+    // Both end with 25 Dec UTC (event notice 235).
+    ends: '2026-12-26T07:00:00+07:00',
+    endsTh: '26 ธ.ค.',
+    badge: 'XMAS',
+  },
+  {
+    href: '/news/patch-2026-12-24#song',
+    kind: 'event',
+    title: 'A Song of Ice and Wind',
+    blurb: 'Joanna ที่ Lutie ให้เลือกล่า Stormy Knight หรือ Hatii แลกคอสตูม · เควสรายวันได้บัฟ 4 ชั่วโมง',
+    date: '2026-12-24T08:00:00+07:00',
+    dateTh: '24 ธ.ค.',
+    // Ends at the 7 Jan 2027 maintenance (event notice 236); the hour is not
+    // announced, 08:00 is this season's usual start.
+    ends: '2027-01-07T08:00:00+07:00',
+    endsTh: '7 ม.ค.',
+    cast: ['/images/monsters/1251.gif', '/images/monsters/1252.gif'],
+  },
+  {
+    href: '/news/patch-2026-12-24#rush',
+    kind: 'event',
+    title: 'Year End Rush',
+    blurb: 'ทุกเซิร์ฟช่วยกันล่ามอน ตีบวก ใช้ KP ครบเป้า ปลดล็อกคอสตูม 4 ชิ้น เช่น Archangel Wing',
+    date: '2026-12-24T08:00:00+07:00',
+    dateTh: '24 ธ.ค.',
+    ends: '2027-01-01T07:00:00+07:00',
+    endsTh: '1 ม.ค.',
+    badge: '10',
   },
   {
     href: '/news/notice-2026-12-21',
@@ -73,8 +110,8 @@ export const NEWS: NewsItem[] = [
   {
     href: '/news/patch-2026-12-03#white-festa',
     kind: 'event',
-    title: 'White Festa · Snowy Gifts · Find the Santa',
-    blurb: 'เควสเทศกาลหิมะที่ Aldebaran ได้ Winter Snowflake · รับถุงของขวัญจาก Ribello วันละครั้ง แลก Snowman Hat · หา Santa ทุกเสาร์อาทิตย์',
+    title: 'White Festa · Find the Santa',
+    blurb: 'เควสเทศกาลหิมะที่ Aldebaran ได้ Winter Snowflake ถึง 7 ม.ค. · หา Santa รอบสุดท้าย 26–27 ธ.ค.',
     // Live from the 3 Dec maintenance (start time used; the reopen hour is
     // not announced yet).
     date: '2026-12-03T08:00:00+07:00',

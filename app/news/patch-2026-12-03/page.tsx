@@ -38,10 +38,11 @@ export const revalidate = 86400;
 const PATH = '/news/patch-2026-12-03';
 const PUBLISHED = '2026-12-03T09:00:00+07:00';
 const MODIFIED = '2026-12-08T10:00:00+07:00';
-// Snowy Gifts ends 24 Dec 23:59 UTC; Find the Santa's last day is 27 Dec UTC;
+// Snowy Gifts was announced to 24 Dec 23:59 UTC, then closed by the 24 Dec
+// maintenance (Update Notice 238); Find the Santa's last day is 27 Dec UTC;
 // White Festa runs to the 7 Jan 2027 maintenance (event notice 213; the
 // hour is not announced, 08:00 is this season's usual start).
-const LOGIN_ENDS = '2026-12-25T07:00:00+07:00';
+const LOGIN_ENDS = '2026-12-24T08:00:00+07:00';
 const SANTA_ENDS = '2026-12-28T07:00:00+07:00';
 const FESTA_ENDS = '2027-01-07T08:00:00+07:00';
 const IMG = '/images/events/2026-12-03';
@@ -228,7 +229,7 @@ export default function Events202612() {
           {loginOver && santaOver && festaOver ? <span className="tag tag--unknown">จบแล้ว</span> : <span className="evhero__live">กำลังจัด</span>} 3 ธ.ค. หลังปิดปรับปรุง – 7 ม.ค. 2570
         </p>
         <ul className="evtiles">
-          <li><a href="#snowy"><img src={`${IMG}/ribello.png`} alt="" width={30} /><span>Snowy Gifts</span><small>รับถุงของขวัญวันละครั้ง · ถึง 25 ธ.ค.</small></a></li>
+          <li><a href="#snowy"><img src={`${IMG}/ribello.png`} alt="" width={30} /><span>Snowy Gifts</span><small>จบแล้ว 24 ธ.ค.</small></a></li>
           <li><a href="#santa"><img src={`${IMG}/santa.png`} alt="" width={36} /><span>Find the Santa</span><small>เสาร์+อาทิตย์ 4 รอบ · ถึง 28 ธ.ค.</small></a></li>
           <li><a href="#white-festa"><img src={`${IMG}/sparkle.png`} alt="" width={36} /><span>White Festa</span><small>เควสที่ Aldebaran · ถึง 7 ม.ค.</small></a></li>
           <li><a href="#xmas-costumes"><img src={ico(19697)} alt="" width={30} /><span>คอสตูมคริสต์มาส</span><small>KP Shop 3–10 ธ.ค.</small></a></li>
@@ -245,7 +246,7 @@ export default function Events202612() {
         <h2 className="evsec__title">Snowy Gifts Login Event</h2>
         <p className="evsec__lead">
           คุยกับ <b>Ribello</b> วันละครั้ง รับ <b>[Event] Snowy Gift Bag</b> เปิดถุงได้ Token กับของสุ่ม เก็บ Token ไปแลก <b>Costume Snowman Hat</b> ·
-          {' '}{loginOver ? <span className="tag tag--unknown">จบแล้ว</span> : null} 3 ธ.ค. หลังปิดปรับปรุง – ศุกร์ 25 ธ.ค. 06:59 น.
+          {' '}{loginOver ? <span className="tag tag--unknown">จบแล้ว</span> : null} 3 ธ.ค. หลังปิดปรับปรุง – ก่อนปิดปรับปรุง 24 ธ.ค.
         </p>
         <div className="evnpcs">
           <figure className="evnpc">

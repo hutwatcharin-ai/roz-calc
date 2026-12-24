@@ -364,6 +364,12 @@
     "until": "2026-09-22"
    }
   ],
+  "1815": [
+   {
+    "name": "Hatii Claw",
+    "until": "2026-12-24"
+   }
+  ],
   "1859": [
    {
     "name": "Basic Guild Fist",
@@ -1554,6 +1560,30 @@
     "until": "2026-09-22"
    }
   ],
+  "15223": [
+   {
+    "name": "Contingent Mail",
+    "until": "2026-12-24"
+   }
+  ],
+  "15224": [
+   {
+    "name": "Contingent Cloth",
+    "until": "2026-12-24"
+   }
+  ],
+  "15225": [
+   {
+    "name": "Contingent Robe",
+    "until": "2026-12-24"
+   }
+  ],
+  "15226": [
+   {
+    "name": "Contingent Dress",
+    "until": "2026-12-24"
+   }
+  ],
   "15925": [
    {
     "name": "[Costume] Splashing Hat",
@@ -2298,6 +2328,12 @@
    {
     "name": "[Costume] 3D Glasses",
     "until": "2026-09-22"
+   }
+  ],
+  "19955": [
+   {
+    "name": "Costume Mini Tree J",
+    "until": "2026-12-24"
    }
   ],
   "19959": [
@@ -3070,6 +3106,30 @@
     "until": "2026-09-22"
    }
   ],
+  "20870": [
+   {
+    "name": "Contingent Manteau",
+    "until": "2026-12-24"
+   }
+  ],
+  "20871": [
+   {
+    "name": "Contingent Cloak",
+    "until": "2026-12-24"
+   }
+  ],
+  "20872": [
+   {
+    "name": "Contingent Muffler",
+    "until": "2026-12-24"
+   }
+  ],
+  "20873": [
+   {
+    "name": "Contingent Cape",
+    "until": "2026-12-24"
+   }
+  ],
   "20992": [
    {
     "name": "[Costume] Fairy of Eden",
@@ -3128,6 +3188,30 @@
    {
     "name": "Expedition Shoes",
     "until": "2026-09-22"
+   }
+  ],
+  "22153": [
+   {
+    "name": "Contingent Greaves",
+    "until": "2026-12-24"
+   }
+  ],
+  "22154": [
+   {
+    "name": "Contingent Boots",
+    "until": "2026-12-24"
+   }
+  ],
+  "22155": [
+   {
+    "name": "Contingent Shoes",
+    "until": "2026-12-24"
+   }
+  ],
+  "22156": [
+   {
+    "name": "Contingent Sandal",
+    "until": "2026-12-24"
    }
   ],
   "22188": [
@@ -3662,6 +3746,12 @@
     "until": "2026-09-22"
    }
   ],
+  "27269": [
+   {
+    "name": "Frozen Knight Card",
+    "until": "2026-12-24"
+   }
+  ],
   "27272": [
    {
     "name": "Jeniffer Card",
@@ -3690,6 +3780,30 @@
    {
     "name": "Expedition Magic Ring",
     "until": "2026-09-22"
+   }
+  ],
+  "28542": [
+   {
+    "name": "Contingent Ring",
+    "until": "2026-12-24"
+   }
+  ],
+  "28543": [
+   {
+    "name": "Contingent Glove",
+    "until": "2026-12-24"
+   }
+  ],
+  "28544": [
+   {
+    "name": "Contingent Magic Ring",
+    "until": "2026-12-24"
+   }
+  ],
+  "28545": [
+   {
+    "name": "Contingent Necklace",
+    "until": "2026-12-24"
    }
   ],
   "28619": [
@@ -5640,6 +5754,18 @@
     "until": "2026-09-22"
    }
   ],
+  "200997": [
+   {
+    "name": "Costume Mystery Wing Box",
+    "until": "2026-12-24"
+   }
+  ],
+  "200998": [
+   {
+    "name": "Costume Straight Long Box",
+    "until": "2026-12-24"
+   }
+  ],
   "201009": [
    {
     "name": "Launch Celebration Zelstar Package",
@@ -7174,6 +7300,18 @@
     "until": "2026-09-22"
    }
   ],
+  "401143": [
+   {
+    "name": "[Costume] Christmas Tree Hanging [Bound]",
+    "until": "2026-12-24"
+   }
+  ],
+  "401151": [
+   {
+    "name": "[Costume] Sparkling Christmas Tree [Bound]",
+    "until": "2026-12-24"
+   }
+  ],
   "401152": [
    {
     "name": "[Costume] Snowman Hat [Bound]",
@@ -7244,6 +7382,12 @@
    {
     "name": "[Costume] Blue Ghost Long Hat [Bound]",
     "until": "2026-10-29"
+   }
+  ],
+  "401326": [
+   {
+    "name": "[Costume] Wool Hat [Bound]",
+    "until": "2026-12-24"
    }
   ],
   "401367": [
@@ -9808,6 +9952,12 @@
     "until": "2026-09-22"
    }
   ],
+  "420707": [
+   {
+    "name": "[Costume] Charm Snowflake Fragments [Bound]",
+    "until": "2026-12-24"
+   }
+  ],
   "420723": [
    {
     "name": "Soda In Mouth",
@@ -11234,6 +11384,12 @@
     "until": "2026-09-22"
    }
   ],
+  "610069": [
+   {
+    "name": "Ice Spirit Knuckle",
+    "until": "2026-12-24"
+   }
+  ],
   "620001": [
    {
     "name": "Advanced Guild Two-Handed Axe",
@@ -11520,6 +11676,18 @@
    {
     "name": "2026 Commemorative Coin",
     "until": "2026-09-22"
+   }
+  ],
+  "1002523": [
+   {
+    "name": "Land Pass (Winter)",
+    "until": "2026-12-24"
+   }
+  ],
+  "1003109": [
+   {
+    "name": "Battle Coin 2026",
+    "until": "2026-12-24"
    }
   ],
   "1003110": [

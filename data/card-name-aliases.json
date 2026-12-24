@@ -116,7 +116,7 @@
   {
    "alias": "Frozen Knight",
    "monster": 1251,
-   "monsterName": "Knight Of Windstorm",
+   "monsterName": "Stormy Knight",
    "card": 27269,
    "cardName": "Frozen Knight Card"
   },
@@ -147,13 +147,6 @@
    "monsterName": "Grove",
    "card": 4377,
    "cardName": "Grobe Card"
-  },
-  {
-   "alias": "Hatii",
-   "monster": 1252,
-   "monsterName": "Garm",
-   "card": 4324,
-   "cardName": "Hatii Card"
   },
   {
    "alias": "Hermit Plant",

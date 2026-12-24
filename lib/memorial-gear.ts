@@ -25,9 +25,10 @@ import { BASE_LEVEL_CAP } from '@/lib/level-cap';
  * Ranks III, II and I need 70, 80 and 90. Until 12 Nov 2026 the base level
  * cap decided what the page showed as reachable. The 12 Nov patch raised the
  * cap to 80 but its notice only adds "Level 70 Memorial Dungeon Equipment"
- * (rank III), so the page stays at 70 until rank II is announced.
+ * (rank III), so the page stayed at 70 until the 24 Dec 2026 Update Notice
+ * added "Level 80 Memorial Dungeon Equipment" (rank II).
  */
-export const LEVEL_CAP = Math.min(BASE_LEVEL_CAP, 70);
+export const LEVEL_CAP = Math.min(BASE_LEVEL_CAP, 80);
 
 export interface GearPiece {
   id: number | null;
@@ -107,7 +108,25 @@ export function thaiEffect(id: number): string | null {
   const body = end === -1 ? clean : clean.slice(0, end);
   const start = body.findIndex((l) => /[\d%+]|^เพิ่ม|^ลด|^เมื่อ/.test(l));
   const kept = start === -1 ? [] : body.slice(start);
-  return kept.length ? kept.join('\n') : null;
+  return kept.length ? joinConditions(kept).join('\n') : null;
+}
+
+/** The client wraps a long condition over several lines ("เมื่อสวมใส่ร่วมกับ",
+ *  one set piece per line, "และ ... Ring,") and ends it with a comma. Put it
+ *  back on one line, so the pieces do not read as effects of their own. */
+export function joinConditions(lines: string[]): string[] {
+  const out: string[] = [];
+  for (let i = 0; i < lines.length; i += 1) {
+    if (!lines[i].startsWith('เมื่อ')) { out.push(lines[i]); continue; }
+    let end = i;
+    while (end < lines.length && end - i <= 5 && !lines[end].endsWith(',') && !(end > i && lines[end].startsWith('เมื่อ'))) end += 1;
+    if (!lines[end]?.endsWith(',')) { out.push(lines[i]); continue; }
+    const parts = lines.slice(i, end + 1).map((l) => l.replace(/,$/, ''));
+    // Only set-piece names (Latin) are a list; wrapped Thai runs straight on.
+    out.push(parts.reduce((s, l) => s + (/[A-Za-z]$/.test(s) && /^[A-Za-z]/.test(l) ? ', ' : ' ') + l));
+    i = end;
+  }
+  return out;
 }
 
 function key(name: string): string {

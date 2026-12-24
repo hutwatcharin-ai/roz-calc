@@ -11,8 +11,8 @@ export interface AdventDay {
 }
 
 // Rewards are the box names shown in the redeem history of the owner's own
-// GNJOY account (member.mygnjoy.com, read 22 Dec 2026); the notice never lists them.
-const CODES: Record<number, { code: string; reward: string }> = {
+// GNJOY account (member.mygnjoy.com, read 22-24 Dec 2026); the notice never lists them.
+const CODES: Record<number, { code: string; reward: string | null }> = {
   16: { code: 'ROZGSNOW', reward: '[Event] Yellow Potion Box' },
   17: { code: 'WHITEFESTA2026', reward: '[Event] Blue Potion 10 Box' },
   18: { code: 'LUTIE2026', reward: '[Event] Life Insurance 10 Box' },
@@ -21,6 +21,7 @@ const CODES: Record<number, { code: string; reward: string }> = {
   21: { code: 'CUTESANTAPORING', reward: '[Event] Growth Elixir 5 Box' },
   22: { code: 'SNOWINLUTIE2026', reward: '[Event] Bubble Gum 5 Box' },
   23: { code: 'PORINGINSNOW', reward: '[Event] Challenge Drink 10 Box' },
+  24: { code: 'HAPPYROZGXMAS', reward: '[Event] Unlimited Drink 10 Box' },
 };
 
 export const ADVENT_DAYS: AdventDay[] = [16, 17, 18, 19, 20, 21, 22, 23, 24].map((day) => ({

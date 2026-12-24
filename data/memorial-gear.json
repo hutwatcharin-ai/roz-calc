@@ -25,7 +25,7 @@
   },
   {
    "rank": "II",
-   "name": "Contingent",
+   "name": "Expeditionary Force",
    "level": 80,
    "from": "อัปจากแรงค์ III",
    "crystal": "Crystal of Blue Light",
@@ -75,8 +75,8 @@
    "rank": "II",
    "role": "สายตีระยะประชิด",
    "pieces": [
-    "Contingent Mail",
-    "Contingent Cloak",
+    "Expeditionary Force Chain Mail",
+    "Expeditionary Force Cloak",
     "Contingent Greaves",
     "Contingent Ring"
    ]
@@ -85,8 +85,8 @@
    "rank": "II",
    "role": "สายว่องไว ธนู/มีด",
    "pieces": [
-    "Contingent Cloth",
-    "Contingent Manteau",
+    "Expeditionary Force Cloth Armor",
+    "Expeditionary Force Scout Cloak",
     "Contingent Boots",
     "Contingent Glove"
    ]

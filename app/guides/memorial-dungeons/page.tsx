@@ -76,8 +76,9 @@ const { dungeons } = file as unknown as { dungeons: Dungeon[] };
 
 // Not open on Global yet (owner, 30 Sep 2026: say "not open", no month --
 // the only dates come from one fan guide and would read as a promise).
-// Ant Hell 1F opened with the 12 Nov 2026 patch.
-const NOT_OPEN = new Set(['Izlude 2F', 'Sunken Ship']);
+// Ant Hell 1F opened with the 12 Nov 2026 patch, Izlude 2F with the 24 Dec one
+// (Update Notice 238 calls it Undersea Dungeon 2F).
+const NOT_OPEN = new Set(['Sunken Ship']);
 
 // How to get in and what to do, per dungeon. Rewritten from the French
 // guide, not quoted.
@@ -114,7 +115,8 @@ const DETAILS: Record<string, { entry: string; navi?: string; steps: string[]; w
     warn: 'บอสตัวเดียวแต่ HP กว่า 2 ล้าน เตรียมของให้พอ',
   },
   'Izlude 2F': {
-    entry: 'ทางเข้าเดียวกับ Ant Hell 1F คุยกับ NPC แล้วคุยกับรอยแยกมิติ',
+    entry: 'ทางเข้าเดียวกับ Ant Hell 1F คุยกับ Dimensional Transporter แล้วเลือก [80] Enter Izlude 2F (ประกาศทางการ 24 ธ.ค. เรียก Undersea Dungeon 2F)',
+    navi: 'prt_fild06 39/196',
     steps: ['เดินเคลียร์มอนทีละกลุ่ม', 'สู้บอส Deepsea Coelacanth'],
     warn: 'ยิ่งฆ่ามอนไปมาก ตัวที่เหลือยิ่งแข็งขึ้น อย่าดึงมอนกระจาย · บอส DEF กับ MDEF สูงเท่ากัน ใช้ทั้งตีกายภาพและเวทจะจบเร็วกว่า',
   },

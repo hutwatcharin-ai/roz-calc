@@ -148,7 +148,7 @@ export default function Patch20261210() {
         </p>
         <ul className="evtiles">
           <li><a href="#lutie"><img src={MON(1265)} alt="" width={40} /><span>Lutie · Toy Factory</span><small>เมือง ทุ่ง ดันเจี้ยนใหม่</small></a></li>
-          <li><a href="#card-exchange"><span className="p1210-glyph">🃏</span><span>Card Exchange Event</span><small>Comodo · ถึง 24 ธ.ค.</small></a></li>
+          <li><a href="#card-exchange"><span className="p1210-glyph">🃏</span><span>Card Exchange Event</span><small>จบแล้ว 24 ธ.ค.</small></a></li>
           <li><a href="#advent"><span className="p1210-glyph">🎁</span><span>9 Days Advent Calendar</span><small>โค้ดวันละอัน 16–24 ธ.ค.</small></a></li>
           <li><a href="#maint"><span className="p1210-glyph">⏱</span><span>ปิดปรับปรุง · อีเวนต์ที่จบ</span><small>A Hard Choice · Bug Extermination</small></a></li>
         </ul>
@@ -207,9 +207,10 @@ export default function Patch20261210() {
 
       {/* ---------------- Card Exchange ---------------- */}
       <section id="card-exchange" className="evsec evsec--yellow">
-        <p className="evsec__tag">EVENT</p>
+        <p className="evsec__tag">EVENT · จบแล้ว</p>
         <h2 className="evsec__title">Card Exchange Event</h2>
         <p className="evsec__lead">
+          <span className="tag tag--unknown">จบแล้ว</span>{' '}
           เอาการ์ดที่เหลือไปแลกของสุ่ม เช่น Card Album, คอสตูม และการ์ด MVP · <b>10 ธ.ค. ถึงก่อนปิดปรับปรุง 24 ธ.ค. 2569</b> (ตามประกาศเป็นเวลา UTC)
         </p>
         <div className="evnpcs">
@@ -276,7 +277,7 @@ export default function Patch20261210() {
         </ul>
         <div className="evnote">
           <b>ข้อควรรู้:</b> การ์ดที่ส่งแล้วหายไป · เลือกของรางวัลเองไม่ได้ · คอสตูมที่ได้เป็นแบบ Bound เก็บคลังได้ แต่เทรด ทิ้ง ใส่รถเข็น หรือขาย NPC ไม่ได้ ·
-          ประกาศไม่บอกอัตราการสุ่ม · แลกให้เสร็จก่อนปิดปรับปรุง 24 ธ.ค.
+          ประกาศไม่บอกอัตราการสุ่ม
         </div>
         <p className="muted" style={{ fontSize: 13.5 }}>
           คนละตู้กับ Card Exchange Machine ของ <Link href="/news/patch-2026-12-03#white-festa">White Festa</Link> ที่ Aldebaran ซึ่งยังเล่นได้ถึง 7 ม.ค.
@@ -294,7 +295,6 @@ export default function Patch20261210() {
         <p className="muted" style={{ fontSize: 13.5 }}>
           โค้ดที่ออกแล้วรวมไว้ใน <Link href="/guides/codes#advent">หน้าโค้ด</Link>
         </p>
-        <Pending>ของในแต่ละโค้ด ยังไม่ประกาศ</Pending>
       </section>
 
       {/* ---------------- Maintenance ---------------- */}
@@ -326,8 +326,8 @@ export default function Patch20261210() {
         <Link href="/news/patch-2026-12-03" className="pevents">
           <span className="pevents__tag">ถึง 7 ม.ค.</span>
           <span className="pevents__body">
-            <strong>White Festa · Snowy Gifts · Find the Santa</strong>
-            <small>เควสหิมะที่ Aldebaran ถึง 7 ม.ค. · รับถุงของขวัญ Ribello ถึง 25 ธ.ค. · หา Santa เสาร์อาทิตย์ถึง 28 ธ.ค.</small>
+            <strong>White Festa · Find the Santa</strong>
+            <small>เควสหิมะที่ Aldebaran ถึง 7 ม.ค. · หา Santa เสาร์อาทิตย์ถึง 28 ธ.ค.</small>
           </span>
           <span className="pevents__go" aria-hidden="true">▶</span>
         </Link>

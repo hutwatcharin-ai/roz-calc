@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { memorialGear, LEVEL_CAP } from './memorial-gear';
+import { joinConditions, memorialGear, LEVEL_CAP } from './memorial-gear';
 
 // data/memorial-gear.json is generated from a mirrored guide by
 // scripts/build-memorial-gear.mjs. The page built on it makes claims a player
@@ -73,5 +73,17 @@ describe('enchant outcomes', () => {
     const armourGaps = outcomes.filter((o) => o.armor === null);
     expect(armourGaps.length).toBeGreaterThan(0);
     expect(outcomes.every((o) => o.armor !== 0 && o.garment !== 0 && o.shoes !== 0)).toBe(true);
+  });
+});
+
+describe('wrapped conditions', () => {
+  it('puts a set condition the client wraps back on one line', () => {
+    expect(joinConditions(['เมื่ออัปเกรดถึงขั้น 5,', 'DEF +15', 'เมื่อสวมใส่ร่วมกับ', 'Force Cloak', 'Force Greaves', 'และ Force Ring,', 'ATK +25'])).toEqual([
+      'เมื่ออัปเกรดถึงขั้น 5', 'DEF +15', 'เมื่อสวมใส่ร่วมกับ Force Cloak, Force Greaves และ Force Ring', 'ATK +25',
+    ]);
+  });
+  it('leaves a condition without a closing comma alone', () => {
+    const lines = ['เมื่ออัปเกรดถึงขั้น 5 ขึ้นไป', 'DEF +15'];
+    expect(joinConditions(lines)).toEqual(lines);
   });
 });

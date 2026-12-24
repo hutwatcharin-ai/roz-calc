@@ -112,9 +112,9 @@ export default async function HomePage({
           <Link href="/guides/faq" className="homehero__faq">เล่นใหม่? เริ่มที่คำถามที่ถามบ่อย →</Link>
         </p>
         {xmasBanner && (
-          <Link href="/news/patch-2026-12-03" className="xbanner">
+          <Link href="/news/patch-2026-12-24" className="xbanner">
             <span className="xbanner__tag">❄ XMAS</span>
-            <span>แพทช์คริสต์มาส: White Festa · Snowy Gifts รับของทุกวัน · Find the Santa ทุกเสาร์อาทิตย์</span>
+            <span>อีเวนต์คริสต์มาส: Let It Snow 25 ธ.ค. วันเดียว · Reset Cat รีเซ็ตฟรี · Year End Rush แจกคอสตูม</span>
             <b aria-hidden="true">▶</b>
           </Link>
         )}

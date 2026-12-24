@@ -57,10 +57,19 @@ const SET_ROLES = [
   { table: 11, rank: 'I', role: 'สายเวทเน้นอึด' },
 ];
 
+// The guide pairs the two rank II garments the wrong way round. The 24 Dec 2026
+// client's own set text (items 15223, 15224) puts the Cloak (20870) with the
+// Chain Mail and the Scout Cloak (20871) with the Cloth Armor.
+const GAME_PIECE = {
+  'Contingent Mail': 'Expeditionary Force Chain Mail',
+  'Contingent Cloak': 'Expeditionary Force Cloak',
+  'Contingent Cloth': 'Expeditionary Force Cloth Armor',
+  'Contingent Manteau': 'Expeditionary Force Scout Cloak',
+};
 const sets = SET_ROLES.map(({ table, rank, role }) => ({
   rank,
   role,
-  pieces: gear[table].rows.slice(1).map((row) => englishName(row[0])),
+  pieces: gear[table].rows.slice(1).map((row) => GAME_PIECE[englishName(row[0])] ?? englishName(row[0])),
 }));
 
 // Rank IV is the one the level cap actually allows today. The `level` is the
@@ -68,7 +77,7 @@ const sets = SET_ROLES.map(({ table, rank, role }) => ({
 const ranks = [
   { rank: 'IV', name: 'Subjugation', level: 60, from: 'หีบในดันเจี้ยนความทรงจำโหมดปกติ', crystal: null, crystalAmount: 0 },
   { rank: 'III', name: 'Expedition', level: 70, from: 'อัปจากแรงค์ IV', crystal: 'Faintly Glowing Crystal', crystalAmount: 50 },
-  { rank: 'II', name: 'Contingent', level: 80, from: 'อัปจากแรงค์ III', crystal: 'Crystal of Blue Light', crystalAmount: 50 },
+  { rank: 'II', name: 'Expeditionary Force', level: 80, from: 'อัปจากแรงค์ III', crystal: 'Crystal of Blue Light', crystalAmount: 50 },
   { rank: 'I', name: 'Conqueror', level: 90, from: 'อัปจากแรงค์ II', crystal: null, crystalAmount: 50 },
 ];
 

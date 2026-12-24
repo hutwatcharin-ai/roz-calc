@@ -21,13 +21,21 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(__file__))
 import lub  # noqa: E402
+from grf_snapshots import weekly_roots  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SYSTEM = r'D:\Data grf roz\data_grf_extracted\System'
-ICONS = r'D:\Data grf roz\data_grf_extracted\files\data\texture\유저인터페이스\item'
+# The installed game's own table (24 Dec 2026: it gave the level 80 memorial
+# gear resource names the 22 Sep copy lacked), icons from the newest snapshot
+# that has them, else the 22 Sep extract. --icons <dir> adds a folder read
+# straight from data.grf with tools/grf-extract.mjs.
+SYSTEM = r'D:\RagnarokZero\System'
+ICONS = [*(f'{root}/texture/유저인터페이스/item' for root in weekly_roots()),
+         r'D:\Data grf roz\data_grf_extracted\files\data\texture\유저인터페이스\item']
 OUT = os.path.join(ROOT, 'public', 'images', 'items')
 LIST = os.path.join(ROOT, 'data', 'raw', 'client-icons.json')
 APPLY = '--apply' in sys.argv
+if '--icons' in sys.argv:
+    ICONS.append(sys.argv[sys.argv.index('--icons') + 1])
 
 
 def env():
@@ -64,20 +72,26 @@ def resource_names():
     for k, v in L.globals().tbl_data.items():
         raw = v[b'identifiedResourceName']
         if isinstance(raw, bytes):
-            names[int(k)] = raw.decode('cp949', 'replace')
+            # The live client writes these in UTF-8; the 22 Sep copy was CP949.
+            try:
+                names[int(k)] = raw.decode('utf-8')
+            except UnicodeDecodeError:
+                names[int(k)] = raw.decode('cp949', 'replace')
     return names
 
 
 def main():
     names = resource_names()
-    on_disk = {f[:-4].lower(): f for f in os.listdir(ICONS) if f.lower().endswith('.bmp')}
+    on_disk = {}
+    for folder in reversed([d for d in ICONS if os.path.isdir(d)]):  # newest last, so it wins
+        on_disk.update({f[:-4].lower(): os.path.join(folder, f) for f in os.listdir(folder) if f.lower().endswith('.bmp')})
     made = []
     for item_id in items_without_icon():
         name = names.get(item_id)
         file = on_disk.get(name.lower()) if name else None
         if not file:
             continue
-        image = Image.open(os.path.join(ICONS, file)).convert('RGBA')
+        image = Image.open(file).convert('RGBA')
         px = image.load()
         for y in range(image.height):
             for x in range(image.width):

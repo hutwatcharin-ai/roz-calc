@@ -85,7 +85,7 @@ const num = (n: number) => n.toLocaleString('en-US');
 // Only items with a use the site already documents get a line.
 const REWARD_USE: Record<string, React.ReactNode> = {
   'Faintly Glowing Crystal': <>อัปชุด Subjugation เป็น Expedition ชิ้นละ 50 ก้อน · <a href="#upgrade">ดูข้างล่าง</a></>,
-  'Crystal of Blue Light': <>เก็บไว้อัปแรงค์ II (Contingent, Lv 80) ชิ้นละ 50 ก้อน · ยังไม่เปิด</>,
+  'Crystal of Blue Light': <>เก็บไว้อัปแรงค์ II (Expeditionary Force, Lv 80) ชิ้นละ 50 ก้อน · อุปกรณ์ Lv 80 เข้าเกมแล้ว 24 ธ.ค.</>,
   'Jellopy Fragment Box': <>เศษ Jellopy ไว้รวมเป็น <Link href="/guides/memorial-gear#stones">Zelstone</Link> ที่ใช้ตอนอัปชุด</>,
   'Red Oath Ring': <><Link href="/guides/memorial-gear#accessories">เครื่องประดับดันความทรงจำ</Link></>,
 };

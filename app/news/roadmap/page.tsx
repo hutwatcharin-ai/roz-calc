@@ -32,7 +32,7 @@ const PATH = '/news/roadmap';
 // roadmap source's "read" date -- those are cited inline in the body, this
 // is dateModified for the page as a whole. Bump the day this file's content
 // next changes (new LANDED entry, new DONE_MONTHS, etc).
-const PUBLISHED = '2026-12-03';
+const PUBLISHED = '2026-12-24';
 
 export const metadata: Metadata = {
   title: 'ไทม์ไลน์อัปเดต Ragnarok Zero Global — มาแล้วอะไร กำลังจะมาอะไร',
@@ -45,6 +45,18 @@ const PLAN = roadmap.plan as Plan[];
 
 // Our own patch pages: the half of this page that is not somebody's plan.
 const LANDED = [
+  {
+    href: '/news/patch-2026-12-24',
+    when: '24 ธ.ค. 2569',
+    title: 'MVP Hatii, Stormy Knight และ Memorial Dungeon Undersea 2F',
+    body: 'MVP ใหม่ 2 ตัวที่ Lutie Field และ Toy Factory · ดัน Lv 80 พร้อมอุปกรณ์ Memorial Lv 80 · แพ็กยาและ Gemstone ลงกล่อง · อีเวนต์คริสต์มาส, Year End Rush, Reset Cat',
+  },
+  {
+    href: '/news/patch-2026-12-10',
+    when: '10 ธ.ค. 2569',
+    title: 'Lutie เมืองหิมะ, Lutie Field, Toy Factory',
+    body: 'เมืองและดันใหม่ มาก่อนแผนเดิมที่วางไว้ ม.ค. 2570 · Card Exchange Event ที่ Comodo · โค้ด Advent 9 วัน',
+  },
   {
     href: '/news/patch-2026-12-03',
     when: '3 ธ.ค. 2569',

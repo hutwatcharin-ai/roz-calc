@@ -72,6 +72,11 @@ const FIXES = [
   [1169, 'Skel Worker', 'Skeleton Worker'],
   [1499, 'Wootan Fighter', 'Utan Fighter'],
   [1498, 'Wootan Shooter', 'Utan Shooter'],
+
+  // 24 Dec 2026: the two Lutie MVP raids. Update Notice 238 and the patched
+  // client (raid quests 1110022 / 1110024, reward boxes) use these names.
+  [1251, 'Knight Of Windstorm', 'Stormy Knight'],
+  [1252, 'Garm', 'Hatii'],
 ];
 
 async function main() {

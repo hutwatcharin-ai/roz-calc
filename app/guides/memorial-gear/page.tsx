@@ -33,7 +33,7 @@ export const revalidate = 86400;
 export const metadata: Metadata = {
   title: 'ชุดดันเจี้ยนความทรงจำ Ragnarok Zero — 4 แรงค์ อัปเกรด และวัตถุดิบ',
   description:
-    'ชุด Subjugation → Expedition → Contingent → Conqueror ใน Ragnarok Zero Global ครบทุกชิ้น บอกค่าจากในเกม ชิ้นไหนอัปเป็นชิ้นไหน ใช้คริสตัลกี่ก้อน และใส่คู่กับอะไร',
+    'ชุด Subjugation → Expedition → Expeditionary Force → Conqueror ใน Ragnarok Zero Global ครบทุกชิ้น บอกค่าจากในเกม ชิ้นไหนอัปเป็นชิ้นไหน ใช้คริสตัลกี่ก้อน และใส่คู่กับอะไร',
 };
 
 /** A piece as a card: sprite, name, level, and the game's own text line by
@@ -127,7 +127,7 @@ export default async function MemorialGearPage() {
           item text (lib/memorial-gear thaiEffect), English only where the
           client has no Thai line for that piece. */}
       <p className="muted" style={{ fontSize: 13, marginTop: 0 }}>
-        ผลในการ์ดแต่ละชิ้น แรงค์ IV และ III คือข้อความภาษาไทยบนไอเทมในไคลเอนต์เกม · แรงค์ II และ I ยังไม่ลงเซิร์ฟ ไคลเอนต์ยังไม่มีภาษาไทย เว็บนี้แปลเองจากข้อความภาษาอังกฤษ
+        ผลในการ์ดแต่ละชิ้น แรงค์ IV และ III คือข้อความภาษาไทยบนไอเทมในไคลเอนต์เกม · แรงค์ II เปิดแล้ว 24 ธ.ค. ส่วนแรงค์ I ยังไม่เปิด ทั้งสองแรงค์ข้อความไทยเป็นของเว็บแปลเองจากข้อความภาษาอังกฤษ
       </p>
 
       <section id="ladder" className="card card--cyan" style={{ scrollMarginTop: 90 }}>
@@ -173,7 +173,7 @@ export default async function MemorialGearPage() {
                 <Link href="/database/maps/orcsdun01">ถ้ำออร์ค Geffen</Link>
               </>
             ) : (
-              <>อัปจากแรงค์ก่อนหน้าตามสายอัปเกรดข้างบน · เลเวลถึงแล้วตั้งแต่เพดานขึ้นเป็น {LEVEL_CAP}</>
+              <>อัปจากแรงค์ก่อนหน้าตามสายอัปเกรดข้างบน · ใส่ได้ตั้งแต่เลเวล {r.level}</>
             )}
           </p>
           {r.sets.map((s) => (
@@ -389,7 +389,7 @@ export default async function MemorialGearPage() {
         ส่วนสายอัปเกรดและวัตถุดิบมาจากไกด์ภาษาฝรั่งเศส roz-global.info (อ่าน 8 ก.ย. 2026)
         ซึ่งเป็นข้อมูลที่ไคลเอนต์ไม่ได้บอก ตรวจแล้วว่าชื่อชิ้นทั้ง {pieceCount} ชิ้นตรงกับฐานข้อมูลเรา และตัวเลข HP/SP/DEF/FLEE ตรงกับในเกมทุกชิ้น ·
         แรงค์ III เพิ่งอัปได้หลัง Ant Hell เปิด 12 พ.ย. สูตรอัป (คริสตัล ×50 + Zelstone) ยังไม่ได้เช็กในเกม ·
-        <strong>แรงค์ II และ I ยังไม่ลงเซิร์ฟ</strong> ถ้าตัวเลขในเกมไม่ตรง บอกได้เลย
+        <strong>แรงค์ II เข้าเกม 24 ธ.ค. สูตรอัปยังไม่ได้เช็กในเกม แรงค์ I ยังไม่เปิด</strong> ถ้าตัวเลขในเกมไม่ตรง บอกได้เลย
       </Caveat>
 
       <p className="muted" style={{ marginTop: 16 }}>
