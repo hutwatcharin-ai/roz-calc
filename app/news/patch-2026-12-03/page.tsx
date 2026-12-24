@@ -232,7 +232,7 @@ export default function Events202612() {
           <li><a href="#snowy"><img src={`${IMG}/ribello.png`} alt="" width={30} /><span>Snowy Gifts</span><small>จบแล้ว 24 ธ.ค.</small></a></li>
           <li><a href="#santa"><img src={`${IMG}/santa.png`} alt="" width={36} /><span>Find the Santa</span><small>เสาร์+อาทิตย์ 4 รอบ · ถึง 28 ธ.ค.</small></a></li>
           <li><a href="#white-festa"><img src={`${IMG}/sparkle.png`} alt="" width={36} /><span>White Festa</span><small>เควสที่ Aldebaran · ถึง 7 ม.ค.</small></a></li>
-          <li><a href="#xmas-costumes"><img src={ico(19697)} alt="" width={30} /><span>คอสตูมคริสต์มาส</span><small>KP Shop 3–10 ธ.ค.</small></a></li>
+          <li><a href="#xmas-costumes"><img src={ico(19697)} alt="" width={30} /><span>คอสตูมคริสต์มาส</span><small>KP Shop กลับมาขายถึง 31 ธ.ค.</small></a></li>
           <li><a href="#maint"><span style={{ gridRow: '1 / 3', justifySelf: 'center', fontSize: 28 }}>⏱</span><span>ปิดปรับปรุง</span><small>เริ่ม 08:00 น. · KP ลด 10% รอบ 2 จบ</small></a></li>
         </ul>
         <p className="muted evhero__src">
@@ -502,11 +502,11 @@ export default function Events202612() {
 
       {/* ---------------- Kafra Shop ---------------- */}
       <section id="xmas-costumes" className="evsec evsec--pink">
-        <p className="evsec__tag">KP SHOP · 3–10 ธ.ค.</p>
+        <p className="evsec__tag">KP SHOP · 3–10 ธ.ค. · กลับมาขายถึง 31 ธ.ค.</p>
         <h2 className="evsec__title">คอสตูมคริสต์มาส</h2>
         <div className="card">
           <p style={{ margin: 0, lineHeight: 1.65 }}>
-            ขาย <b>3 – 10 ธ.ค.</b> (UTC) สัปดาห์เดียว · ใหม่ 4 ชิ้น กับของเก่ากลับมาอีก 4 ชิ้น:
+            รอบแรก <b>3 – 10 ธ.ค.</b> (UTC) · รอบสอง <b>24 – 31 ธ.ค.</b> · ใหม่ 4 ชิ้น กับของเก่ากลับมาอีก 4 ชิ้น:
           </p>
           <ul className="ev12-cos">
             {XMAS_COSTUMES.map((c) => {
@@ -539,7 +539,7 @@ export default function Events202612() {
             กับ <Link href="/database/items/201300" className="ev12-inl"><img src={ico(201300)} alt="" width={24} height={24} loading="lazy" />Special Christmas Costume Box</Link> (Rudolph Santa Hat, Winter Night Bells, Consecrate Fides Aureola, Happy Balloon)
           </p>
           <p className="muted" style={{ marginTop: 8, fontSize: 13.5 }}>
-            ประกาศไม่บอกราคา · ประกาศ SEA เขียนหัวรายการว่า &ldquo;Cosmic Scroll Contents&rdquo; แต่เป็นรายการของ Christmas Scroll
+            ใบละ 350 KP · กล่อง 10 ใบ 3,500 KP · เกมไม่บอกอัตราสุ่ม · ประกาศ SEA เขียนหัวรายการว่า &ldquo;Cosmic Scroll Contents&rdquo; แต่เป็นรายการของ Christmas Scroll
           </p>
         </div>
       </section>

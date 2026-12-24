@@ -15,8 +15,9 @@
 // From the patched client (snapshot 24 Dec 2026), marked <FromFile /> where a
 // reader sees it: NPC pictures, item ids, the hunt before the choice and the
 // 20 Footskins (quests 1300046, 1300051), reward box contents (106110-106114),
-// the Wonder Scroll pool (packageitem.lub; its odds are all 0 there) and the
-// potion/gemstone pack sizes. UTC is converted to Thai (+7).
+// the potion/gemstone pack sizes. UTC is converted to Thai (+7).
+// Wonder Scroll prices, sale end and contents: owner's in-game screenshots, 24
+// Dec 2026. The game shows no odds.
 import '../patch-2026-10-01/page.css';
 import '../events-2026-10/page.css';
 import '../patch-2026-10-29/page.css';
@@ -231,15 +232,23 @@ const WONDER: Costume[] = [
   { name: 'Costume Charm of Mystic Frozen', id: 420103, ext: 'gif', slot: 'หมวกล่าง', tag: 'Special' },
 ];
 
-// What else a Wonder Scroll can give (packageitem.lub, item 108942).
+// The scroll boxes in the Kafra Shop, as the shop shows them.
+const SCROLL_BOXES: { name: string; id: number; kp: string; note: string }[] = [
+  { name: 'Wonder Scroll Box', id: 201309, kp: '350', note: 'ได้ 1 ใบ · ขายถึง 7 ม.ค.' },
+  { name: '10 Wonder Scroll Box', id: 201310, kp: '3,500', note: 'ได้ 10 ใบ · ขายถึง 7 ม.ค.' },
+  { name: 'Christmas Scroll Box', id: 201298, kp: '350', note: 'ได้ 1 ใบ · ขายถึง 31 ธ.ค.' },
+  { name: '10 Christmas Scroll Box', id: 201299, kp: '3,500', note: 'ได้ 10 ใบ · ขายถึง 31 ธ.ค.' },
+];
+
+// What else a Wonder Scroll can give, from its in-game contents list.
 const WONDER_REST: Mat[] = [
   { name: 'Mileage Ticket', id: 25901, ext: 'png' },
   { name: '100 Giant Fly Wing Box', id: 107754, ext: 'png' },
   { name: 'Special Buff Select Box', id: 108083, ext: 'png' },
   { name: 'Token of Siegfried', id: 25310, ext: 'gif' },
   { name: 'Life Insurance', id: 23613, ext: 'gif' },
-  { name: 'Small Healing Potion', id: 22817, ext: 'gif' },
-  { name: 'Small Mana Potion', id: 100005, ext: 'gif' },
+  { name: 'Small Healing Potion', id: 22817, ext: 'gif', qty: '×3' },
+  { name: 'Small Mana Potion', id: 100005, ext: 'gif', qty: '×2' },
 ];
 
 // One of these per box. Standard / Deluxe, the same list for both MVPs.
@@ -267,10 +276,6 @@ const GEM_POUCHES: Mat[] = [
 
 function Over({ end, now }: { end: string; now: number }) {
   return now >= Date.parse(end) ? <><span className="tag tag--unknown">จบแล้ว</span>{' '}</> : null;
-}
-
-function Pending({ children }: { children: React.ReactNode }) {
-  return <p className="p1210-wait"><span className="p1210-wait__tag">รอข้อมูล</span> {children}</p>;
 }
 
 export default function Patch20261224() {
@@ -575,10 +580,21 @@ export default function Patch20261224() {
           24 ธ.ค. – 7 ม.ค. 2570 (UTC) · เซิร์ฟ SEA (Odin, Loki) เป็น <b>Wonder Scroll แบบสุ่ม</b> ไม่การันตีว่าจะได้คอสตูม ·
           เซิร์ฟ EU (Skadi) เป็นกล่องที่เลือกคอสตูมได้ 1 ชิ้น
         </p>
+        <div className="evshop">
+          {SCROLL_BOXES.map((b) => (
+            <div key={b.id}>
+              <Link href={`/database/items/${b.id}`}><img src={`/images/items/${b.id}.png`} alt="" width={24} height={24} loading="lazy" /> <b>{b.name}</b></Link> · {b.kp} KP
+              <p>{b.note}</p>
+            </div>
+          ))}
+        </div>
+        <p className="evsmall">
+          ราคาจากร้านในเกม · ซื้อกล่อง 10 ใบราคาต่อใบเท่าเดิม · <Link href="/news/patch-2026-12-03#xmas-costumes">Christmas Scroll มีคอสตูมอะไรบ้าง</Link>
+        </p>
         <Costumes items={WONDER} />
-        <p className="evsmall">ป้ายบนรูปคือกล่องที่เลือกได้ใน EU · ของอย่างอื่นที่ออกจาก <Link href="/database/items/108942">Wonder Scroll</Link> <FromFile /></p>
+        <p className="evsmall">ป้ายบนรูปคือกล่องที่เลือกได้ใน EU · <Link href="/database/items/108942">Wonder Scroll</Link> 1 ใบสุ่มได้คอสตูมข้างบน หรือของพวกนี้</p>
         <Mats items={WONDER_REST} />
-        <Pending>ราคาและอัตราสุ่มของ Wonder Scroll ประกาศและไฟล์เกมไม่ได้บอก</Pending>
+        <p className="evnote">เกมไม่บอกอัตราสุ่มของแต่ละชิ้น</p>
       </section>
 
       {/* ---------------- Maintenance ---------------- */}

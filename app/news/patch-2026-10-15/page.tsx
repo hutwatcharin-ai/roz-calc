@@ -339,7 +339,7 @@ export default async function Patch20261015Page() {
           ))}
         </ul>
         <p className="muted" style={{ marginTop: 12, fontSize: 13.5 }}>
-          ภาพจากไฟล์ในเกม ใส่บนตัว Novice · คอสตูมที่ขยับได้จะขยับในภาพ · ยังไม่รู้: ราคา Shadow Scroll Box และโอกาสได้กล่อง Special/Premium
+          ภาพจากไฟล์ในเกม ใส่บนตัว Novice · คอสตูมที่ขยับได้จะขยับในภาพ · Shadow Scroll ใบละ 350 KP · กล่อง 10 ใบ 3,500 KP · เกมไม่บอกอัตราสุ่ม
         </p>
       </section>
 

@@ -404,7 +404,7 @@ export default function Patch20261126() {
             <b> เซิร์ฟ EU</b>: ขายเป็นกล่องเลือกเอง Premium (3 ชิ้นแรก) กับ Special (Blazing Sun, Gravekeeper Blinker)
           </p>
           <p className="muted" style={{ marginTop: 8, fontSize: 13.5 }}>
-            ประกาศไม่บอกราคา · กล่อง Special ของ EU ประกาศเขียนว่า &ldquo;Burning Sun&rdquo; แต่รายการคอสตูมเขียน Blazing Sun
+            Cosmic Scroll ใบละ 350 KP · กล่อง 10 ใบ 3,500 KP · เกมไม่บอกอัตราสุ่ม · กล่อง Special ของ EU ประกาศเขียนว่า &ldquo;Burning Sun&rdquo; แต่รายการคอสตูมเขียน Blazing Sun
           </p>
         </div>
       </section>

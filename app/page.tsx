@@ -17,6 +17,7 @@ import HomeTools from '@/components/HomeTools';
 import { splitNews } from '@/lib/news';
 import { getFarmingRows } from '@/lib/home-farm';
 import { isXmasSeason } from '@/lib/season';
+import { eventBanner } from '@/lib/event-banner';
 
 
 export const metadata = {
@@ -62,9 +63,7 @@ export default async function HomePage({
   ReactDOM.preload('/images/arcade/monsters.webp', { as: 'image' });
 
   const xmas = isXmasSeason(Date.now());
-  // The banner names this year's events, so it ends with them (Find the
-  // Santa's last weekend); next year's season needs a new link.
-  const xmasBanner = xmas && Date.now() < Date.parse('2026-12-28T07:00:00+07:00');
+  const banner = eventBanner(Date.now());
 
   return (
     <main className={xmas ? 'shell home--xmas' : 'shell'} style={{ paddingBlock: 32 }}>
@@ -111,10 +110,10 @@ export default async function HomePage({
         <p style={{ marginTop: 6 }}>
           <Link href="/guides/faq" className="homehero__faq">เล่นใหม่? เริ่มที่คำถามที่ถามบ่อย →</Link>
         </p>
-        {xmasBanner && (
-          <Link href="/news/patch-2026-12-24" className="xbanner">
-            <span className="xbanner__tag">❄ XMAS</span>
-            <span>อีเวนต์คริสต์มาส: Let It Snow 25 ธ.ค. วันเดียว · Reset Cat รีเซ็ตฟรี · Year End Rush แจกคอสตูม</span>
+        {banner && (
+          <Link href={banner.href} className="xbanner">
+            <span className="xbanner__tag">{banner.tag}</span>
+            <span>{banner.text}</span>
             <b aria-hidden="true">▶</b>
           </Link>
         )}
