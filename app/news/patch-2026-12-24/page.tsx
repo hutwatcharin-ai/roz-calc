@@ -82,6 +82,12 @@ function FromFile() {
   return <span className="x24-file">จากไฟล์เกม ยังไม่ได้เช็กในเกม</span>;
 }
 
+/** The quest window's own text (OngoingQuestInfoList; Thai, English and Korean
+ *  agree), which is what a player sees after taking the quest. */
+function FromQuest() {
+  return <span className="x24-file">ตามข้อความเควสในเกม</span>;
+}
+
 // fit: draw this id's try-on picture, for a costume with no item page yet.
 type Costume = { name: string; id?: number; fit?: number; icon?: string; ext?: 'png' | 'gif'; tag?: string; slot?: string };
 
@@ -207,7 +213,7 @@ const PATHS = [
     navi: '/navi xmas 131/153',
     task: 'ฆ่า Christmas Cookie 30 ตัว แล้วส่ง Winda',
     bring: { name: 'Well-Baked Cookie', id: 538, ext: 'gif', qty: '×10' } as Mat,
-    fromFile: false,
+    fromQuest: false,
     buff: 'Power of the Storm Knight',
     guard: 'ลดดาเมจธาตุลม 20%',
   },
@@ -221,7 +227,7 @@ const PATHS = [
     navi: '/navi xmas 125/138',
     task: 'ฆ่า Sasquatch 30 ตัว แล้วส่ง Wanda',
     bring: { name: "Bear's Footskin", id: 948, ext: 'gif', qty: '×20' } as Mat,
-    fromFile: true,
+    fromQuest: true,
     buff: "Hatii's Power",
     guard: 'ลดดาเมจธาตุน้ำ 20%',
   },
@@ -460,9 +466,9 @@ export default function Patch20261224() {
         </div>
         <ol className="evsteps" style={{ marginTop: 12 }}>
           <li>คุยกับ <b>Joanna</b> รับคำขอ</li>
-          <li>ล่า <Link href="/database/monsters/1246">Christmas Cookie</Link> 15 ตัว และ <Link href="/database/monsters/1243">Sasquatch</Link> 15 ตัว <FromFile /></li>
+          <li>ล่า <Link href="/database/monsters/1246">Christmas Cookie</Link> 15 ตัว และ <Link href="/database/monsters/1243">Sasquatch</Link> 15 ตัว <FromQuest /></li>
           <li>เลือก MVP ที่จะล่า 1 ตัว แล้วล่าให้สำเร็จ ได้ Elemental Converter 2 ชิ้น กับคอสตูมของสายนั้น</li>
-          <li>หาผู้ส่งสารที่โผล่มาใน Lutie ตามสายที่เลือก ทำเควสรายวันรับบัฟ 4 ชั่วโมง</li>
+          <li>หาผู้ส่งสารที่โผล่มาใน Lutie ตามสายที่เลือก ทำเควสรายวันรับบัฟ 4 ชั่วโมง · รีเซ็ต 11:00 น. ทุกวัน</li>
         </ol>
         <h3 className="evh">เลือกสายไหนดี</h3>
         <div className="ct-two">
@@ -484,7 +490,7 @@ export default function Patch20261224() {
                 <p><b>เควสรายวัน {p.quest}</b></p>
                 <p>{p.task}</p>
                 <Mats items={[p.bring]} />
-                {p.fromFile && <FromFile />}
+                {p.fromQuest && <FromQuest />}
               </div>
               <div className="evbuff" style={{ marginTop: 'auto' }}>
                 <p className="evbuff__hd"><span>BUFF 4 ชม.</span>{p.buff}</p>
