@@ -82,22 +82,25 @@ function FromFile() {
   return <span className="x24-file">จากไฟล์เกม ยังไม่ได้เช็กในเกม</span>;
 }
 
-type Costume = { name: string; id?: number; ext?: 'png' | 'gif'; tag?: string; slot?: string };
+// fit: draw this id's try-on picture, for a costume with no item page yet.
+type Costume = { name: string; id?: number; fit?: number; icon?: string; ext?: 'png' | 'gif'; tag?: string; slot?: string };
 
 /** Costumes on a Novice, from the pre-drawn sheets; the name links to the item. */
 function Costumes({ items }: { items: Costume[] }) {
   return (
     <ul className="x24-cos">
       {items.map((c) => {
+        const fit = c.id ?? c.fit;
         const body = (
           <>
             {c.tag && <span className="x24-cos__tag">{c.tag}</span>}
             <span className="x24-cos__stage">
-              {c.id && costumeFit(c.id)
-                ? <CostumeCell id={c.id} scale={2} box={150} />
+              {fit && costumeFit(fit)
+                ? <CostumeCell id={fit} scale={2} box={150} />
                 : <span className="x24-cos__none">ยังไม่มีภาพตอนใส่</span>}
             </span>
             <span className="x24-cos__name">
+              {c.icon && <img src={c.icon} alt="" width={24} height={24} loading="lazy" />}
               {c.ext && <img src={`/images/items/${c.id}.${c.ext}`} alt="" width={24} height={24} loading="lazy" />}
               {c.name.replace('Costume ', '')}
             </span>
@@ -154,7 +157,7 @@ const POUCH: Mat[] = [
 ];
 
 const RUSH_COSTUMES: Costume[] = [
-  { tag: 'ครบ 1 เป้า', name: 'Costume Flapping Angeling' },
+  { tag: 'ครบ 1 เป้า', name: 'Costume Flapping Angeling', fit: 31090, icon: '/images/events/2026-12-24/flapping-angeling.png' },
   { tag: 'ครบ 3 เป้า', name: 'Costume Elven Ears', id: 19551, ext: 'gif' },
   { tag: 'ครบ 5 เป้า', name: 'Costume Protect Cloth', id: 31625, ext: 'gif' },
   { tag: 'ครบ 10 เป้า', name: 'Costume Archangel Wing', id: 20765, ext: 'gif' },

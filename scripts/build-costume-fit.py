@@ -68,6 +68,11 @@ MAP = os.path.join(ROOT, 'data', 'costume-fit.json')
 
 DIRS = (0, 1, 4)  # front, three-quarter, back
 SEXES = ('남', '여')  # male, female
+# Costumes a notice gives out whose sprite is in the client while the item is
+# not yet in its item table: id -> headgear view. 31090 is Costume Flapping
+# Angeling (event 234, 24 Dec 2026; sprite 날고싶은엔젤링, id from rAthena's
+# C_Angeling_Wanna_Fly). Remove a row once the client lists the item.
+UNLISTED = {31090: 348}
 HEAD = 40  # head close-up cell, px at 1x
 
 L = lub.runtime()
@@ -82,6 +87,10 @@ acc_name = {int(k): lub.to_py(v) for k, v in g[b'AccNameTable'].items()}
 robe_name = {int(k): lub.to_py(v) for k, v in g[b'RobeNameTable'].items()}
 
 game = json.load(open(os.path.join(ROOT, 'data', 'game-items.json'), encoding='utf-8'))['items']
+for _id, _view in UNLISTED.items():
+    if str(_id) not in game:
+        class_num[_id] = _view
+        game[str(_id)] = {'name': f'unlisted {_id}', 'desc': ['Upper'], 'costume': True}
 
 
 @functools.lru_cache(maxsize=None)
