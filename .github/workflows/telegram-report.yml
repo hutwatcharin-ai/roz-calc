@@ -5,10 +5,12 @@ on:
   schedule:
     - cron: '0 7 * * *' # daily 14:00 Thailand: yesterday's visitors, once GA4 has filled the day in
     - cron: '15 2 * * 1' # Monday 09:15 Thailand: the week on Google Search
+    - cron: '0 10 * * 3' # Wednesday 17:00 Thailand, often hours late: patch tomorrow (silent without maintenance)
+    - cron: '0 0 * * 4' # Thursday 07:00 Thailand: patch today (same)
   workflow_dispatch:
     inputs:
       mode:
-        description: daily, weekly or uptime (uptime runs by hand only)
+        description: daily, weekly, patchday or uptime (uptime runs by hand only)
         required: true
         default: daily
 
@@ -22,6 +24,7 @@ jobs:
           sparse-checkout: |
             scripts/telegram-report.mjs
             lib/inbox-state.mjs
+            scripts/patch-plan.mjs
           sparse-checkout-cone-mode: false
       - uses: actions/checkout@v4 # Discord posts still to do, for the daily report
         with:
@@ -39,5 +42,6 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then mode="${{ github.event.inputs.mode }}"
           elif [ "${{ github.event.schedule }}" = "0 7 * * *" ]; then mode=daily
-          else mode=weekly; fi
+          elif [ "${{ github.event.schedule }}" = "15 2 * * 1" ]; then mode=weekly
+          else mode=patchday; fi
           node scripts/telegram-report.mjs "$mode"

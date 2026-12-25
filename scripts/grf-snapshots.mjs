@@ -15,7 +15,7 @@ export function weeklyRoots() {
   if (!fs.existsSync(WEEKLY)) return [];
   const dates = fs
     .readdirSync(WEEKLY)
-    .filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d))
+    .filter((d) => /^\d{4}-\d{2}-\d{2}(_\d{4})?$/.test(d))
     .sort()
     .reverse();
   return dates.flatMap((d) => ['added', 'changed'].map((p) => `${WEEKLY}/${d}/${p}/data`)).filter((p) => fs.existsSync(p));

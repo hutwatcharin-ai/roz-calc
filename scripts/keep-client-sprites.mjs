@@ -35,7 +35,7 @@ function wearables(root) {
   return out;
 }
 
-const latest = fs.readdirSync(WEEKLY).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && fs.existsSync(`${WEEKLY}/${d}/manifest.jsonl`)).sort().at(-1);
+const latest = fs.readdirSync(WEEKLY).filter((d) => /^\d{4}-\d{2}-\d{2}(_\d{4})?$/.test(d) && fs.existsSync(`${WEEKLY}/${d}/manifest.jsonl`)).sort().at(-1);
 if (!latest) throw new Error(`no snapshot with a manifest.jsonl under ${WEEKLY}`);
 const have = new Set([...weeklyRoots(), ...FALLBACK].flatMap((r) => [...wearables(r)]));
 const kept = wearables(KEPT);

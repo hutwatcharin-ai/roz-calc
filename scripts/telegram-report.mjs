@@ -9,6 +9,8 @@
 //   node scripts/telegram-report.mjs uptime   (by hand; the 15-minute schedule was
 //                                              dropped 19 Oct 2026) the home page and the farm data
 //                                              answer 200; a message only if not
+//   node scripts/telegram-report.mjs patchday Wed 17:00 and Thu 07:00: the owner's part of
+//                                              a patch; silent in a week without maintenance
 //   add --dry to print instead of sending
 //
 // Runs on GitHub Actions (.github/workflows/telegram-report.yml). Needs
@@ -20,6 +22,7 @@
 import { createSign } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { oldLine, openPosts } from '../lib/inbox-state.mjs';
+import { maintenance } from './patch-plan.mjs';
 
 const MODE = process.argv[2];
 const DRY = process.argv.includes('--dry');
@@ -268,6 +271,24 @@ async function uptime() {
   await send([`🚨 <b>rozerothai.com ตอบไม่ปกติ</b>`, ...bad.map(esc), '', 'เช็ก Coolify'].join('\n'));
 }
 
-const run = { daily, weekly, uptime }[MODE];
+// The backstop for the patch rounds Claude runs on the owner's computer
+// (docs/UPDATE-RUNBOOK.md): those stop when that window is closed, this does not.
+async function patchday() {
+  const file = `${process.env.INBOX || 'inbox'}/state.json`;
+  const m = maintenance(JSON.parse(readFileSync(file, 'utf8')).posts ?? [], Date.now());
+  if (!m) return console.log('no maintenance this week: nothing sent');
+  const wednesday = new Date(Date.now() + 7 * 3600e3).getUTCDay() === 3;
+  await send(
+    [
+      wednesday ? '🛠 <b>พรุ่งนี้มีแพทช์</b>' : '🛠 <b>วันนี้มีแพทช์</b>',
+      esc(m.title),
+      '',
+      'เปิดคอม หน้าต่าง Claude และ Chrome ทิ้งไว้ งานจะเริ่มเองตามเวลา',
+      'ถ้าปิดหน้าต่าง Claude ไปแล้ว เปิดใหม่แล้วพิมพ์ "ตั้งรอบแพทช์"',
+    ].join('\n'),
+  );
+}
+
+const run = { daily, weekly, uptime, patchday }[MODE];
 if (!run) throw new Error('usage: telegram-report.mjs daily|weekly|uptime [--dry]');
 await run();

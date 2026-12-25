@@ -20,6 +20,7 @@
     "verify": "npm run verify:elements && npm run verify:refine && npm run verify:tables",
     "indexnow": "tsx scripts/ping-indexnow.ts",
     "purge": "tsx --env-file=.env.local scripts/purge-cloudflare.ts",
+    "patch": "node --env-file=.env.local scripts/patch.mjs",
     "deploy": "node scripts/deploy.mjs"
   },
   "dependencies": {

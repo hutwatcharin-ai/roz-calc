@@ -31,7 +31,7 @@ def weekly_roots():
     """'<snapshot>/<added|changed>/data' folders, newest snapshot first, then KEPT."""
     if not os.path.isdir(WEEKLY):
         return []
-    dates = sorted((d for d in os.listdir(WEEKLY) if re.fullmatch(r'\d{4}-\d{2}-\d{2}', d)), reverse=True)
+    dates = sorted((d for d in os.listdir(WEEKLY) if re.fullmatch(r'\d{4}-\d{2}-\d{2}(_\d{4})?', d)), reverse=True)
     roots = []
     for d in dates:
         for part in ('added', 'changed'):
