@@ -72,6 +72,7 @@ notice 195 (18 พ.ย. ขอฟีดแบ็ก EXP Lv 2–70 ที่ล�
 - 11 ธ.ค.: monster_spawns.amount 745 แถว sync ตาม navi_mob 10 ธ.ค. (owner สั่ง) ยกเว้นหอนาฬิกา (c_tower*, alde_dun*) 25 แถว คงเลขเดิม · ค่าก่อนแก้ทั้งตารางอยู่ `D:\Data grf roz\backup-monster-spawns-2026-12-11.json` · ห้ามรัน scripts/import-spawn-amounts.ts ซ้ำ (จะทับด้วยเลข rozerodb)
 - 13 ธ.ค.: คืน monster_spawns.amount 24 แถวของ tow_d01/02/03 (_a/_b/_z = แชนแนลของหอนาฬิกา) เป็นค่าก่อน 11 ธ.ค. จากไฟล์สำรองเดียวกัน (owner สั่ง) · ข้อยกเว้นหอนาฬิกาต้องรวม tow_d* ด้วยเสมอ ไม่งั้นแมพแชนแนลไม่ยุบรวมกับ c_tower1-3
 
+- 25 ธ.ค.: เติม monster_spawns.amount ที่ว่าง 79 แถวจาก navi_mob 24 ธ.ค. (owner สั่ง) ไม่แตะหอนาฬิกา · สำรองก่อนแก้ `D:\Data grf roz\backup-monster-spawns-2026-12-25.json` · ยังว่าง 220 แถว: หอนาฬิกา 9, แมพยังไม่เปิด 100 (เติมเมื่อแมพเปิด), มอนอีเวนต์ 81, แมพ/ห้องบอสที่ไม่มีใน navi_mob 30
 - จำนวนมอนธรรมดาในหอนาฬิกา: คงเลข rozerodb ไว้ ไม่ใช้เลขจาก navi_mob ของไคลเอนต์ (ไคลเอนต์บอก High Orc ใต้ดิน B2 แค่ 1 ตัว แต่ owner เห็นในเกมว่าเยอะ, 30 ต.ค.) · navi_mob ช่องที่ 4 = จำนวน<<16 | id มอน
 - Galaring, Mutant Galaring, Squid Bomb ไม่ต้องใส่ DB (owner 30 ต.ค.)
 - อีเวนต์เช็กชื่อ 29 ต.ค.–25 พ.ย. ไม่ต้องทำหน้า (owner 30 ต.ค.)
