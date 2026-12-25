@@ -30,7 +30,7 @@ export const revalidate = 86400;
 
 const PATH = '/news/events-2026-11';
 const PUBLISHED = '2026-10-29T15:00:00+07:00';
-const MODIFIED = '2026-10-29T23:30:00+07:00';
+const MODIFIED = '2026-12-25T20:30:00+07:00';
 const ENDS = '2026-11-26T08:00:00+07:00';
 const IMG = '/images/events/2026-11';
 // Item icons: the 29 Oct imports are PNG; older items keep their GIF, and
@@ -162,7 +162,7 @@ export default function Events202611() {
         <ul className="evtiles">
           <li><a href="#gatchaman"><img src={`${IMG}/ken.png`} alt="" width={36} /><span>Gatchaman Collab</span><small>เควสที่ Morocc · แลกการ์ดและคอสตูม</small></a></li>
           <li><a href="#exp"><img src={ico(105671)} alt="" width={32} /><span>Black Friday EXP x2</span><small>ทุกเสาร์อาทิตย์ 5 รอบ</small></a></li>
-          <li><a href="#promotion"><img src={ico(108261)} alt="" width={32} /><span>Black Friday เติม KP</span><small>โบนัสเติม · ใช้ครบรับคอสตูม</small></a></li>
+          <li><a href="#promotion"><img src={ico(108261)} alt="" width={32} /><span>Black Friday เติม KP</span><small>จบแล้ว 4 ธ.ค.</small></a></li>
           <li><a href="#ghostly"><img src={ico(108434)} alt="" width={32} /><span>คอสตูมผี Ghostly</span><small>Kafra Shop ถึง 23 พ.ย.</small></a></li>
         </ul>
         <p className="muted evhero__src">
@@ -353,6 +353,7 @@ export default function Events202611() {
       <section id="promotion" className="evsec evsec--pink">
         <p className="evsec__tag">EVENT 03 · KAFRA SHOP</p>
         <h2 className="evsec__title">Black Friday Promotion: เติม KP และใช้ KP</h2>
+        <p className="evnote" style={{ marginTop: 0 }}><span className="tag tag--unknown">จบแล้ว</span> จบครบทั้ง 3 อย่างแล้ว · รางวัลใช้ KP ครบแจกทางเมลตอนปิดปรับปรุง 10 ธ.ค.</p>
         <p className="evsec__lead">สำหรับคนเติมเงิน มี 3 อย่างซ้อนกัน: ส่วนลด KP Shop 10% · โบนัสเติม KP สูงสุด 10% · ใช้ KP ครบตามขั้นได้กล่องรางวัล ขั้นสูงได้คอสตูม</p>
 
         <h3 className="evh">1. ส่วนลด KP Shop 10% ทั้งร้าน</h3>

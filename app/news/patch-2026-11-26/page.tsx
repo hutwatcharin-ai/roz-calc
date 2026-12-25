@@ -28,7 +28,7 @@ import { articleJsonLd, breadcrumbJsonLd } from '@/lib/jsonld';
 
 const PATH = '/news/patch-2026-11-26';
 const PUBLISHED = '2026-11-25T15:00:00+07:00';
-const MODIFIED = '2026-11-26T10:00:00+07:00';
+const MODIFIED = '2026-12-25T20:30:00+07:00';
 
 // The two new MVP Raids, by the game's monster id, with the /navi the Update
 // Notice gives for each.
@@ -182,7 +182,7 @@ const TOURISTS = ['109/200', '23/189', '64/92', '246/235', '182/47'];
 export const metadata: Metadata = {
   title: 'แพทช์ 26 พ.ย. 2569 Ragnarok Zero — MVP Raid Maya, Phreeoni, อีเวนต์ A Hard Choice, Bug Extermination',
   description:
-    'Ragnarok Zero Global แพทช์ 26 พฤศจิกายน 2569: MVP Raid ใหม่ Maya (/navi anthell02 175/190) และ Phreeoni (/navi moc_fild17 210/230), อีเวนต์ A Hard Choice ที่ Comodo เลือกช่วย Guard Ars หรือ Old Woman Enko แลกคอสตูม, Bug Extermination ที่ Ant Hell ได้คอสตูม Jasper Crest, KP Shop ลด 10% รอบ 2 ถึง 3 ธ.ค., คอสตูม Cosmic · อีเวนต์ถึง 10 ธ.ค.',
+    'Ragnarok Zero Global แพทช์ 26 พฤศจิกายน 2569: MVP Raid ใหม่ Maya (/navi anthell02 175/190) และ Phreeoni (/navi moc_fild17 210/230), อีเวนต์ A Hard Choice ที่ Comodo เลือกช่วย Guard Ars หรือ Old Woman Enko แลกคอสตูม, Bug Extermination ที่ Ant Hell ได้คอสตูม Jasper Crest, KP Shop ลด 10% รอบ 2, คอสตูม Cosmic · อีเวนต์และโปรจบแล้ว',
 };
 
 export default function Patch20261126() {
@@ -221,21 +221,11 @@ export default function Patch20261126() {
         </p>
         <ul className="evtiles">
           <li><a href="#raids"><img src="/images/monsters/1147.gif" alt="" width={36} /><span>MVP Raid ใหม่</span><small>Maya · Phreeoni</small></a></li>
-          <li><a href="#hard-choice"><img src="/images/items/1003367.png" alt="" width={28} /><span>A Hard Choice</span><small>ถึง 10 ธ.ค.</small></a></li>
-          <li><a href="#bug"><img src="/images/monsters/1147.gif" alt="" width={36} /><span>Bug Extermination</span><small>ถึง 10 ธ.ค.</small></a></li>
-          <li><a href="#shop"><img src="/images/items/608.gif" alt="" width={28} /><span>KP Shop ลด 10%</span><small>ถึง 3 ธ.ค.</small></a></li>
+          <li><a href="#hard-choice"><img src="/images/items/1003367.png" alt="" width={28} /><span>A Hard Choice</span><small>จบแล้ว 10 ธ.ค.</small></a></li>
+          <li><a href="#bug"><img src="/images/monsters/1147.gif" alt="" width={36} /><span>Bug Extermination</span><small>จบแล้ว 10 ธ.ค.</small></a></li>
+          <li><a href="#shop"><img src="/images/items/608.gif" alt="" width={28} /><span>KP Shop ลด 10%</span><small>จบแล้ว 3 ธ.ค.</small></a></li>
         </ul>
       </header>
-
-      <section className="pdeadline" aria-label="ของที่มีวันหมด">
-        <h2 className="pdeadline__h">ทำก่อนหมดเวลา</h2>
-        <ol className="pdeadline__list">
-          <li><time>3 ธ.ค.</time><span><a href="#shop">KP Shop ลด 10% รอบ 2</a></span></li>
-          <li><time>10 ธ.ค.</time><span><a href="#hard-choice">A Hard Choice</a> แลก Token ให้หมด Token หายตอนจบ</span></li>
-          <li><time>10 ธ.ค.</time><span><a href="#bug">Bug Extermination</a> และ<a href="#cosmic">คอสตูม Cosmic</a></span></li>
-        </ol>
-        <p className="pdeadline__note">วันตามประกาศ (UTC) · อีเวนต์จบตอนปิดปรับปรุง 10 ธ.ค.</p>
-      </section>
 
       <AdSlot slot="bonus" />
 
@@ -376,11 +366,12 @@ export default function Patch20261126() {
       <section id="shop" className="ct-ch">
         <h2 className="ct-ch__title"><span className="ct-ch__n">KP</span>KP Shop ลด 10% ทั้งร้าน รอบ 2</h2>
         <div className="card">
+          <p className="evnote" style={{ marginTop: 0 }}><span className="tag tag--unknown">จบแล้ว</span> ส่วนลด 10% จบ 3 ธ.ค.</p>
           <p style={{ margin: 0, lineHeight: 1.65 }}>
             ส่วนลด Black Friday รอบ 2 <b>26 พ.ย. – 3 ธ.ค.</b> (UTC) ลด 10% ทั้ง KP Shop
           </p>
           <p className="muted" style={{ marginTop: 8, fontSize: 13.5 }}>
-            โบนัสเติม KP 10% (ครั้งแรกต่อแพ็กเกจ) ยังได้ถึง 3 ธ.ค. · <Link href="/news/events-2026-11#promotion">Black Friday Promotion</Link>
+            โบนัสเติม KP 10% (ครั้งแรกต่อแพ็กเกจ) ได้ถึง 3 ธ.ค. · <Link href="/news/events-2026-11#promotion">Black Friday Promotion</Link>
           </p>
         </div>
       </section>
@@ -388,6 +379,7 @@ export default function Patch20261126() {
       <section id="cosmic" className="ct-ch">
         <h2 className="ct-ch__title"><span className="ct-ch__n">★</span>คอสตูม Cosmic Collection</h2>
         <div className="card">
+          <p className="evnote" style={{ marginTop: 0 }}><span className="tag tag--unknown">จบแล้ว</span> เลิกขาย 10 ธ.ค.</p>
           <p style={{ margin: 0, lineHeight: 1.65 }}>
             ขาย <b>26 พ.ย. – 10 ธ.ค.</b> (UTC) · คอสตูม 5 ชิ้น:
           </p>
