@@ -24,6 +24,6 @@ describe('pctNeedingMore', () => {
     expect(luckLine(80)).toContain('ดวงดี');
     expect(luckLine(36)).toContain('ดวงกลางๆ');
     expect(luckLine(5)).toContain('เกลือ');
-    expect(luckLine(0.2)).toContain('ไม่ถึง 1%');
+    expect(luckLine(0.2)).toContain('มีไม่ถึง 1%');
   });
 });

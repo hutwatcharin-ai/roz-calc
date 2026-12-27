@@ -17,5 +17,5 @@ export function luckLine(pct: number): string {
   const n = pct > 99 ? 'กว่า 99' : pct < 1 ? 'ไม่ถึง 1' : String(Math.round(pct));
   if (pct >= 50) return `ดวงดี! มี ${n}% ที่ต้องฆ่ามากกว่านี้`;
   if (pct >= 20) return `ดวงกลางๆ มี ${n}% ที่ต้องฆ่ามากกว่านี้`;
-  return `เกลือ… มีแค่ ${n}% ที่ต้องฆ่ามากกว่านี้`;
+  return `เกลือ… มี${pct < 1 ? '' : 'แค่ '}${n}% ที่ต้องฆ่ามากกว่านี้`;
 }
