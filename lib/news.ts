@@ -33,7 +33,7 @@ export const NEWS: NewsItem[] = [
     href: '/news/patch-2026-12-24',
     kind: 'patch',
     title: 'แพทช์ 24 ธ.ค. · อีเวนต์คริสต์มาส · MVP ใหม่ Hatii, Stormy Knight',
-    blurb: 'Let It Snow 25 ธ.ค. วันเดียว · Year End Rush ปลดล็อกคอสตูม 4 ชิ้น · Reset Cat ที่ Payon · Undersea 2F Lv 80 · แก้แล็ก WoE',
+    blurb: 'Year End Rush ปลดล็อกคอสตูม 4 ชิ้น · Reset Cat ที่ Payon · Undersea 2F Lv 80 · แก้แล็ก WoE',
     // Dated when the page went up (the day before), so it leads NOW PLAYING
     // ahead of the maintenance it announces.
     date: '2026-12-23T20:00:00+07:00',

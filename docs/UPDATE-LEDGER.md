@@ -25,7 +25,7 @@
 | Update Notice 222 (10 ธ.ค.) + Discord #32 (ปิด 08:00–14:00) | Link Santa Aldebaran 168/168 · Card Exchange ครบ: 3 ตู้ พูลรางวัล Bound costume 6 ชิ้น Card Album 2 แบบ MVP 11 ใบ (ไม่บอกอัตรา) · Advent โค้ดบนเว็บทางการ 16–24 ธ.ค. UTC ใช้ได้ถึง 31 ธ.ค. UTC · จำนวนมอน Lutie จาก navi_mob 10 ธ.ค. · import ไอเทมใหม่ 32 ชิ้น | + Event Guide 223 Card Exchange (พิกัดตู้ comodo 138/289 ตรงไฟล์เกม; Update Notice เขียน 33/212 ผิด/ต่างกัน) | /news/patch-2026-12-10 | 2026-12-10 |
 | specialoffer 201 | Cosmic Costume Collection (SEA = Cosmic Scroll สุ่ม, EU = กล่องเลือก) | /news/patch-2026-11-26#cosmic | 2026-11-26 |
 
-notice 195 (18 พ.ย. ขอฟีดแบ็ก EXP Lv 2–70 ที่ลดไปแล้ว) ไม่มีข้อมูลใหม่ ไม่ได้ลงเว็บ · ประกาศ notice 179 (Black Friday บัฟสุดสัปดาห์ต่อเวลาถึง 2 พ.ย. 13:10 น.) ผ่านไปแล้ว ไม่ได้ลงเว็บ · notice 180 (WoE EU) อยู่ในหน้าแพทช์ 29 ต.ค. แล้ว · ประกาศ Discord ปิดปรับปรุง 5 พ.ย. (3 และ 4 พ.ย.) ทำที่ /news/patch-2026-11-05 วันที่ 4 พ.ย. — 5 พ.ย. เติมแล้ว: เปิดเซิร์ฟ 10:00 น. (ประกาศ notice 184) รอบนี้ไม่มี Update Notice — ถ้ามีแพตช์โน้ตตามมาค่อยเติม
+event 226 Weekend Boosts (11–14 ธ.ค. ดรอป +20% โทษตาย -50%) อ่าน 26 ธ.ค. หลังจบไปแล้ว ไม่ได้ลงเว็บ · specialoffer 220 Astrology Costume Collection (ขาย 10–24 ธ.ค. UTC · SEA = Astrology Scroll สุ่ม, EU = กล่องเลือก 2 แบบ) อ่าน 27 ธ.ค. หลังจบแล้ว ยังไม่ได้ลงเว็บ · notice 195 (18 พ.ย. ขอฟีดแบ็ก EXP Lv 2–70 ที่ลดไปแล้ว) ไม่มีข้อมูลใหม่ ไม่ได้ลงเว็บ · ประกาศ notice 179 (Black Friday บัฟสุดสัปดาห์ต่อเวลาถึง 2 พ.ย. 13:10 น.) ผ่านไปแล้ว ไม่ได้ลงเว็บ · notice 180 (WoE EU) อยู่ในหน้าแพทช์ 29 ต.ค. แล้ว · ประกาศ Discord ปิดปรับปรุง 5 พ.ย. (3 และ 4 พ.ย.) ทำที่ /news/patch-2026-11-05 วันที่ 4 พ.ย. — 5 พ.ย. เติมแล้ว: เปิดเซิร์ฟ 10:00 น. (ประกาศ notice 184) รอบนี้ไม่มี Update Notice — ถ้ามีแพตช์โน้ตตามมาค่อยเติม
 
 แพทช์ 29 ต.ค. (Clock Tower) ทำแล้วที่ /news/patch-2026-10-29
 
@@ -36,7 +36,6 @@ notice 195 (18 พ.ย. ขอฟีดแบ็ก EXP Lv 2–70 ที่ล�
 | วันที่ | งาน |
 |---|---|
 | 2026-12-28 | Find the Santa จบ: หน้า /news/patch-2026-12-03 ขึ้น "จบแล้ว" เอง เช็กแถว NEWS ออกเอง (Snowy Gifts จบก่อนปิดปรับปรุง 24 ธ.ค. แก้แล้ว) |
-| 2026-12-26 | Let It Snow และ Make A Tree จบ 07:00 น.: หน้า /news/patch-2026-12-24 ขึ้นจบแล้วเอง · แบนเนอร์หน้าแรกเปลี่ยนข้อความเองถึง 7 ม.ค. (lib/event-banner.ts) |
 | 2026-12-29 | Reset Cat จบ (ถึง 28 ธ.ค. UTC ประกาศไม่บอกชั่วโมง) |
 | 2027-01-01 | Year End Rush จบ 07:00 น. · รอผลสรุปว่าได้กี่เป้า · ไอเทมแจก 7 ม.ค. · บัฟ 2 สุดสัปดาห์ใน ม.ค. |
 | 2027-01-07 | A Song of Ice and Wind และ Wonder Costume Collection จบ (Christmas Scroll ที่กลับมาขาย จบ 31 ธ.ค. 08:00 น.): เอาแถวขายถึงใน /news/patch-2026-12-24#wonder และ /news/patch-2026-12-03#xmas-costumes ออก |
@@ -46,7 +45,7 @@ notice 195 (18 พ.ย. ขอฟีดแบ็ก EXP Lv 2–70 ที่ล�
 ## รอรูป / รอข้อมูล
 
 - แพทช์ 24 ธ.ค.: อ่านไฟล์เกมแล้ว (snapshot 2026-12-24 · data.grf 14:04 น. ต่างแค่ msgstringtable_ml.csv) · import ไอเทมใหม่ 122 ชิ้น เปลี่ยนชื่อ 28 ชิ้น (Contingent → Expeditionary Force) · รูป NPC 9 ตัว · MVP 1251/1252 เปลี่ยนชื่อเป็น Stormy Knight/Hatii และใส่แมพ b_xma_d02, b_xma_f01 (scripts/add-lutie-raid-maps.mjs) · ป้าย "จากไฟล์เกม" ในหน้าแพทช์: ของในกล่อง Subjugation, ขนาดกล่องยา 20 / Gemstone 500 · ยังรอ: รูป Not a Cat และ Wrapping Attendant, หน้าไอเทม Flapping Angeling (31090: ไฟล์เกมมีภาพ 날고싶은엔젤링 view 348 แล้วแต่ยังไม่มีในตารางไอเทม · พอมีแล้วลบแถวใน UNLISTED ของ scripts/build-costume-fit.py และใส่ id ในหน้าแพทช์), ค่าแพ็กยา · ราคาและของใน Wonder Scroll ได้จากภาพร้านในเกมของ owner (24 ธ.ค.) · owner ยืนยัน: กาชาสโครลทุกแบบที่ไม่บอกอัตรา ใบละ 350 KP / 10 ใบ 3,500 KP · ประกาศขัดกัน: ตั๋วตีบวกอาวุธเลเวล 3 (อังกฤษ Weapon +6, ไทย Armor +6), เมืองของ Not a Cat, Reset Cat รีเซ็ตสเตตัสด้วยหรือไม่
-- แพทช์ 10 ธ.ค.: ยังรอ เควส/NPC ใน Lutie · ประกาศ [Crossover Event] ROZG X RO Lite Arrow Cross Event #6 (8 ธ.ค., /en/news/event/216) ยังไม่ได้อ่าน: Cloudflare ขึ้นหน้าตรวจบอท · คอสตูมใหม่ในไฟล์เกมที่ยังไม่รู้ที่มา: Starrysky Fountainpen, Astrologer Tricorne, Moon Eyepatch (น่าจะ Astrology Scroll)
+- แพทช์ 10 ธ.ค.: ยังรอ เควส/NPC ใน Lutie · ประกาศ [Crossover Event] ROZG X RO Lite Arrow Cross Event #6 (8 ธ.ค., /en/news/event/216) ยังไม่ได้อ่าน: Cloudflare ขึ้นหน้าตรวจบอท · ที่มาคอสตูม Starrysky Fountainpen, Astrologer Tricorne, Moon Eyepatch = Astrology Costume Collection (specialoffer 220 ยืนยันแล้ว)
 - แพทช์ 3 ธ.ค.: อ่านไฟล์เกมแล้ว (snapshot 2026-12-03) · import ไอเทมใหม่ 48 ชิ้น · รูป NPC Ribello, Santa ทำแล้ว · เปิดเซิร์ฟ 13:00 น. (Discord 3 ธ.ค. ลงเว็บ 8 ธ.ค.) · ยังรอ: แพตช์โน้ต Update Notice · notice 205 ขยายเวลา Blacksmith's Blessing Exchange (26 พ.ย.) ยังไม่ได้อ่าน (Cloudflare ถาม CAPTCHA) · Costume Ancient Resonance = 31721 (iteminfo_enUS; ไฟล์ไทยชื่อ Resonate Taego) · ชื่อไม่เจอในไฟล์ไทยให้ค้น iteminfo_enUS ด้วย · Honey Herbal Tea = Herbal Honey Tea 12048, Lutie Lady's Pancake = Lutie's Cookie 12045 (จับจากคำอธิบาย ป้ายจากไฟล์เกม) · Snowman Hat ในร้าน Ribello ลิงก์ #20231 ตามไอคอน ยังไม่ได้เช็กในเกม
 
 - บอสใต้ดิน 20175–20179: จำนวนใส่ DB แล้ว 30 ต.ค. (Sieglouse 1, General Orc 1, Jeniffer 1, Extra Joker 2, Erzsebet 1 — ไฟล์เกม navi_mob ตรงกับที่ prontera เช็กในเกม) · ยังไม่รู้เวลาเกิด · เลเวลใน DB 122–126 แต่ไฟล์เกมบอก 96–105 ยังไม่ได้แก้
