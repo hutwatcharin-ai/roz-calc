@@ -12,6 +12,7 @@
 // the pile of broken items, the chance by number of items, and a "try it"
 // anvil that rolls the real chances.
 
+import './pixel-fx.css';
 import Caveat from '@/components/Caveat';
 import { useMemo, useState } from 'react';
 import { useToolUse } from '@/lib/use-tool-use';
@@ -418,6 +419,7 @@ function Anvil({ gear, start, target, mode, hasSpecial }: { gear: GearType; star
           <b className="mono">+{level}</b>
         </div>
         <img key={`h${hit}`} className="refanvil__hammer" src={ORE_ICON[gear]} alt="" width={28} height={28} aria-hidden="true" />
+        {last && <span key={`f${hit}`} className={`pfx pfx--${last}`} aria-hidden="true" />}
         <p className={`refanvil__msg mono${last ? ` is-${last}` : ''}`} aria-live="polite">
           {done ? `สำเร็จ! ได้ +${target}` : last === 'ok' ? 'SUCCESS!' : last === 'broke' ? 'พัง! ของชิ้นใหม่ เริ่ม +0' : last === 'down' ? 'พลาด ลด 1 ขั้น' : 'กดตีได้เลย'}
         </p>

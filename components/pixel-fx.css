@@ -1,0 +1,67 @@
+/* Pixel effects: one image strip per effect, stepped by CSS. Strips live in
+   /images/fx, which is cached for a year, so a redrawn strip needs a new file
+   name. A strip never repeats: a one-shot ends past its last frame, on empty.
+   All of it is off for prefers-reduced-motion. */
+.pfx { position: absolute; pointer-events: none; background-repeat: no-repeat; image-rendering: pixelated; z-index: 3; }
+
+/* Refine and enchant results, 80px frames at 2x, centred on their box. */
+.pfx--ok, .pfx--broke, .pfx--down { width: 160px; height: 160px; background-size: 2240px 160px; opacity: 0; animation: pfx-14 .7s steps(14) forwards; }
+.pfx--ok { background-image: url('/images/fx/refine-success.webp'); }
+.pfx--broke { background-image: url('/images/fx/refine-break.webp'); }
+.pfx--down { background-image: url('/images/fx/refine-down.webp'); }
+@keyframes pfx-14 { from { opacity: 1; background-position: 0 0; } to { opacity: 1; background-position: -2240px 0; } }
+.refanvil { overflow: hidden; }
+.refanvil__stage .pfx { left: 42px; top: 50%; margin: -80px 0 0 -80px; animation-delay: .16s; }
+
+/* Enchanting: the circle idles dim and turns while the roll is out. */
+.enchtry { overflow: hidden; }
+.enchtry .enchtry__stage { min-height: 172px; padding-left: 46px; gap: 62px; }
+.enchtry__wrap { position: relative; flex: none; }
+.enchtry .enchtry__piece { position: relative; z-index: 1; border-color: transparent; background: none; }
+.enchtry__circle { position: absolute; left: -42px; top: -42px; width: 160px; height: 160px; background: url('/images/fx/magic-circle.webp') 0 0 / 1920px 160px; image-rendering: pixelated; opacity: .35; }
+.enchtry.is-rolling .enchtry__circle { opacity: 1; animation: pfx-circle .48s steps(12) infinite; }
+.enchtry.is-rolling .enchtry__piece img { animation: pfx-lift .48s ease-in-out; }
+@keyframes pfx-circle { to { background-position: -1920px 0; } }
+@keyframes pfx-lift { 50% { translate: 0 -10px; filter: brightness(2); } }
+.enchtry__wrap .pfx { left: -42px; top: -42px; }
+
+/* The wish star. */
+.wish__star { position: relative; }
+.pfx--star { left: 50%; top: 50%; width: 144px; height: 144px; margin: -72px 0 0 -72px; background-image: url('/images/fx/star-pop.webp'); background-size: 1728px 144px; animation: pfx-star .6s steps(12) forwards; }
+@keyframes pfx-star { to { background-position: -1728px 0; } }
+
+/* Farm until it drops (card pages). */
+.cardfarm { margin-top: 20px; }
+.cardfarm__mobs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.cardfarm__mob { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 12px; border: 1px solid var(--hair); border-radius: 8px; background: var(--panel-2); color: var(--text); font: inherit; font-size: 14px; cursor: pointer; }
+.cardfarm__mob img { width: 30px; height: 30px; object-fit: contain; image-rendering: pixelated; }
+.cardfarm__mob[aria-pressed='true'] { border-color: var(--yellow); box-shadow: 0 0 10px rgba(255, 229, 61, .35); }
+.cardfarm__crt { position: relative; height: 300px; margin: 14px 4px 12px; overflow: hidden; border: 2px solid var(--cyan); border-radius: 8px; box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--pink), 0 0 20px rgba(61, 232, 255, .25); background: radial-gradient(ellipse at 50% 88%, rgba(255, 61, 154, .35), transparent 55%), linear-gradient(#0d0730 60%, #1b0a3d); }
+.cardfarm__crt::after { content: ''; position: absolute; inset: 0; z-index: 9; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .22) 0 1px, transparent 1px 3px); }
+.cardfarm__floor { position: absolute; left: -10%; right: -10%; bottom: 0; height: 30%; perspective: 180px; overflow: hidden; }
+.cardfarm__floor i { position: absolute; inset: -100% 0 0; transform: rotateX(62deg); transform-origin: 50% 100%; background: linear-gradient(transparent 0 92%, rgba(255, 61, 154, .6) 92%) 0 0 / 100% 22px, linear-gradient(90deg, transparent 0 95%, rgba(61, 232, 255, .53) 95%) 0 0 / 34px 100%; }
+.is-run .cardfarm__floor i { animation: cardfarm-floor .35s linear infinite; }
+@keyframes cardfarm-floor { to { translate: 0 22px; } }
+.cardfarm__hud { position: absolute; z-index: 4; inset: 12px 0 auto; text-align: center; font-size: 13px; color: var(--cyan); }
+.cardfarm__hud b { display: block; font: 700 44px/1.05 var(--font-chakra), sans-serif; font-variant-numeric: tabular-nums; color: var(--yellow); text-shadow: 0 0 14px rgba(255, 229, 61, .7); }
+.cardfarm__foe { position: absolute; z-index: 2; left: 50%; bottom: 44px; height: 96px; max-width: 130px; translate: -50% 0; object-fit: contain; image-rendering: pixelated; filter: drop-shadow(0 0 6px rgba(255, 61, 154, .8)); }
+.is-run .cardfarm__foe { animation: cardfarm-hurt .16s steps(2) infinite; }
+@keyframes cardfarm-hurt { 50% { filter: brightness(2.4) drop-shadow(0 0 10px #fff); margin-left: 7px; } }
+.pfx--slash { width: 128px; height: 128px; margin: -64px 0 0 -64px; background-image: url('/images/fx/slash-cyan.webp'); background-size: 1280px 128px; animation: pfx-slash .3s steps(10) forwards; }
+.pfx--pink { background-image: url('/images/fx/slash-pink.webp'); }
+@keyframes pfx-slash { to { background-position: -1280px 0; } }
+.cardfarm__crt.is-won { animation: cardfarm-flash .35s; }
+@keyframes cardfarm-flash { 0% { filter: brightness(3); } }
+.cardfarm__beam { position: absolute; z-index: 3; left: 50%; bottom: 20px; width: 112px; height: 300px; margin-left: -56px; background: url('/images/fx/beam-neon.webp') 0 0 / 1344px 300px; image-rendering: pixelated; transform-origin: 50% 93%; animation: cardfarm-beam .96s steps(12) infinite, cardfarm-rise .35s cubic-bezier(.2, 1.4, .4, 1); }
+@keyframes cardfarm-beam { to { background-position: -1344px 0; } }
+@keyframes cardfarm-rise { from { transform: scale(.1, 0); } }
+.cardfarm__card { position: absolute; z-index: 5; left: 50%; top: 14px; width: 150px; height: 200px; margin-left: -75px; border-radius: 6px; box-shadow: 0 0 0 3px var(--yellow), 0 0 26px rgba(255, 229, 61, .8); animation: cardfarm-card .8s .15s cubic-bezier(.2, 1.3, .4, 1) backwards; }
+@keyframes cardfarm-card { from { transform: translateY(130px) perspective(600px) rotateY(720deg) scale(.05); } }
+.cardfarm__result { position: absolute; z-index: 6; inset: auto 0 0; padding: 4px 6px 8px; border-top: 1px solid var(--pink); background: rgba(11, 7, 36, .88); text-align: center; font: 700 24px/1.3 var(--font-chakra), var(--font-sarabun), sans-serif; color: var(--yellow); animation: cardfarm-pop .4s .75s backwards; }
+.cardfarm__result small { display: block; font: 600 14px/1.4 var(--font-sarabun), sans-serif; color: var(--text); }
+@keyframes cardfarm-pop { from { transform: scale(.3); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pfx { display: none; }
+  .enchtry__circle, .enchtry .enchtry__piece img, .cardfarm__crt, .cardfarm__crt * { animation: none !important; }
+}

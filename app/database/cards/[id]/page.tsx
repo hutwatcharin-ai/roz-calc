@@ -28,6 +28,9 @@ import { cardRelease, releaseText } from '@/lib/card-availability';
 import { CardDroppers, CardHero } from './hero';
 import ItemGuideRefs from '@/components/ItemGuideRefs';
 import FarmSpots from '@/components/FarmSpots';
+import CardFarm from '@/components/CardFarm';
+import { cardArtUrl } from '@/lib/card-art';
+import { monsterLabel } from '@/lib/monster-known-as';
 import InSetBox from '@/components/InSetBox';
 import ItemEffectsCard from '@/components/ItemEffectsCard';
 import type { Metadata } from 'next';
@@ -117,6 +120,10 @@ export default async function CardDetailPage({ params }: { params: { id: string 
   const release = cardRelease(item.name_en, item.id);
   const rows = (droppedBy ?? []).filter((d: any) => d.monsters && !isCVariant(d.monsters.name_en));
   const source = rows[0] ?? null;
+  // Only droppers whose rate is known can be rolled.
+  const farmMobs = rows
+    .filter((d: any) => d.rate > 0)
+    .map((d: any) => ({ id: d.monsters.id, name: monsterLabel(d.monsters.id, d.monsters.name_en), image: d.monsters.image_url ?? null, rate: d.rate }));
 
   return (
     <main className="shell" style={{ paddingBlock: 32 }}>
@@ -207,6 +214,10 @@ export default async function CardDetailPage({ params }: { params: { id: string 
           rate: d.rate ?? null,
         }))}
       />
+
+      {farmMobs.length > 0 && !isAbsentFromGame(item.id) && (
+        <CardFarm cardId={item.id} cardName={item.name_en} art={cardArtUrl(item.id)} mobs={farmMobs} />
+      )}
 
       {/* The detail slot, as on monster and gear pages: /advertise sells it on
           card and item pages too, and these two never had it (Gametopup.center

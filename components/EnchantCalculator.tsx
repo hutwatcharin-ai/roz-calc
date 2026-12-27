@@ -14,7 +14,8 @@
 // roll as a bar you can pick, a hundred-try grid, the chance-by-tries curve,
 // and a "try it" button that rolls the real table.
 
-import { useMemo, useState } from 'react';
+import './pixel-fx.css';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Caveat from '@/components/Caveat';
 import { useToolUse } from '@/lib/use-tool-use';
 import { chanceWithin, planFor } from '@/lib/enchant-odds';
@@ -176,6 +177,19 @@ function TryEnchant({ slot, outcomes, wanted, zenyPerTry }: { slot: Slot; outcom
   const [last, setLast] = useState<Rolled | null>(null);
   const [got, setGot] = useState(false);
   const [flash, setFlash] = useState(0);
+  // The result is held back while the circle turns; nothing waits when the
+  // reader asked for less motion.
+  const [rolling, setRolling] = useState(false);
+  const timer = useRef<number>();
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  function reveal(show: () => void) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return show();
+    setRolling(true);
+    timer.current = window.setTimeout(() => {
+      setRolling(false);
+      show();
+    }, 480);
+  }
 
   function rollOnce(): Rolled {
     // The table's rates for this piece add up to 100%.
@@ -214,21 +228,25 @@ function TryEnchant({ slot, outcomes, wanted, zenyPerTry }: { slot: Slot; outcom
   }
   const hit = last && last.index === wanted;
   return (
-    <section className="enchtry" aria-labelledby="enchtry-h">
+    <section className={`enchtry${rolling ? ' is-rolling' : ''}`} aria-labelledby="enchtry-h">
       <h3 id="enchtry-h" className="enchtry__h">ลองเอนแชนต์ดู · สุ่มตามตารางจริง</h3>
       <div className="enchtry__stage">
-        <div key={flash} className={`enchtry__piece${last ? (hit ? ' is-hit' : ' is-miss') : ''}`}>
-          <img src={SLOT_ICON[slot]} alt="" width={48} height={48} />
+        <div className="enchtry__wrap">
+          <span className="enchtry__circle" aria-hidden="true" />
+          <div key={flash} className={`enchtry__piece${last ? (hit ? ' is-hit' : ' is-miss') : ''}`}>
+            <img src={SLOT_ICON[slot]} alt="" width={48} height={48} />
+          </div>
+          {hit && !rolling && <span key={`f${flash}`} className="pfx pfx--ok" aria-hidden="true" />}
         </div>
         <p className={`enchtry__msg${hit ? ' is-hit' : ''}`} aria-live="polite">
-          {last ? (hit ? `ได้แล้ว! ${last.stat} ${last.value}` : `ได้ ${last.stat} ${last.value}`) : 'กดลองได้เลย'}
+          {rolling ? 'กำลังเอนแชนต์…' : last ? (hit ? `ได้แล้ว! ${last.stat} ${last.value}` : `ได้ ${last.stat} ${last.value}`) : 'กดลองได้เลย'}
         </p>
       </div>
       <p className="enchtry__score mono">ลองไป {tries.toLocaleString('en-US')} ครั้ง · เสีย {zeny(tries * zenyPerTry)}{got ? ' · ได้ตัวที่อยากได้แล้ว' : ''}</p>
       <div className="enchtry__btns">
-        <button type="button" className="btn" onClick={once}>ลอง 1 ครั้ง</button>
-        <button type="button" className="btn" onClick={untilGot}>ลองจนได้</button>
-        <button type="button" className="enchtry__reset" onClick={reset}>เริ่มใหม่</button>
+        <button type="button" className="btn" disabled={rolling} onClick={() => reveal(once)}>ลอง 1 ครั้ง</button>
+        <button type="button" className="btn" disabled={rolling} onClick={() => reveal(untilGot)}>ลองจนได้</button>
+        <button type="button" className="enchtry__reset" disabled={rolling} onClick={reset}>เริ่มใหม่</button>
       </div>
     </section>
   );
