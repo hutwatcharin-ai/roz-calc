@@ -58,7 +58,7 @@ export default function CardFarm({ cardId, cardName, art, mobs }: { cardId: numb
       if (t - last > 150) {
         last = t;
         k += 1;
-        const cut = { k, x: 44 + Math.random() * 12, y: 58 + Math.random() * 14, flip: Math.random() < 0.5 };
+        const cut = { k, x: Math.random() * 44 - 22, y: 58 + Math.random() * 14, flip: Math.random() < 0.5 };
         setSlashes((s) => [...s.slice(-1), cut]);
       }
       frame.current = requestAnimationFrame(step);
@@ -89,7 +89,7 @@ export default function CardFarm({ cardId, cardName, art, mobs }: { cardId: numb
             <p className="cardfarm__hud" aria-hidden="true"><b key={phase} ref={counter}>0</b>ตัวที่ฆ่าไป</p>
             {mob.image && <img className="cardfarm__foe" src={mob.image} alt="" loading="lazy" />}
             {slashes.map((s) => (
-              <span key={s.k} className={`pfx pfx--slash${s.k % 2 ? ' pfx--pink' : ''}`} style={{ left: `${s.x}%`, top: `${s.y}%`, scale: s.flip ? '-1 1' : undefined }} aria-hidden="true" />
+              <span key={s.k} className={`pfx pfx--slash${s.k % 2 ? ' pfx--pink' : ''}`} style={{ left: `calc(50% + ${s.x}px)`, top: `${s.y}%`, scale: s.flip ? '-1 1' : undefined }} aria-hidden="true" />
             ))}
           </>
         )}
