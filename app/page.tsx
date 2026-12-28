@@ -16,7 +16,8 @@ import HomeSearch from '@/components/HomeSearch';
 import HomeTools from '@/components/HomeTools';
 import { splitNews } from '@/lib/news';
 import { getFarmingRows } from '@/lib/home-farm';
-import { isXmasSeason } from '@/lib/season';
+import { isXmasSeason, newYearSeason } from '@/lib/season';
+import NewYearCount from '@/components/NewYearCount';
 import { eventBanner } from '@/lib/event-banner';
 
 
@@ -63,10 +64,11 @@ export default async function HomePage({
   ReactDOM.preload('/images/arcade/monsters.webp', { as: 'image' });
 
   const xmas = isXmasSeason(Date.now());
+  const ny = newYearSeason(Date.now());
   const banner = eventBanner(Date.now());
 
   return (
-    <main className={xmas ? 'shell home--xmas' : 'shell'} style={{ paddingBlock: 32 }}>
+    <main className={xmas ? 'shell home--xmas' : ny ? 'shell home--ny' : 'shell'} style={{ paddingBlock: 32 }}>
       {xmas && <div className="xsnow" aria-hidden="true" />}
       <JsonLd data={websiteJsonLd()} />
       {/* DB-first H1 (user call, 2 Sep): "ฐานข้อมูล...ภาษาไทย" is the SERP
@@ -83,13 +85,17 @@ export default async function HomePage({
       <section className="homehero">
         {xmas && <div className="xlights" aria-hidden="true" />}
         <div className="arcade" aria-hidden="true">
-          <span className="arcade__sun" />
+          {ny && <><i className="arcade__fw" /><i className="arcade__fw" /><i className="arcade__fw" /></>}
+          <span className="arcade__sun">{ny && <><b>{ny.year}</b><NewYearCount target={ny.target} /></>}</span>
+          {ny && <span className="arcade__city" />}
           <span className="arcade__floor"><i /></span>
           {xmas && <span className="arcade__snow" />}
           {xmas && <span className="arcade__santa" />}
           <span className="arcade__hud"><b>1P SWORDSMAN</b><span className="arcade__bar"><i /></span></span>
           {xmas ? (
             <span className="arcade__hud arcade__hud--right"><b>XMAS STAGE</b>SNOWY PRONTERA</span>
+          ) : ny ? (
+            <span className="arcade__hud arcade__hud--right"><b>STAGE {ny.year}</b>NEW YEAR NIGHT</span>
           ) : (
             <span className="arcade__hud arcade__hud--right"><b>STAGE 1</b>PRONTERA FIELD</span>
           )}
@@ -97,7 +103,7 @@ export default async function HomePage({
           <span className="arcade__foe"><i /></span>
           <span className="arcade__dmg">57</span>
           <span className="arcade__dmg arcade__dmg--crit">124</span>
-          <span className="arcade__start">{xmas ? 'MERRY CHRISTMAS' : 'INSERT COIN'}</span>
+          <span className="arcade__start">{xmas ? 'MERRY CHRISTMAS' : ny ? 'HAPPY NEW YEAR' : 'INSERT COIN'}</span>
         </div>
         <h1 className="pagehead__title">ฐานข้อมูล Ragnarok Zero Global ภาษาไทย</h1>
         <p className="muted" style={{ marginTop: 8, maxWidth: '65ch' }}>
