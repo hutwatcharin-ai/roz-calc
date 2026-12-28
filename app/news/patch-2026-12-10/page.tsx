@@ -15,21 +15,25 @@
 // matches our DB on 1,274 rows elsewhere) and the three exchange boxes'
 // rules (lapineddukddakbox_data.lub, item descriptions). UTC is converted
 // to Thai (+7).
+//
+// Astrology costumes added 28 Dec from special offer 220, after the sale ended.
 import '../patch-2026-10-01/page.css';
 import '../events-2026-10/page.css';
 import '../patch-2026-10-29/page.css';
+import '../patch-2026-12-24/page.css';
 import './page.css';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import JsonLd from '@/components/JsonLd';
 import AdSlot from '@/components/AdSlot';
 import NaviCopy from '@/components/NaviCopy';
+import { CostumeCell } from '@/components/CostumeFit';
 import { ADVENT_LAST_DAY_END, ADVENT_START } from '@/lib/advent-codes';
 import { articleJsonLd, breadcrumbJsonLd } from '@/lib/jsonld';
 
 const PATH = '/news/patch-2026-12-10';
 const PUBLISHED = '2026-12-10T12:00:00+07:00';
-const MODIFIED = '2026-12-13T12:00:00+07:00';
+const MODIFIED = '2026-12-28T13:00:00+07:00';
 
 // Card Exchange and the last Advent day both close out on 24 Dec; the hero
 // badge and the Advent tag follow the clock.
@@ -67,6 +71,26 @@ const REWARD_ITEMS: { id: number | null; name: string; note?: string }[] = [
   { id: 421084, name: 'Costume Warm Cat Muffler (Bound)' },
   { id: 12246, name: 'Mystical Card Album', note: 'สุ่มการ์ด 1 ใบจากพูลการ์ดบอสที่ไม่ใช่ MVP เช่น Ghostring, Angeling และการ์ด Nordfeld, Clock Tower บางใบ' },
   { id: 616, name: 'Old Card Album', note: 'สุ่มการ์ด 1 ใบจากพูลการ์ดมอนปกติ รวมการ์ด Nordfeld, Clock Tower บางใบ' },
+];
+
+// Kafra Shop, special offer 220 (10-24 Dec, UTC). `box` is the EU box the costume
+// could be picked from. Starry Sky Pen is 480603 in iteminfo_enUS; the Thai
+// client file calls it Starrysky Fountainpen.
+const ASTROLOGY: { id: number; ext: 'png' | 'gif'; name: string; slot: string; box: 'Premium' | 'Special' }[] = [
+  { id: 480603, ext: 'png', name: 'Starry Sky Pen', slot: 'ผ้าคลุม · ในไฟล์เกมชื่อ Starrysky Fountainpen', box: 'Premium' },
+  { id: 410160, ext: 'gif', name: 'Magic Celestial Globe', slot: 'หมวกกลาง', box: 'Premium' },
+  { id: 19538, ext: 'gif', name: 'Full Moon', slot: 'หมวกบน', box: 'Premium' },
+  { id: 400157, ext: 'png', name: "Astrologer's Tricorne", slot: 'หมวกบน', box: 'Special' },
+  { id: 19289, ext: 'gif', name: 'Moon Eyepatch', slot: 'หมวกกลาง', box: 'Special' },
+];
+// What else an Astrology Scroll could give (same notice).
+const ASTROLOGY_REST: { id: number; ext: 'png' | 'gif'; name: string; qty?: string }[] = [
+  { id: 107754, ext: 'png', name: '100 Giant Fly Wing Box' },
+  { id: 108083, ext: 'png', name: 'Special Buff Select Box' },
+  { id: 100005, ext: 'gif', name: 'Small Mana Potion', qty: '×2' },
+  { id: 25310, ext: 'gif', name: 'Token of Siegfried' },
+  { id: 22817, ext: 'gif', name: 'Small Healing Potion', qty: '×3' },
+  { id: 23613, ext: 'gif', name: 'Life Insurance' },
 ];
 
 // Monsters and counts from the 10 Dec client's navi_mob.lub for the classic
@@ -150,6 +174,7 @@ export default function Patch20261210() {
           <li><a href="#lutie"><img src={MON(1265)} alt="" width={40} /><span>Lutie · Toy Factory</span><small>เมือง ทุ่ง ดันเจี้ยนใหม่</small></a></li>
           <li><a href="#card-exchange"><span className="p1210-glyph">🃏</span><span>Card Exchange Event</span><small>จบแล้ว 24 ธ.ค.</small></a></li>
           <li><a href="#advent"><span className="p1210-glyph">🎁</span><span>9 Days Advent Calendar</span><small>โค้ดวันละอัน 16–24 ธ.ค.</small></a></li>
+          <li><a href="#astrology"><img src={ICON(400157)} alt="" width={30} /><span>คอสตูม Astrology</span><small>Kafra Shop · จบแล้ว 24 ธ.ค.</small></a></li>
           <li><a href="#maint"><span className="p1210-glyph">⏱</span><span>ปิดปรับปรุง · อีเวนต์ที่จบ</span><small>A Hard Choice · Bug Extermination</small></a></li>
         </ul>
         <p className="muted evhero__src">
@@ -297,6 +322,49 @@ export default function Patch20261210() {
         </p>
       </section>
 
+      {/* ---------------- Astrology costumes ---------------- */}
+      <section id="astrology" className="evsec evsec--yellow">
+        <p className="evsec__tag">KAFRA SHOP · จบแล้ว</p>
+        <h2 className="evsec__title">คอสตูม Astrology</h2>
+        <p className="evsec__lead">
+          <span className="tag tag--unknown">จบแล้ว</span>{' '}
+          คอสตูมธีมดวงดาว 5 ชิ้น ขาย <b>10–24 ธ.ค. 2569</b> (UTC) · เซิร์ฟ SEA เป็น{' '}
+          <Link href="/database/items/108822">Astrology Scroll</Link> แบบสุ่ม ไม่การันตีว่าจะได้คอสตูม · เซิร์ฟ EU เป็นกล่องที่เลือกคอสตูมได้ 1 ชิ้น
+        </p>
+        <ul className="x24-cos">
+          {ASTROLOGY.map((c) => (
+            <li key={c.id}>
+              <Link href={`/database/costumes/${c.id}`} className="x24-cos__card">
+                <span className="x24-cos__tag">{c.box}</span>
+                <span className="x24-cos__stage"><CostumeCell id={c.id} scale={2} box={150} /></span>
+                <span className="x24-cos__name">
+                  <img src={`/images/items/${c.id}.${c.ext}`} alt="" width={24} height={24} loading="lazy" />
+                  {c.name}
+                </span>
+                <small>{c.slot}</small>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="evsmall">
+          ป้ายบนรูปคือกล่องที่เลือกได้ใน EU: <Link href="/database/items/201306">Premium</Link> หรือ <Link href="/database/items/201305">Special Astrology Costume Box</Link> ·
+          กล่อง Premium เลือก <Link href="/database/costumes/31721">Ancient Resonance</Link> ได้ด้วย แต่ไม่มีใน Scroll ของ SEA
+        </p>
+        <h3 className="evh">ของอื่นที่สุ่มได้จาก Astrology Scroll</h3>
+        <ul className="evmats">
+          {ASTROLOGY_REST.map((m) => (
+            <li key={m.id}>
+              <Link href={`/database/items/${m.id}`} className="evmat">
+                <img src={`/images/items/${m.id}.${m.ext}`} alt="" width={24} height={24} loading="lazy" />
+                <span>{m.name}</span>
+                {m.qty && <b>{m.qty}</b>}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <p className="evnote">ประกาศไม่บอกราคาและอัตราสุ่ม</p>
+      </section>
+
       {/* ---------------- Maintenance ---------------- */}
       <section id="maint" className="evsec evsec--cyan">
         <p className="evsec__tag">MAINTENANCE</p>
@@ -326,8 +394,8 @@ export default function Patch20261210() {
         <Link href="/news/patch-2026-12-03" className="pevents">
           <span className="pevents__tag">ถึง 7 ม.ค.</span>
           <span className="pevents__body">
-            <strong>White Festa · Find the Santa</strong>
-            <small>เควสหิมะที่ Aldebaran ถึง 7 ม.ค. · หา Santa เสาร์อาทิตย์ถึง 28 ธ.ค.</small>
+            <strong>White Festa</strong>
+            <small>เควสหิมะที่ Aldebaran ถึง 7 ม.ค. · Find the Santa จบแล้ว 28 ธ.ค.</small>
           </span>
           <span className="pevents__go" aria-hidden="true">▶</span>
         </Link>
@@ -336,6 +404,7 @@ export default function Patch20261210() {
       <p className="source-note" style={{ marginTop: 20 }}>
         <strong>ที่มา:</strong> <a href="https://roz.mygnjoy.com/en/news/update/222" target="_blank" rel="noopener">[Update Notice] A Winter Adventure Awaits! | December 10 Update!</a> (10 ธ.ค. 2569) ·
         <a href="https://roz.mygnjoy.com/en/news/event/223" target="_blank" rel="noopener">[Event Guide] Card Exchange Event</a> (10 ธ.ค. 2569 · พิกัดตู้ใช้ตามฉบับนี้และไฟล์เกม ซึ่งตรงกัน ส่วน Update Notice เขียน /navi comodo 33/212) ·
+        <a href="https://roz.mygnjoy.com/en/news/specialoffer/220" target="_blank" rel="noopener">[Promo Notice] Astrology Costume Collection</a> (10 ธ.ค. 2569) ·
         ประกาศ Discord ทางการ เรื่องปิดปรับปรุง 10 ธ.ค. (8, 9 และ 10 ธ.ค. 2569) · จำนวนมอนต่อแมพจากไฟล์เกม 10 ธ.ค. ·
         หน้านี้เป็นสรุปแปล ไม่ใช่ประกาศทางการ
       </p>

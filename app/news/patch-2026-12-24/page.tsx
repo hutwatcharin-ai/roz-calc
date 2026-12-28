@@ -640,13 +640,13 @@ export default function Patch20261224() {
           <span className="pevents__body"><strong>Snowy Gifts Login Event</strong><small>จบก่อนปิดปรับปรุง 24 ธ.ค.</small></span>
           <span className="pevents__go" aria-hidden="true">▶</span>
         </Link>
-
-        <h3 className="evh">ที่ยังเล่นได้ต่อ</h3>
         <Link href="/news/patch-2026-12-03#santa" className="pevents">
-          <span className="pevents__tag">26–27 ธ.ค.</span>
-          <span className="pevents__body"><strong>Find the Santa · รอบสุดท้าย</strong><small>หา Santa ให้ครบทั้งสองวันถึงได้รางวัล (วันตามเวลา UTC เริ่ม 07:00 น.)</small></span>
+          <span className="pevents__tag">จบแล้ว</span>
+          <span className="pevents__body"><strong>Find the Santa</strong><small>รอบสุดท้าย 26–27 ธ.ค. จบ 28 ธ.ค. 07:00 น.</small></span>
           <span className="pevents__go" aria-hidden="true">▶</span>
         </Link>
+
+        <h3 className="evh">ที่ยังเล่นได้ต่อ</h3>
         <Link href="/news/patch-2026-12-03#white-festa" className="pevents">
           <span className="pevents__tag">ถึง 7 ม.ค.</span>
           <span className="pevents__body"><strong>White Festa 2026</strong><small>เควสหิมะที่ Aldebaran · Base Lv 50 ขึ้นไป</small></span>

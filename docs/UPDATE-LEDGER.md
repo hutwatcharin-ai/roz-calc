@@ -25,7 +25,7 @@
 | Update Notice 222 (10 ธ.ค.) + Discord #32 (ปิด 08:00–14:00) | Link Santa Aldebaran 168/168 · Card Exchange ครบ: 3 ตู้ พูลรางวัล Bound costume 6 ชิ้น Card Album 2 แบบ MVP 11 ใบ (ไม่บอกอัตรา) · Advent โค้ดบนเว็บทางการ 16–24 ธ.ค. UTC ใช้ได้ถึง 31 ธ.ค. UTC · จำนวนมอน Lutie จาก navi_mob 10 ธ.ค. · import ไอเทมใหม่ 32 ชิ้น | + Event Guide 223 Card Exchange (พิกัดตู้ comodo 138/289 ตรงไฟล์เกม; Update Notice เขียน 33/212 ผิด/ต่างกัน) | /news/patch-2026-12-10 | 2026-12-10 |
 | specialoffer 201 | Cosmic Costume Collection (SEA = Cosmic Scroll สุ่ม, EU = กล่องเลือก) | /news/patch-2026-11-26#cosmic | 2026-11-26 |
 
-event 226 Weekend Boosts (11–14 ธ.ค. ดรอป +20% โทษตาย -50%) อ่าน 26 ธ.ค. หลังจบไปแล้ว ไม่ได้ลงเว็บ · specialoffer 220 Astrology Costume Collection (ขาย 10–24 ธ.ค. UTC · SEA = Astrology Scroll สุ่ม, EU = กล่องเลือก 2 แบบ) อ่าน 27 ธ.ค. หลังจบแล้ว ยังไม่ได้ลงเว็บ · notice 195 (18 พ.ย. ขอฟีดแบ็ก EXP Lv 2–70 ที่ลดไปแล้ว) ไม่มีข้อมูลใหม่ ไม่ได้ลงเว็บ · ประกาศ notice 179 (Black Friday บัฟสุดสัปดาห์ต่อเวลาถึง 2 พ.ย. 13:10 น.) ผ่านไปแล้ว ไม่ได้ลงเว็บ · notice 180 (WoE EU) อยู่ในหน้าแพทช์ 29 ต.ค. แล้ว · ประกาศ Discord ปิดปรับปรุง 5 พ.ย. (3 และ 4 พ.ย.) ทำที่ /news/patch-2026-11-05 วันที่ 4 พ.ย. — 5 พ.ย. เติมแล้ว: เปิดเซิร์ฟ 10:00 น. (ประกาศ notice 184) รอบนี้ไม่มี Update Notice — ถ้ามีแพตช์โน้ตตามมาค่อยเติม
+event 226 Weekend Boosts (11–14 ธ.ค. ดรอป +20% โทษตาย -50%) อ่าน 26 ธ.ค. หลังจบไปแล้ว ไม่ได้ลงเว็บ · specialoffer 220 Astrology Costume Collection (ขาย 10–24 ธ.ค. UTC · SEA = Astrology Scroll สุ่ม, EU = กล่องเลือก 2 แบบ) อ่าน 27 ธ.ค. หลังจบแล้ว ลงหน้า /news/patch-2026-12-10#astrology 28 ธ.ค. · notice 195 (18 พ.ย. ขอฟีดแบ็ก EXP Lv 2–70 ที่ลดไปแล้ว) ไม่มีข้อมูลใหม่ ไม่ได้ลงเว็บ · ประกาศ notice 179 (Black Friday บัฟสุดสัปดาห์ต่อเวลาถึง 2 พ.ย. 13:10 น.) ผ่านไปแล้ว ไม่ได้ลงเว็บ · notice 180 (WoE EU) อยู่ในหน้าแพทช์ 29 ต.ค. แล้ว · ประกาศ Discord ปิดปรับปรุง 5 พ.ย. (3 และ 4 พ.ย.) ทำที่ /news/patch-2026-11-05 วันที่ 4 พ.ย. — 5 พ.ย. เติมแล้ว: เปิดเซิร์ฟ 10:00 น. (ประกาศ notice 184) รอบนี้ไม่มี Update Notice — ถ้ามีแพตช์โน้ตตามมาค่อยเติม
 
 แพทช์ 29 ต.ค. (Clock Tower) ทำแล้วที่ /news/patch-2026-10-29
 
@@ -35,7 +35,6 @@ event 226 Weekend Boosts (11–14 ธ.ค. ดรอป +20% โทษตาย 
 
 | วันที่ | งาน |
 |---|---|
-| 2026-12-28 | Find the Santa จบ: หน้า /news/patch-2026-12-03 ขึ้น "จบแล้ว" เอง เช็กแถว NEWS ออกเอง (Snowy Gifts จบก่อนปิดปรับปรุง 24 ธ.ค. แก้แล้ว) |
 | 2026-12-29 | Reset Cat จบ (ถึง 28 ธ.ค. UTC ประกาศไม่บอกชั่วโมง) |
 | 2027-01-01 | Year End Rush จบ 07:00 น. · รอผลสรุปว่าได้กี่เป้า · ไอเทมแจก 7 ม.ค. · บัฟ 2 สุดสัปดาห์ใน ม.ค. |
 | 2027-01-07 | A Song of Ice and Wind และ Wonder Costume Collection จบ (Christmas Scroll ที่กลับมาขาย จบ 31 ธ.ค. 08:00 น.): เอาแถวขายถึงใน /news/patch-2026-12-24#wonder และ /news/patch-2026-12-03#xmas-costumes ออก |

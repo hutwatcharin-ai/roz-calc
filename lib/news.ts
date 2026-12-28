@@ -110,8 +110,8 @@ export const NEWS: NewsItem[] = [
   {
     href: '/news/patch-2026-12-03#white-festa',
     kind: 'event',
-    title: 'White Festa · Find the Santa',
-    blurb: 'เควสเทศกาลหิมะที่ Aldebaran ได้ Winter Snowflake ถึง 7 ม.ค. · หา Santa รอบสุดท้าย 26–27 ธ.ค.',
+    title: 'White Festa',
+    blurb: 'เควสเทศกาลหิมะที่ Aldebaran ได้ Winter Snowflake ถึง 7 ม.ค. · Find the Santa จบแล้ว',
     // Live from the 3 Dec maintenance (start time used; the reopen hour is
     // not announced yet).
     date: '2026-12-03T08:00:00+07:00',
