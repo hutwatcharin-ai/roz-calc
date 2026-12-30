@@ -230,7 +230,7 @@ export default function Events202612() {
         </p>
         <ul className="evtiles">
           <li><a href="#snowy"><img src={`${IMG}/ribello.png`} alt="" width={30} /><span>Snowy Gifts</span><small>จบแล้ว 24 ธ.ค.</small></a></li>
-          <li><a href="#santa"><img src={`${IMG}/santa.png`} alt="" width={36} /><span>Find the Santa</span><small>เสาร์+อาทิตย์ 4 รอบ · ถึง 28 ธ.ค.</small></a></li>
+          <li><a href="#santa"><img src={`${IMG}/santa.png`} alt="" width={36} /><span>Find the Santa</span><small>{santaOver ? 'จบแล้ว · 4 รอบถึง 28 ธ.ค.' : 'เสาร์+อาทิตย์ 4 รอบ · ถึง 28 ธ.ค.'}</small></a></li>
           <li><a href="#white-festa"><img src={`${IMG}/sparkle.png`} alt="" width={36} /><span>White Festa</span><small>เควสที่ Aldebaran · ถึง 7 ม.ค.</small></a></li>
           <li><a href="#xmas-costumes"><img src={ico(19697)} alt="" width={30} /><span>คอสตูมคริสต์มาส</span><small>KP Shop กลับมาขายถึง 31 ธ.ค.</small></a></li>
           <li><a href="#maint"><span style={{ gridRow: '1 / 3', justifySelf: 'center', fontSize: 28 }}>⏱</span><span>ปิดปรับปรุง</span><small>เริ่ม 08:00 น. · KP ลด 10% รอบ 2 จบ</small></a></li>

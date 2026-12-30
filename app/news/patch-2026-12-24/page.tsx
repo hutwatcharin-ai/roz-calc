@@ -315,10 +315,10 @@ export default function Patch20261224() {
           {allOver ? <span className="tag tag--unknown">จบแล้ว</span> : <span className="evhero__live">แพทช์ล่าสุด</span>} พฤหัส 24 ธ.ค. · ปิดปรับปรุง 08:00–14:00 น. (ตามกำหนด)
         </p>
         <ul className="evtiles">
-          <li><a href="#snow"><span className="p1210-glyph">🎅</span><span>Let It Snow</span><small>25 ธ.ค. วันเดียว · ถุงสุ่ม 5 ถุง</small></a></li>
-          <li><a href="#tree"><span className="p1210-glyph">🎄</span><span>Make A Tree</span><small>ถึงเช้า 26 ธ.ค. · Angeling Knitted Cap</small></a></li>
-          <li><a href="#cat"><img src="/images/events/2026-11-12/reset-cat.webp" alt="" width={48} /><span>Reset Cat</span><small>รีเซ็ตฟรีที่ Payon · ถึง 28 ธ.ค.</small></a></li>
-          <li><a href="#rush"><span className="p1210-glyph">🏁</span><span>Year End Rush</span><small>คอสตูม 4 ชิ้น · ถึงเช้า 1 ม.ค.</small></a></li>
+          <li><a href="#snow"><span className="p1210-glyph">🎅</span><span>Let It Snow</span><small>{now >= Date.parse(SNOW_ENDS) ? 'จบแล้ว · 25 ธ.ค. วันเดียว' : '25 ธ.ค. วันเดียว · ถุงสุ่ม 5 ถุง'}</small></a></li>
+          <li><a href="#tree"><span className="p1210-glyph">🎄</span><span>Make A Tree</span><small>{now >= Date.parse(TREE_ENDS) ? 'จบแล้ว · ถึงเช้า 26 ธ.ค.' : 'ถึงเช้า 26 ธ.ค. · Angeling Knitted Cap'}</small></a></li>
+          <li><a href="#cat"><img src="/images/events/2026-11-12/reset-cat.webp" alt="" width={48} /><span>Reset Cat</span><small>{now >= Date.parse(CAT_ENDS) ? 'จบแล้ว · ถึง 28 ธ.ค.' : 'รีเซ็ตฟรีที่ Payon · ถึง 28 ธ.ค.'}</small></a></li>
+          <li><a href="#rush"><span className="p1210-glyph">🏁</span><span>Year End Rush</span><small>{now >= Date.parse(RUSH_ENDS) ? 'จบแล้ว · ถึงเช้า 1 ม.ค.' : 'คอสตูม 4 ชิ้น · ถึงเช้า 1 ม.ค.'}</small></a></li>
           <li><a href="#song"><img src="/images/monsters/1251.gif" alt="" width={48} /><span>A Song of Ice and Wind</span><small>Lutie · ถึง 7 ม.ค.</small></a></li>
           <li><a href="#mvp"><img src="/images/monsters/1252.gif" alt="" width={56} /><span>MVP ใหม่ 2 ตัว</span><small>Hatii · Stormy Knight</small></a></li>
           <li><a href="#content"><span className="p1210-glyph">🗝</span><span>Undersea 2F · กล่องยา</span><small>Memorial Dungeon Lv 80</small></a></li>
