@@ -22,7 +22,8 @@ import { isAbsentFromGame } from '@/lib/game-absent';
 import { isCVariant } from '@/lib/c-variant';
 import { mapRelease } from '@/lib/map-availability';
 import { getMapCanonical } from '@/lib/map-canonical';
-import { buildCostumeDrops, groupByMap, matchesCostumeDrop, upcomingCostumes, type CostumeDrop, type UpcomingCostume } from '@/lib/costume-drops';
+import { buildCostumeDrops, groupByMap, matchesCostumeDrop, monthPassed, upcomingCostumes, type CostumeDrop, type UpcomingCostume } from '@/lib/costume-drops';
+import { futureCostumes } from '@/lib/costume-drops-future';
 import { costumeId } from '@/lib/costume-twins';
 import { twReports } from '@/lib/costume-drops-tw';
 import { TwMonsterName } from '@/components/TwDropReports';
@@ -84,7 +85,10 @@ const THAI_MONTHS: Record<string, string> = {
 };
 const thaiWhen = (when: string | null) => {
   const m = /^([A-Z]{3}) (\d{4})$/.exec(when ?? '');
-  return m ? `${THAI_MONTHS[m[1]] ?? m[1]} ${m[2]}` : 'ยังไม่ประกาศ';
+  if (!m) return 'ยังไม่ประกาศเดือน';
+  const month = `${THAI_MONTHS[m[1]] ?? m[1]} ${m[2]}`;
+  // The plan can slip: Glast Heim was due in December 2026 and did not open.
+  return monthPassed(when, Date.now()) ? `เลยแผนเดิม ${month} ยังไม่เปิด` : month;
 };
 
 const count = (n: number | null) => (n === null ? 'ไม่รู้จำนวน' : `${n.toLocaleString()} ตัว`);
@@ -100,6 +104,8 @@ export default async function CostumeDropsPage({ searchParams }: { searchParams:
   const shown = rows.filter((r) => matchesCostumeDrop(r, q));
   const groups = view === 'map' ? groupByMap(shown) : [];
   const monsterCount = new Set(rows.flatMap((r) => r.droppers.map((d) => d.id))).size;
+  const future = futureCostumes(new Set([...rows, ...upcoming.map((u) => u.costume)].map((c) => c.id)));
+  const waiting = upcoming.length + future.length;
   const tw = twReports();
   const twIcons = new Map(tw.map((r) => [r.item_id, `/images/items/${r.item_id}.gif`]));
 
@@ -131,9 +137,9 @@ export default async function CostumeDropsPage({ searchParams }: { searchParams:
           <ul className="cdrops__notes">
             <li>ที่ดรอปคือแบบผูกตัวละคร (Bound) เทรดหรือขายให้คนอื่นไม่ได้</li>
             <li>ไม่มีแหล่งไหนรู้อัตราดรอปจริงสักชิ้น ผู้เล่นบอกกันว่าหายากระดับการ์ด แต่ยังไม่มีตัวเลขยืนยัน</li>
-            {upcoming.length > 0 && (
+            {waiting > 0 && (
               <li>
-                อีก {upcoming.length} ชิ้นดรอปจากมอนบนแมพที่ยังไม่เปิด อยู่ในหัวข้อ <a href="#cdrops-upcoming">รอแมพเปิด</a> ท้ายหน้า
+                อีก {waiting} ชิ้นดรอปจากมอนบนแมพที่ยังไม่เปิด อยู่ในหัวข้อ <a href="#cdrops-upcoming">รอแมพเปิด</a> ท้ายหน้า
               </li>
             )}
           </ul>
@@ -227,9 +233,9 @@ export default async function CostumeDropsPage({ searchParams }: { searchParams:
             </div>
           )}
 
-          {upcoming.length > 0 && !q && (
+          {waiting > 0 && !q && (
             <section className="card cdrops__upcoming" aria-labelledby="cdrops-upcoming">
-              <h2 className="section-title" id="cdrops-upcoming">รอแมพเปิด {upcoming.length} ชิ้น</h2>
+              <h2 className="section-title" id="cdrops-upcoming">รอแมพเปิด {waiting} ชิ้น</h2>
               <p className="muted" style={{ marginTop: 6 }}>
                 มอนที่ดรอปยังอยู่บนแมพที่ Global ยังไม่เปิด เดือนที่เขียนไว้มาจากโรดแมปของผู้ให้บริการและป้ายของ rozerodb อาจเลื่อนได้
               </p>
@@ -245,6 +251,19 @@ export default async function CostumeDropsPage({ searchParams }: { searchParams:
                         </span>
                       </span>
                     </Link>
+                  </li>
+                ))}
+                {future.map((c) => (
+                  <li key={c.id}>
+                    <span className="cdrops__item">
+                      <Thumb id={c.id} icon={null} />
+                      <span>
+                        <span className="cdrops__name">{c.name}</span>
+                        <span className="cdrops__pos">
+                          {c.monster} Lv {c.level} · {c.area} · <span className="cdrops__when">{thaiWhen(c.when)}</span>
+                        </span>
+                      </span>
+                    </span>
                   </li>
                 ))}
               </ul>

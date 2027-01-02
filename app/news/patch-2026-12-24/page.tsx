@@ -436,7 +436,7 @@ export default function Patch20261224() {
         <div className="card" style={{ marginBottom: 10 }}>
           <h4 className="pxh" style={{ marginTop: 0 }}>Overdrive · ยอดนับเป็น 2 เท่า</h4>
           <p>
-            ทีมงานประกาศเมื่อ 31 ธ.ค. ว่าเป้า 1, 3 และ 5 ข้อปลดล็อกครบแล้ว เหลือเป้าสุดท้าย 10 ข้อ
+            ทีมงานประกาศเมื่อ 31 ธ.ค. ว่าเป้า 1, 3 และ 5 ข้อปลดล็อกครบแล้ว เหลือรางวัลสุดท้ายที่ต้องทำให้ครบ 10 เป้า
             จึงต่อเวลาและคูณยอดสองเท่าช่วง <b>{now >= Date.parse(OVERDRIVE_START) ? '1 ม.ค. 07:00 น. – 4 ม.ค. 06:59 น.' : 'ตั้งแต่ 1 ม.ค. 07:00 น. ถึง 4 ม.ค. 06:59 น.'}</b>
           </p>
           <ul>
@@ -682,7 +682,7 @@ export default function Patch20261224() {
         {now < Date.parse(RUSH_ENDS) && (
           <Link href="#rush" className="pevents">
             <span className="pevents__tag">ถึงเช้า 4 ม.ค.</span>
-            <span className="pevents__body"><strong>Year End Rush · Overdrive</strong><small>ต่อเวลา ยอดที่ทำนับ 2 เท่า · เหลือเป้า 10 ข้อสุดท้าย</small></span>
+            <span className="pevents__body"><strong>Year End Rush · Overdrive</strong><small>ต่อเวลา ยอดที่ทำนับ 2 เท่า · รางวัลสุดท้ายต้องครบ 10 เป้า</small></span>
             <span className="pevents__go" aria-hidden="true">▶</span>
           </Link>
         )}

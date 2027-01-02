@@ -135,6 +135,14 @@ export function releaseOrder(when: string | null): number {
   return m && month >= 0 ? Number(m[2]) * 100 + month + 1 : 999999;
 }
 
+/** True once the named month is over in Thailand; an unknown month never is. */
+export function monthPassed(when: string | null, now: number): boolean {
+  const order = releaseOrder(when);
+  if (order === 999999) return false;
+  const thai = new Date(now + 7 * 3600_000);
+  return thai.getUTCFullYear() * 100 + thai.getUTCMonth() + 1 > order;
+}
+
 export interface UpcomingCostume {
   costume: CostumeDrop;
   /** Earliest month any dropper's map is due to open; null when no source names one. */
