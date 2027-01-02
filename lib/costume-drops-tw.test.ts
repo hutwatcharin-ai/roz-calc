@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { thaiDate, twMonsterLabel, twReports, twReportsByMonster, twReportsFor } from './costume-drops-tw';
 
 describe('costume-drops-tw', () => {
-  it('has the 11 reported pieces, each with at least one monster', () => {
-    expect(twReports()).toHaveLength(11);
+  it('has the 10 reported pieces, each with at least one monster', () => {
+    expect(twReports()).toHaveLength(10);
     for (const r of twReports()) expect(r.monsters.length).toBeGreaterThan(0);
   });
 
@@ -13,14 +13,18 @@ describe('costume-drops-tw', () => {
   });
 
   it('finds reports by monster', () => {
-    expect(twReportsByMonster(1035).map((r) => r.name_zh)).toEqual(['糞便帽']);
+    expect(twReportsByMonster(1114).map((r) => r.name_zh)).toEqual(['糞便帽']);
     expect(twReportsByMonster(999999)).toEqual([]);
   });
 
-  it('keeps a monster Global does not have, under its Chinese name', () => {
-    const hand = twReportsFor([400872])[0];
-    expect(hand.monsters[0].id).toBeNull();
-    expect(twMonsterLabel(hand.monsters[0])).toBe('黑狐');
+  it('labels a monster Global does not have with its Chinese name', () => {
+    expect(twMonsterLabel({ id: null, name: null, name_zh: '黑狐' })).toBe('黑狐');
+  });
+
+  it('matches monsters by their TW card name, not by translation', () => {
+    expect(twReportsFor([400872])[0].monsters[0].id).toBe(1146); // 黑狐 = Matyr
+    expect(twReportsFor([400824])[0].monsters[0].id).toBe(1066); // 螃蟹 = Vadon, not Crab
+    expect(twReportsFor([400832])[0].monsters[0].id).toBe(1114); // 獵蠅 = Dustiness, not Hunter Fly
   });
 
   it('writes Thai Buddhist-era dates', () => {
