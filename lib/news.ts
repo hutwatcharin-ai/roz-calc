@@ -73,8 +73,9 @@ export const NEWS: NewsItem[] = [
     blurb: 'ทุกเซิร์ฟช่วยกันล่ามอน ตีบวก ใช้ KP ครบเป้า ปลดล็อกคอสตูม 4 ชิ้น เช่น Archangel Wing',
     date: '2026-12-24T08:00:00+07:00',
     dateTh: '24 ธ.ค.',
-    ends: '2027-01-01T07:00:00+07:00',
-    endsTh: '1 ม.ค.',
+    // Extended on 31 Dec (notice 243) to 3 Jan 23:59 UTC.
+    ends: '2027-01-04T07:00:00+07:00',
+    endsTh: '4 ม.ค.',
     badge: '10',
   },
   {

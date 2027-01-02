@@ -98,7 +98,7 @@ export default function CodesPage() {
         </div>
         <div className="gtile">
           <span className="gtile__k">ปิดแล้ว</span>
-          <span className="gtile__v" style={{ color: 'var(--faint)' }}>{EXPIRED_CODES.length + EXPIRED_LATER_CODES.length + KUMAMON_CODES.length}</span>
+          <span className="gtile__v" style={{ color: 'var(--faint)' }}>{EXPIRED_CODES.length + EXPIRED_LATER_CODES.length + KUMAMON_CODES.length + (adventOver ? ADVENT_DAYS.filter((d) => d.code).length : 0)}</span>
           <span className="gtile__s">เก็บไว้ให้เช็ก</span>
         </div>
         <div className="gtile">

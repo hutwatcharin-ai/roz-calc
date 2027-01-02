@@ -51,7 +51,10 @@ export const metadata: Metadata = {
 const TREE_ENDS = '2026-12-26T07:00:00+07:00';
 const SNOW_STARTS = '2026-12-25T07:00:00+07:00';
 const SNOW_ENDS = '2026-12-26T07:00:00+07:00';
-const RUSH_ENDS = '2027-01-01T07:00:00+07:00';
+// Extended on 31 Dec (notice 243): Overdrive 1 Jan 07:00 – 4 Jan 06:59 Thai.
+const RUSH_ENDS = '2027-01-04T07:00:00+07:00';
+const OVERDRIVE_START = '2027-01-01T07:00:00+07:00';
+const CODES_END = '2027-01-01T07:00:00+07:00';
 const CAT_ENDS = '2026-12-29T07:00:00+07:00';
 const SONG_ENDS = '2027-01-07T08:00:00+07:00';
 
@@ -318,7 +321,7 @@ export default function Patch20261224() {
           <li><a href="#snow"><span className="p1210-glyph">🎅</span><span>Let It Snow</span><small>{now >= Date.parse(SNOW_ENDS) ? 'จบแล้ว · 25 ธ.ค. วันเดียว' : '25 ธ.ค. วันเดียว · ถุงสุ่ม 5 ถุง'}</small></a></li>
           <li><a href="#tree"><span className="p1210-glyph">🎄</span><span>Make A Tree</span><small>{now >= Date.parse(TREE_ENDS) ? 'จบแล้ว · ถึงเช้า 26 ธ.ค.' : 'ถึงเช้า 26 ธ.ค. · Angeling Knitted Cap'}</small></a></li>
           <li><a href="#cat"><img src="/images/events/2026-11-12/reset-cat.webp" alt="" width={48} /><span>Reset Cat</span><small>{now >= Date.parse(CAT_ENDS) ? 'จบแล้ว · ถึง 28 ธ.ค.' : 'รีเซ็ตฟรีที่ Payon · ถึง 28 ธ.ค.'}</small></a></li>
-          <li><a href="#rush"><span className="p1210-glyph">🏁</span><span>Year End Rush</span><small>{now >= Date.parse(RUSH_ENDS) ? 'จบแล้ว · ถึงเช้า 1 ม.ค.' : 'คอสตูม 4 ชิ้น · ถึงเช้า 1 ม.ค.'}</small></a></li>
+          <li><a href="#rush"><span className="p1210-glyph">🏁</span><span>Year End Rush</span><small>{now >= Date.parse(RUSH_ENDS) ? 'จบแล้ว · ถึงเช้า 4 ม.ค.' : 'คอสตูม 4 ชิ้น · ต่อเวลาถึงเช้า 4 ม.ค.'}</small></a></li>
           <li><a href="#song"><img src="/images/monsters/1251.gif" alt="" width={48} /><span>A Song of Ice and Wind</span><small>Lutie · ถึง 7 ม.ค.</small></a></li>
           <li><a href="#mvp"><img src="/images/monsters/1252.gif" alt="" width={56} /><span>MVP ใหม่ 2 ตัว</span><small>Hatii · Stormy Knight</small></a></li>
           <li><a href="#content"><span className="p1210-glyph">🗝</span><span>Undersea 2F · กล่องยา</span><small>Memorial Dungeon Lv 80</small></a></li>
@@ -327,7 +330,8 @@ export default function Patch20261224() {
         <ul className="x24-when">
           {now < Date.parse(SNOW_ENDS) && <li><b>ก่อนเช้า 26 ธ.ค.</b><span><a href="#snow">Let It Snow</a> มีวันเดียว (25 ธ.ค.) · <a href="#tree">Make A Tree</a> แขวนของตกแต่งให้หมดกระเป๋า</span></li>}
           {now < Date.parse(CAT_ENDS) && <li><b>ภายใน 28 ธ.ค.</b><span><a href="#cat">Reset Cat</a> รีเซ็ตฟรีที่ Payon</span></li>}
-          {now < Date.parse(RUSH_ENDS) && <li><b>ก่อนเช้า 1 ม.ค.</b><span><a href="#rush">Year End Rush</a> เล่นตามปกติก็นับ · <Link href="/guides/codes#advent">โค้ด Advent 9 โค้ด</Link></span></li>}
+          {now < Date.parse(CODES_END) && <li><b>ก่อนเช้า 1 ม.ค.</b><span><Link href="/guides/codes#advent">โค้ด Advent 9 โค้ด</Link> ใช้ได้วันสุดท้าย</span></li>}
+          {now < Date.parse(RUSH_ENDS) && <li><b>ก่อนเช้า 4 ม.ค.</b><span><a href="#rush">Year End Rush</a> ต่อเวลา · ช่วง Overdrive ยอดที่ทำนับเป็น 2 เท่า</span></li>}
           {!allOver && <li><b>ก่อน 7 ม.ค.</b><span><a href="#song">A Song of Ice and Wind</a> ล่า MVP 1 ตัว ได้คอสตูม แล้วรับบัฟทุกวัน</span></li>}
         </ul>
         <p className="muted evhero__src">
@@ -397,6 +401,7 @@ export default function Patch20261224() {
         </p>
       </section>
 
+
       {/* ---------------- Reset Cat ---------------- */}
       <section id="cat" className="evsec evsec--cyan">
         <p className="evsec__tag">EVENT · ถึง 28 ธ.ค.</p>
@@ -422,12 +427,26 @@ export default function Patch20261224() {
 
       {/* ---------------- Year End Rush ---------------- */}
       <section id="rush" className="evsec evsec--pink">
-        <p className="evsec__tag">EVENT · ถึงเช้า 1 ม.ค.</p>
+        <p className="evsec__tag">EVENT · ต่อเวลาถึงเช้า 4 ม.ค.</p>
         <h2 className="evsec__title">Year End Rush · ทุกเซิร์ฟช่วยกันปลดล็อกคอสตูม</h2>
         <p className="evsec__lead">
           <Over end={RUSH_ENDS} now={now} />
-          <b>24 ธ.ค. – ศุกร์ 1 ม.ค. 2570 06:59 น.</b> · ไม่จำกัดเลเวล ไม่ต้องรับเควส แค่ล่ามอน ล่า MVP ตีบวก หรือใช้ KP ก็นับเข้ายอดรวมของ Odin, Loki และ Skadi
+          <b>24 ธ.ค. – จันทร์ 4 ม.ค. 2570 06:59 น.</b> (ต่อเวลาจากเดิม 1 ม.ค.) · ไม่จำกัดเลเวล ไม่ต้องรับเควส แค่ล่ามอน ล่า MVP ตีบวก หรือใช้ KP ก็นับเข้ายอดรวมของ Odin, Loki และ Skadi
         </p>
+        <div className="card" style={{ marginBottom: 10 }}>
+          <h4 className="pxh" style={{ marginTop: 0 }}>Overdrive · ยอดนับเป็น 2 เท่า</h4>
+          <p>
+            ทีมงานประกาศเมื่อ 31 ธ.ค. ว่าเป้า 1, 3 และ 5 ข้อปลดล็อกครบแล้ว เหลือเป้าสุดท้าย 10 ข้อ
+            จึงต่อเวลาและคูณยอดสองเท่าช่วง <b>{now >= Date.parse(OVERDRIVE_START) ? '1 ม.ค. 07:00 น. – 4 ม.ค. 06:59 น.' : 'ตั้งแต่ 1 ม.ค. 07:00 น. ถึง 4 ม.ค. 06:59 น.'}</b>
+          </p>
+          <ul>
+            <li>ล่ามอน นับ ×2</li>
+            <li>ล่า MVP นับ ×2</li>
+            <li>ตีบวกเกราะ นับ ×2</li>
+            <li>ตีบวกอาวุธเลเวล 3 นับ ×2</li>
+            <li>ใช้ KP นับ ×2</li>
+          </ul>
+        </div>
         <h3 className="evh">คอสตูมที่ปลดล็อกตามจำนวนเป้าที่ทำได้</h3>
         <Costumes items={RUSH_COSTUMES} />
         <h3 className="evh">เป้าทั้ง 10 ข้อ และรางวัลของแต่ละข้อ</h3>
@@ -646,17 +665,34 @@ export default function Patch20261224() {
           <span className="pevents__go" aria-hidden="true">▶</span>
         </Link>
 
+        {now >= Date.parse(CODES_END) && (
+          <Link href="/guides/codes#advent" className="pevents">
+            <span className="pevents__tag">จบแล้ว</span>
+            <span className="pevents__body"><strong>โค้ด Advent 9 วัน</strong><small>หมดเขต 1 ม.ค. 07:00 น. · ดูรายการโค้ดเก่าไว้เช็กของที่ได้</small></span>
+            <span className="pevents__go" aria-hidden="true">▶</span>
+          </Link>
+        )}
+
         <h3 className="evh">ที่ยังเล่นได้ต่อ</h3>
         <Link href="/news/patch-2026-12-03#white-festa" className="pevents">
           <span className="pevents__tag">ถึง 7 ม.ค.</span>
           <span className="pevents__body"><strong>White Festa 2026</strong><small>เควสหิมะที่ Aldebaran · Base Lv 50 ขึ้นไป</small></span>
           <span className="pevents__go" aria-hidden="true">▶</span>
         </Link>
-        <Link href="/guides/codes#advent" className="pevents">
-          <span className="pevents__tag">ถึงเช้า 1 ม.ค.</span>
-          <span className="pevents__body"><strong>โค้ด Advent ครบ 9 วันแล้ว</strong><small>วันสุดท้าย HAPPYROZGXMAS ได้ Unlimited Drink 10 Box · กดก๊อปได้ทุกโค้ด</small></span>
-          <span className="pevents__go" aria-hidden="true">▶</span>
-        </Link>
+        {now < Date.parse(RUSH_ENDS) && (
+          <Link href="#rush" className="pevents">
+            <span className="pevents__tag">ถึงเช้า 4 ม.ค.</span>
+            <span className="pevents__body"><strong>Year End Rush · Overdrive</strong><small>ต่อเวลา ยอดที่ทำนับ 2 เท่า · เหลือเป้า 10 ข้อสุดท้าย</small></span>
+            <span className="pevents__go" aria-hidden="true">▶</span>
+          </Link>
+        )}
+        {now < Date.parse(CODES_END) && (
+          <Link href="/guides/codes#advent" className="pevents">
+            <span className="pevents__tag">ถึงเช้า 1 ม.ค.</span>
+            <span className="pevents__body"><strong>โค้ด Advent ครบ 9 วันแล้ว</strong><small>วันสุดท้าย HAPPYROZGXMAS ได้ Unlimited Drink 10 Box · กดก๊อปได้ทุกโค้ด</small></span>
+            <span className="pevents__go" aria-hidden="true">▶</span>
+          </Link>
+        )}
       </section>
 
       <p className="source-note" style={{ marginTop: 20 }}>

@@ -11,7 +11,8 @@ describe('eventBanner', () => {
   it('drops each later event as it ends, then goes away', () => {
     expect(at('2026-12-28T07:00:00+07:00')?.text).not.toContain('Santa');
     expect(at('2026-12-29T07:00:00+07:00')?.text).not.toContain('Reset Cat');
-    expect(at('2027-01-01T07:00:00+07:00')?.text).not.toContain('Year End Rush');
+    expect(at('2027-01-03T12:00:00+07:00')?.text).toContain('Year End Rush');
+    expect(at('2027-01-04T07:00:00+07:00')?.text).not.toContain('Year End Rush');
     expect(at('2027-01-07T08:00:00+07:00')).toBeNull();
   });
   it('has its rows in time order', () => {
